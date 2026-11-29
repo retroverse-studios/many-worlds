@@ -1,0 +1,125 @@
+# The Uneasy Crown: the classic. You are the new monarch.
+title = "THE UNEASY CROWN"
+blurb = "THE OLD KING IS DEAD. THE CROWN IS YOURS. SO ARE HIS ENEMIES."
+stats = ["ARMY", "GOLD", "FOLK", "FAITH"]
+cover = "cover"
+
+[colours]
+bars = 0x1C
+pick = 0x1E
+
+[endings]
+low = [
+  "WITH NO ARMY LEFT, THE NEIGHBOURS WALK IN AND TAKE THE THRONE.",
+  "THE TREASURY IS BARE. THE CROWN IS SOLD TO PAY THE COOK.",
+  "THE PEOPLE STORM THE GATE. YOU LEAVE BY A WINDOW.",
+  "THE BISHOP CALLS YOU A HERETIC. THE PYRE IS WARM.",
+]
+high = [
+  "YOUR GENERALS NO LONGER NEED A KING. THEY HAVE EACH OTHER.",
+  "SO MUCH GOLD THAT A DRAGON MOVES IN. IT KEEPS THE CASTLE.",
+  "THE PEOPLE LOVE YOU SO MUCH THEY VOTE. YOU LOSE.",
+  "THE CHURCH MAKES YOU A SAINT. SAINTS ARE ALWAYS DEAD.",
+]
+win = [
+  "TEN YEARS ON THE THRONE AND STILL A HEAD TO WEAR THE CROWN.",
+  "YOU ABDICATE AT THE TOP AND OPEN A QUIET LITTLE INN.",
+]
+
+[[card]]
+id = "coronation"
+art = "court"
+text = "CORONATION DAY. THE CROWN IS HEAVY AND THE CROWD IS WATCHING."
+left = ["A FEAST FOR ALL", "FOLK+3 GOLD-3"]
+right = ["A PARADE OF SPEARS", "ARMY+3 FOLK-2"]
+
+[[card]]
+id = "taxes"
+art = "gold"
+text = "THE TREASURER COUGHS. THE ROOF LEAKS AND THE VAULT ECHOES."
+left = ["RAISE THE TAXES", "GOLD+4 FOLK-3"]
+right = ["SELL A FEW TITLES", "GOLD+2 ARMY-2"]
+
+[[card]]
+id = "bishop"
+art = "faith"
+text = "THE BISHOP WANTS A CATHEDRAL. A BIG ONE. WITH HIS FACE ON IT."
+left = ["BUILD IT", "FAITH+4 GOLD-4", "border"]
+right = ["A NICE SHED, MAYBE", "FAITH-3 GOLD+1", "witch"]
+
+[[card]]
+id = "witch"
+art = "faith"
+text = "A WITCH IN THE WOODS CURES THE SICK. THE BISHOP IS FURIOUS."
+left = ["PROTECT HER", "FOLK+3 FAITH-4"]
+right = ["HAND HER OVER", "FAITH+3 FOLK-3"]
+
+[[card]]
+id = "border"
+art = "war"
+text = "RAIDERS BURN A BORDER TOWN. THE GENERAL SHARPENS HIS SWORD."
+left = ["RIDE TO WAR", "ARMY+2 GOLD-3 FOLK+1"]
+right = ["PAY THEM TO LEAVE", "GOLD-4 ARMY-2"]
+
+[[card]]
+id = "dragon"
+art = "cover"
+text = "A DRAGON LANDS ON THE NORTH TOWER. IT WOULD LIKE A WORD."
+left = ["SEND THE KNIGHTS", "ARMY-4 FOLK+2"]
+right = ["OFFER IT A SALARY", "GOLD-3 ARMY+4"]
+
+[[card]]
+id = "jester"
+art = "court"
+text = "THE JESTER'S NEW SONG IS ABOUT YOU. THE COURT CANNOT STOP SINGING."
+left = ["LAUGH ALONG", "FOLK+2 ARMY-2"]
+right = ["THE DUNGEON", "ARMY+1 FOLK-3"]
+
+[[card]]
+id = "marriage"
+art = "court"
+text = "A RICH NEIGHBOUR OFFERS A ROYAL MARRIAGE. THE PORTRAIT IS OF A HORSE."
+left = ["SAY I DO", "GOLD+4 FAITH-2"]
+right = ["STAY SINGLE", "FOLK+1 GOLD-2"]
+
+[[card]]
+id = "plague"
+art = "faith"
+text = "PLAGUE IN THE TOWN. THE PRIESTS SAY PRAY. THE DOCTOR SAYS WASH."
+left = ["PRAY HARDER", "FAITH+3 FOLK-4"]
+right = ["BUY SOAP FOR ALL", "FOLK+3 GOLD-3 FAITH-1"]
+
+[[card]]
+id = "tournament"
+art = "war"
+text = "THE KNIGHTS ARE BORED AND BREAKING THINGS. A TOURNAMENT?"
+left = ["LET THEM JOUST", "ARMY+2 GOLD-2 FOLK+2"]
+right = ["SEND THEM FARMING", "GOLD+2 ARMY-3"]
+
+[[card]]
+id = "miracle"
+art = "faith"
+text = "A PEASANT FINDS YOUR FACE IN A TURNIP. PILGRIMS ARE COMING."
+left = ["BLESS THE TURNIP", "FAITH+3 GOLD+2 FOLK-2"]
+right = ["EAT THE TURNIP", "FAITH-3 FOLK+2"]
+
+[[card]]
+id = "coup"
+art = "war"
+text = "YOUR COUSIN HAS AN ARMY, A CLAIM AND A VERY SMUG LETTER."
+left = ["FIGHT FOR IT", "ARMY-3 FOLK-1 FAITH+2", "harvest"]
+right = ["BUY HIS GENERALS", "GOLD-4 ARMY+3", "harvest"]
+
+[[card]]
+id = "harvest"
+art = "gold"
+text = "THE BEST HARVEST IN A HUNDRED YEARS. EVERYONE WANTS THE CREDIT."
+left = ["THANK THE FARMERS", "FOLK+3 FAITH-2"]
+right = ["THANK THE HEAVENS", "FAITH+3 FOLK-2"]
+
+[[card]]
+id = "jubilee"
+art = "court"
+text = "TEN YEARS A MONARCH. THE CROWN STILL FITS. WHAT NOW?"
+left = ["RULE ON", "ARMY+1 GOLD-1", "win"]
+right = ["RETIRE TO AN INN", "GOLD-2 FOLK+1", "win2"]

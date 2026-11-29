@@ -1,0 +1,126 @@
+# Cat Overlord: you are the cat. The humans are staff.
+title = "CAT OVERLORD"
+blurb = "YOU ARE THE CAT. THE HUMANS THINK THE HOUSE IS THEIRS. HOW SWEET."
+stats = ["CLAWS", "SNACK", "STAFF", "SMUG"]
+cover = "cover"
+
+[colours]
+names = 0x5C
+bars = 0x3A
+pick = 0x4E
+
+[endings]
+low = [
+  "NOBODY FEARS YOU. THE DOG WEARS YOUR COLLAR NOW.",
+  "THE BOWL IS EMPTY. YOU FADE AWAY, DRAMATICALLY, BY THE DOOR.",
+  "THE STAFF GET A GOLDFISH. LESS TROUBLE. YOU ARE REHOMED.",
+  "YOU FETCH A BALL. YOU HAVE BECOME A DOG.",
+]
+high = [
+  "TOO FERAL. THE STAFF MOVE OUT. YOU RULE AN EMPTY HOUSE.",
+  "YOU ARE NOW ROUND. YOU CANNOT REACH THE WINDOWSILL. OR ANYTHING.",
+  "THEY LOVE YOU SO MUCH THEY BUY YOU A SWEATER. AND A HAT.",
+  "SO SMUG YOU STOP BLINKING. THE VET IS CALLED.",
+]
+win = [
+  "YOU PURR. THE STAFF BELIEVE IT IS FOR THEM. LET THEM.",
+  "THE NIGHT IS YOURS. BREAKFAST IS AT FIVE. THEY KNOW.",
+]
+
+[[card]]
+id = "dawn"
+art = "human"
+text = "5 A.M. THE STAFF ARE ASLEEP. YOUR BOWL IS ONLY HALF FULL."
+left = ["SCREAM", "SNACK+3 STAFF-3"]
+right = ["WAIT NOBLY", "SMUG-2 STAFF+2"]
+
+[[card]]
+id = "vase"
+art = "vase"
+text = "A VASE SITS AT THE EDGE OF THE SHELF. IT IS LOOKING AT YOU."
+left = ["PUSH IT", "SMUG+3 STAFF-3"]
+right = ["LET IT LIVE", "SMUG-3 STAFF+2"]
+
+[[card]]
+id = "box"
+art = "box"
+text = "A PARCEL ARRIVES. THE GIFT IS BORING. THE BOX IS PERFECT."
+left = ["CLAIM THE BOX", "SMUG+2 CLAWS-2"]
+right = ["SHRED THE BOX", "CLAWS+3 STAFF-2"]
+
+[[card]]
+id = "mouse"
+art = "mouse"
+text = "A MOUSE IN THE KITCHEN. IT OFFERS YOU HALF THE CHEESE."
+left = ["TAKE THE DEAL", "SNACK+3 CLAWS-3", "cousins"]
+right = ["NO DEALS", "CLAWS+3 SNACK-2", "vet"]
+
+[[card]]
+id = "cousins"
+art = "mouse"
+text = "THE MOUSE HAS MOVED IN ITS COUSINS. THEY CALL YOU BOSS."
+left = ["RUN A SYNDICATE", "SNACK+3 STAFF-3"]
+right = ["EVICTIONS", "CLAWS+3 SMUG-2"]
+
+[[card]]
+id = "vet"
+art = "human"
+text = "THE CARRIER IS OUT. THE STAFF ARE USING THE NICE VOICE."
+left = ["HIDE IN THE WALL", "SMUG+2 STAFF-3"]
+right = ["GO WITH DIGNITY", "STAFF+3 SMUG-3 CLAWS-1"]
+
+[[card]]
+id = "dog"
+art = "cover"
+text = "THE NEIGHBOUR'S DOG IS VISITING. IT WANTS TO BE FRIENDS."
+left = ["ONE SWIFT SLAP", "CLAWS+3 STAFF-2"]
+right = ["ALLOW IT", "STAFF+2 SMUG-3"]
+
+[[card]]
+id = "laptop"
+art = "human"
+text = "THE STAFF IS TYPING. THE KEYBOARD IS WARM AND UNGUARDED."
+left = ["SIT ON IT", "SMUG+3 STAFF-2"]
+right = ["SUPERVISE", "STAFF+2 SMUG-2"]
+
+[[card]]
+id = "salmon"
+art = "fish"
+text = "A WHOLE SALMON, COOLING ON THE COUNTER. NOBODY IS WATCHING."
+left = ["TAKE IT ALL", "SNACK+5 STAFF-4"]
+right = ["ONE POLITE BITE", "SNACK+2 SMUG-2"]
+
+[[card]]
+id = "bath"
+art = "human"
+text = "THE WORD BATH HAS BEEN SPOKEN ALOUD IN THIS HOUSE."
+left = ["DRAW BLOOD", "CLAWS+3 STAFF-4"]
+right = ["GO LIMP", "STAFF+2 SMUG-4"]
+
+[[card]]
+id = "baby"
+art = "human"
+text = "THE STAFF BRING HOME A SMALL LOUD HUMAN. IT HAS YOUR SPOT."
+left = ["GUARD IT", "STAFF+4 SMUG-2 CLAWS-1"]
+right = ["PLOT", "SMUG+2 STAFF-3"]
+
+[[card]]
+id = "diet"
+art = "fish"
+text = "NEW FOOD. THE BAG SAYS LIGHT. THE BAG IS LYING ABOUT FOOD."
+left = ["HUNGER STRIKE", "SNACK-4 SMUG+3"]
+right = ["EAT. JUDGE THEM.", "SNACK+2 SMUG-2"]
+
+[[card]]
+id = "zoomies"
+art = "cover"
+text = "3 A.M. A GREAT ENERGY RISES. THE HALLWAY IS LONG AND EMPTY."
+left = ["RUN. SCREAM.", "CLAWS+2 STAFF-3 SMUG+1"]
+right = ["SLEEP ON THE STAFF", "STAFF+3 CLAWS-2"]
+
+[[card]]
+id = "throne"
+art = "cover"
+text = "EVENING. THE WARM LAP IS FREE. THE HOUSE IS QUIET. YOU RULE."
+left = ["ACCEPT THE LAP", "STAFF+1 CLAWS-1", "win"]
+right = ["WALK THE ROOFTOPS", "CLAWS+1 STAFF-1", "win2"]

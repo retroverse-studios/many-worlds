@@ -1,0 +1,126 @@
+# Doom Inc Intern: your first week at a supervillain's lair.
+title = "DOOM INC INTERN"
+blurb = "YOUR FIRST JOB. THE BOSS IS A SUPERVILLAIN. THE COFFEE IS FREE."
+stats = ["BOSS", "CASH", "GOONS", "DOOM"]
+cover = "cover"
+
+[colours]
+names = 0x3C
+bars = 0x46
+pick = 0x1E
+
+[endings]
+low = [
+  "YOU ARE FIRED. OUT OF A CANNON. INTO THE SEA.",
+  "DOOM INC IS BANKRUPT. THE VOLCANO IS REPOSSESSED.",
+  "THE GOONS TAKE A VOTE. YOU ARE THE NEW SHARK FOOD.",
+  "NO DOOM AT ALL. THE LAIR BECOMES A SPA. YOU FOLD TOWELS.",
+]
+high = [
+  "PROMOTED TO HEIR. HEIRS HERE LAST ABOUT A WEEK.",
+  "SO MUCH MONEY THE TAX OFFICE ARRIVES. EVEN DOOM FEARS THEM.",
+  "THE GOONS MAKE YOU LEADER. THE BOSS MAKES YOU A CRATER.",
+  "THE DEVICE WORKS. OOPS. NO MORE MOON, TIDES OR TUESDAYS.",
+]
+win = [
+  "HIRED. A BADGE, DENTAL AND YOUR OWN SMALL VOLCANO.",
+  "WORLD SAVED. NOBODY THANKS YOU. THE REFERENCE LETTER GLOWS.",
+]
+
+[[card]]
+id = "dayone"
+art = "cover"
+text = "DAY ONE AT DOOM INC. THE LAIR IS A VOLCANO. PARKING IS EXTRA."
+left = ["PAY FOR PARKING", "CASH-3 BOSS+2"]
+right = ["PARK IN HIS SPOT", "BOSS-4 GOONS+3"]
+
+[[card]]
+id = "coffee"
+art = "coffee"
+text = "DR DOOM WANTS COFFEE. THE MACHINE IS ALSO A PROTOTYPE BOMB."
+left = ["PRESS THE BUTTON", "DOOM+3 GOONS-3"]
+right = ["BUY HIM A LATTE", "CASH-2 BOSS+3"]
+
+[[card]]
+id = "sharks"
+art = "shark"
+text = "THE SHARKS NEED FEEDING. THE LAST INTERN'S BADGE IS IN THE TANK."
+left = ["BUY GOOD FISH", "CASH-3 GOONS+2"]
+right = ["SKIP IT", "GOONS-3 CASH+1"]
+
+[[card]]
+id = "ray"
+art = "ray"
+text = "THE DEATH RAY IS AIMED AT THE MOON. THE MANUAL IS IN SWEDISH."
+left = ["GUESS", "DOOM+4 BOSS-2"]
+right = ["READ IT PROPERLY", "DOOM-2 BOSS+2"]
+
+[[card]]
+id = "union"
+art = "boss"
+text = "THE GOONS WANT A UNION. AND DENTAL. THEY HAVE MADE SIGNS."
+left = ["JOIN THE MARCH", "GOONS+4 BOSS-4"]
+right = ["TELL THE BOSS", "BOSS+3 GOONS-4"]
+
+[[card]]
+id = "hero"
+art = "cover"
+text = "A HERO IS TIED UP IN THE LOBBY. HE ASKS YOU TO LOOSEN THE ROPES."
+left = ["LOOSEN THEM", "DOOM-4 GOONS+2", "escape"]
+right = ["TIGHTEN THEM", "BOSS+3 GOONS-2", "monologue"]
+
+[[card]]
+id = "escape"
+art = "boss"
+text = "THE HERO IS LOOSE IN THE VENTS. THE BOSS IS LOOKING AT YOU."
+left = ["BLAME THE SHARKS", "BOSS+1 GOONS-3", "budget"]
+right = ["CONFESS", "BOSS-4 GOONS+3", "budget"]
+
+[[card]]
+id = "monologue"
+art = "boss"
+text = "THE BOSS IS MONOLOGUING. IT HAS BEEN FORTY MINUTES."
+left = ["APPLAUD", "BOSS+3 DOOM-2"]
+right = ["CHECK YOUR PHONE", "BOSS-3 GOONS+2"]
+
+[[card]]
+id = "budget"
+art = "coffee"
+text = "ACCOUNTS ASKS WHO SPENT NINE MILLION ON A SHARK JACUZZI."
+left = ["IT WAS ME", "CASH-4 GOONS+3"]
+right = ["FORGE A RECEIPT", "CASH+3 BOSS-2"]
+
+[[card]]
+id = "rival"
+art = "ray"
+text = "A RIVAL VILLAIN OFFERS DOUBLE PAY AND A LAIR WITH WINDOWS."
+left = ["SELL SECRETS", "CASH+4 BOSS-4"]
+right = ["STAY LOYAL", "BOSS+3 CASH-2"]
+
+[[card]]
+id = "button"
+art = "ray"
+text = "A BIG RED BUTTON. THE LABEL SAYS DO NOT. NOTHING ELSE."
+left = ["PRESS IT", "DOOM+5 GOONS-3"]
+right = ["DUST IT", "DOOM-2 BOSS+1"]
+
+[[card]]
+id = "party"
+art = "coffee"
+text = "OFFICE PARTY. THE THEME IS WORLD DOMINATION. AGAIN."
+left = ["BRING CAKE", "GOONS+3 CASH-2"]
+right = ["BRING A SPEECH", "BOSS+2 GOONS-3"]
+
+[[card]]
+id = "review"
+art = "boss"
+text = "PERFORMANCE REVIEW. THE BOSS STROKES A CAT AND OPENS YOUR FILE."
+left = ["ASK FOR A RAISE", "CASH+3 BOSS-3"]
+right = ["ASK FOR THE CAT", "BOSS-2 GOONS+2"]
+
+[[card]]
+id = "countdown"
+art = "cover"
+text = "THE COUNTDOWN HAS STARTED. YOUR INTERNSHIP ENDS IN TEN SECONDS."
+left = ["TAKE THE JOB", "BOSS+1 GOONS-1", "win"]
+right = ["PULL THE PLUG", "DOOM-1 GOONS+1", "win2"]

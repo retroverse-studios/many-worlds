@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwipeVerse 2600</title>
+<meta name="description" content="Six small worlds on one Atari 2600 cartridge. Each card asks a question with two answers, and every answer costs you something. Play it in the browser.">
+<meta property="og:title" content="SwipeVerse 2600">
+<meta property="og:description" content="Six small worlds on one Atari 2600 cartridge. Left or right. Every answer costs you something.">
+<meta property="og:image" content="https://retroverse-studios.github.io/swipeverse-2600/assets/title.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Crect x='7' y='4' width='18' height='24' rx='3' fill='none' stroke='%23e8e84a' stroke-width='3'/%3E%3Cpath d='M12 16h8M17 12l4 4-4 4' stroke='%23e46f6f' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<style>
+/* The landing page. Colours are the cartridge's own: the yellow of a chosen
+   answer, and the bands of its title. */
+:root {
+  --bg: #08080c; --panel: #12121c; --line: #2a2a3c;
+  --ink: #ecece6; --dim: #9a9aa8;
+  --pick: #e8e84a; --rose: #e46f6f; --sky: #65a0e1; --leaf: #6fd26f; --plum: #b846a2;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: var(--pick); }
+a:hover { color: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 16px; }
+p { max-width: 42rem; }
+h1, h2, h3 { line-height: 1.15; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 1rem; }
+section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+code, pre, kbd { font-family: var(--mono); font-size: .88em; }
+pre { background: var(--panel); border: 1px solid var(--line); padding: 1rem; overflow-x: auto; line-height: 1.5; }
+kbd { border: 1px solid var(--line); padding: .05em .4em; background: var(--panel); white-space: nowrap; }
+
+.stripes { height: 10px; background: linear-gradient(#b83232 0 20%, #c66c3a 0 40%, var(--pick) 0 60%, var(--leaf) 0 80%, var(--sky) 0); }
+
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
+.bar a { color: var(--ink); text-decoration: none; }
+.brand { font: 700 .8rem/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+.bar nav { display: flex; gap: 1.25rem; font-size: .9rem; flex-wrap: wrap; }
+.bar nav a { color: var(--dim); }
+.bar nav a:hover { color: var(--pick); }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding: 3rem 0 3.5rem; }
+.hero h1 { font: 800 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--mono); letter-spacing: -.03em; margin: 0 0 1rem; }
+.hero h1 span { color: var(--pick); }
+.lede { font-size: 1.2rem; color: var(--ink); }
+.screen { border: 1px solid var(--line); background: #000; image-rendering: pixelated; width: 100%; }
+.buttons { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.btn { display: inline-block; padding: .7rem 1.1rem; border: 2px solid var(--pick); color: var(--pick); text-decoration: none; font: 700 .85rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.btn:hover, .btn.solid { background: var(--pick); color: #14140a; }
+.btn.solid:hover { background: #fff; border-color: #fff; color: #000; }
+.small { color: var(--dim); font-size: .9rem; }
+
+.player { width: 100%; max-width: 54rem; aspect-ratio: 4 / 3.75; border: 1px solid var(--line); display: block; background: #000; }
+
+.worlds { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.world { background: var(--panel); border: 1px solid var(--line); }
+.world img { width: 100%; image-rendering: pixelated; border-bottom: 1px solid var(--line); background: #000; }
+.world div { padding: .9rem 1rem 1.1rem; }
+.world h3 { font: 700 1rem/1.2 var(--mono); letter-spacing: .06em; margin: 0 0 .4rem; color: var(--pick); }
+.world p { margin: 0; color: var(--dim); font-size: .95rem; }
+.world .stats { font: .75rem/1.4 var(--mono); letter-spacing: .08em; color: var(--rose); margin-top: .6rem; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--dim); font-weight: 600; }
+ul { padding-left: 1.2rem; max-width: 42rem; }
+li { margin: .35rem 0; }
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--dim); font-size: .9rem; }
+
+@media (max-width: 800px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  section { padding: 2.5rem 0; }
+}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://retroverse.studio/">Retroverse Studios</a>
+    <nav>
+      <a href="#play">Play</a>
+      <a href="#worlds">The worlds</a>
+      <a href="#rules">How to play</a>
+      <a href="#decks">Add a deck</a>
+      <a href="https://github.com/retroverse-studios/swipeverse-2600">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>SwipeVerse <span>2600</span></h1>
+      <p class="lede">Six small worlds on one Atari 2600 cartridge. A card asks a question. You answer left or right. Every answer costs you something.</p>
+      <p>Rule a kingdom, run a block of a neon city, be a cat, survive an internship with a supervillain, deliver a pizza to Neptune, or spend 1983 as a game cartridge nobody is buying.</p>
+      <div class="buttons">
+        <a class="btn solid" href="#play">Play in the browser</a>
+        <a class="btn" href="downloads/swipeverse-2600.bin" download>Download the ROM</a>
+      </div>
+      <p class="small">128K, cartridge type 3E. For Stella, or a Harmony, UnoCart or PlusCart cartridge.</p>
+    </div>
+    <img class="screen" src="assets/title.png" width="800" height="618" alt="The title screen: SWIPEVERSE 2600 in bands of colour, and under it the words MANY WORLDS ON ONE CARTRIDGE. EVERY ANSWER COSTS YOU SOMETHING.">
+  </div>
+
+  <section id="play">
+    <h2>Play it here</h2>
+    <p>Press POWER ON, then click the picture so it hears the keys. The <kbd>left</kbd> and <kbd>right</kbd> arrows turn through the worlds and pick answers. <kbd>Space</kbd> is the fire button.</p>
+    <iframe class="player" src="play/index.html" title="SwipeVerse 2600 in an emulator" allow="fullscreen; autoplay"></iframe>
+    <p class="small">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/index.html">Open the player by itself.</a></p>
+  </section>
+
+  <section id="worlds">
+    <h2>The worlds</h2>
+    <p>Each world is a deck of 12 to 14 cards with a story that forks. Each has its own four stats, eight ways to lose and two good endings.</p>
+    <div class="worlds">
+      <article class="world">
+        <img src="assets/card-uneasy-crown.png" width="800" height="618" alt="A card from The Uneasy Crown: a crown, and the question CORONATION DAY. THE CROWN IS HEAVY AND THE CROWD IS WATCHING." loading="lazy">
+        <div><h3>The Uneasy Crown</h3><p>The old king is dead. The crown is yours. So are his enemies.</p><p class="stats">ARMY &middot; GOLD &middot; FOLK &middot; FAITH</p></div>
+      </article>
+      <article class="world">
+        <img src="assets/card-neon-alley.png" width="800" height="618" alt="A card from Neon Alley: a face in a visor, and a fixer offering a stolen keycard." loading="lazy">
+        <div><h3>Neon Alley</h3><p>The corps own the city. You own one block, a deck and a grudge.</p><p class="stats">GRID &middot; CASH &middot; CREW &middot; DATA</p></div>
+      </article>
+      <article class="world">
+        <img src="assets/cover-cat-overlord.png" width="800" height="618" alt="Cat Overlord's cover: a black cat against a pink sky." loading="lazy">
+        <div><h3>Cat Overlord</h3><p>You are the cat. The humans think the house is theirs. How sweet.</p><p class="stats">CLAWS &middot; SNACK &middot; STAFF &middot; SMUG</p></div>
+      </article>
+      <article class="world">
+        <img src="assets/card-doom-inc.png" width="800" height="618" alt="A card from Doom Inc Intern: a volcano at sunset, and the question DAY ONE AT DOOM INC. THE LAIR IS A VOLCANO. PARKING IS EXTRA." loading="lazy">
+        <div><h3>Doom Inc Intern</h3><p>Your first job. The boss is a supervillain. The coffee is free.</p><p class="stats">BOSS &middot; CASH &middot; GOONS &middot; DOOM</p></div>
+      </article>
+      <article class="world">
+        <img src="assets/card-pizza-rocket.png" width="800" height="618" alt="A card from Pizza Rocket: a slice of pizza, and the question ONE LARGE PEPPERONI FOR NEPTUNE. THIRTY MINUTES OR IT IS FREE." loading="lazy">
+        <div><h3>Pizza Rocket</h3><p>One large pepperoni for Neptune. Hot, on time, and in one piece.</p><p class="stats">HEAT &middot; TIPS &middot; FUEL &middot; FAME</p></div>
+      </article>
+      <article class="world">
+        <img src="assets/cover-landfill-1983.png" width="800" height="618" alt="Landfill 1983's cover: a bulldozer against a sunset." loading="lazy">
+        <div><h3>Landfill 1983</h3><p>It is 1982. You are a game cartridge. Nobody is buying.</p><p class="stats">HYPE &middot; PRICE &middot; FANS &middot; BUGS</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>How to play</h2>
+    <div class="two">
+      <div>
+        <p>Four bars sit at the top of every card. They start half full. Push the joystick left or right to pick an answer. It lights up, and a dash appears under each stat it will move: short for a little, long for a lot. The dash does not say which way. That part is in the words.</p>
+        <p>Fire commits. Run a bar down to nothing and the run is over. Fill a bar and the run is over too. Too much gold brings a dragon.</p>
+        <table>
+          <tr><th></th><th>Choosing a world</th><th>In a run</th></tr>
+          <tr><td>Left, right</td><td>The next world</td><td>Pick an answer</td></tr>
+          <tr><td>Fire</td><td>Play it</td><td>Commit the answer</td></tr>
+          <tr><td>RESET</td><td>The title</td><td>The deck again</td></tr>
+          <tr><td>SELECT</td><td></td><td>Back to the worlds</td></tr>
+        </table>
+        <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/manual.md">The manual</a> has the rest.</p>
+      </div>
+      <img class="screen" src="assets/ending.png" width="800" height="618" alt="An ending in Cat Overlord: a skull, the STAFF bar empty, and the words THE STAFF GET A GOLDFISH. LESS TROUBLE. YOU ARE REHOMED." loading="lazy">
+    </div>
+  </section>
+
+  <section id="decks">
+    <h2>Add a world of your own</h2>
+    <div class="two">
+      <div>
+        <p>A deck is a folder with one text file and a few pictures of 96 by 36 pixels. Drop it in <code>decks/</code>, run <code>make</code>, and the cartridge has another world. The 128K cartridge has room for about seven more.</p>
+        <p>The build checks every line fits the screen, that every card can be reached, and that the story can be won. A second tool plays each deck 8,000 times to see whether it is fair.</p>
+        <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/adding-a-deck.md">How to add a deck.</a></p>
+      </div>
+<pre>[[card]]
+id = "vase"
+art = "vase"
+text = "A VASE SITS AT THE EDGE OF THE SHELF. IT IS LOOKING AT YOU."
+left = ["PUSH IT", "SMUG+3 STAFF-3"]
+right = ["LET IT LIVE", "SMUG-3 STAFF+2"]</pre>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it fits on a 2600</h2>
+    <ul>
+      <li>The console's own 6507 does all the work. The cartridge only holds memory: 128K of ROM and 1K of RAM for the picture.</li>
+      <li>The screen is 96 dots across and 80 rows down, the picture <a href="https://b3s23.retroverse.studio/">B3/S23</a> uses for Conway's Life. The 2600 cannot draw that many dots in one pass, so each frame draws half the columns. It flickers at 30 times a second, which a television's glow, or an emulator's phosphor setting, smooths over.</li>
+      <li>Every row has one colour, set as the beam comes round. That is where the sunsets come from.</li>
+      <li>Text is 24 characters to a line, so a card's question has about 65 characters to say what it has to say. The decks were written for that, not cut down to it.</li>
+      <li>A card's picture is 36 rows of 96 dots. SwipeVerse's paintings did not survive being shrunk that far, so these were drawn new at that size.</li>
+    </ul>
+    <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/how-it-works.md">How it works</a>, with the measurements.</p>
+  </section>
+
+  <section id="made">
+    <h2>How it was made</h2>
+    <p>SwipeVerse 2600 is a small relative of <a href="https://swipeverse.app/">SwipeVerse</a>, a card game for the browser with the same rules and much longer cards. Michael Borck had the idea and set the direction. The code, the decks, the pictures, the tests and this page were written with Claude, an AI model made by Anthropic, working in Claude Code, on 29 November 2026.</p>
+    <p>It is built on the <a href="https://github.com/retroverse-studios/atari-lab-kit">Atari lab kit</a>, the framework under <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>.</p>
+    <p>What has been checked: a test plays every deck through in a cycle-exact model of the 6507 and compares every word, bar, picture and stat with the deck files, and every frame is 262 lines. What has not: nobody has run it on a real console yet, and nobody has sat and listened to the sound.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Code, decks, pictures and ROM: MIT licence. Documents and this page: CC BY-NC-SA 4.0. The emulator is Stellerator, under its own MIT licence. Atari is a trademark of its owner, which has no connection with this project.</p>
+    <p><a href="https://github.com/retroverse-studios/swipeverse-2600">github.com/retroverse-studios/swipeverse-2600</a></p>
+  </div>
+</footer>
+</body>
+</html>

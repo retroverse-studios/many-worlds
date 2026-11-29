@@ -1,0 +1,119 @@
+# Landfill 1983: you are a game cartridge that nobody is buying.
+title = "LANDFILL 1983"
+blurb = "IT IS 1982. YOU ARE A GAME CARTRIDGE. NOBODY IS BUYING."
+stats = ["HYPE", "PRICE", "FANS", "BUGS"]
+cover = "cover"
+
+[colours]
+names = 0x2C
+bars = 0x38
+pick = 0x1E
+
+[endings]
+low = [
+  "FORGOTTEN. YOU ARE A DOORSTOP IN A SHOP THAT SELLS VACUUMS.",
+  "ONE CENT. THEN FREE. THEN RECYCLED INTO A GARDEN CHAIR.",
+  "NOBODY EVER PLAYS YOU. NOT ONCE. THE LABEL FADES.",
+  "NO BUGS AT ALL. THE SPEEDRUNNERS FIND YOU BORING.",
+]
+high = [
+  "NOTHING COULD BE AS GOOD AS YOUR HYPE. RETURNED BY NOON.",
+  "TOO PRICEY TO PLAY. YOU SPEND FOREVER IN A BANK VAULT.",
+  "LOVED TO DEATH. YOUR CONTACTS WEAR OUT IN ONE SUMMER.",
+  "YOU CRASH ON THE TITLE SCREEN. EVERY COPY COMES BACK.",
+]
+win = [
+  "BEHIND GLASS, IN SOFT LIGHT. PEOPLE WHISPER. YOU ARE HISTORY.",
+  "A LIVING ROOM FLOOR. A WARM TV. SOMEONE BLOWS ON YOU AND GRINS.",
+]
+
+[[card]]
+id = "shelf"
+art = "cart"
+text = "CHRISTMAS 1982. YOU ARE A NEW GAME CARTRIDGE. THE SHELF IS CROWDED."
+left = ["LOUD BOX ART", "HYPE+3 FANS-2"]
+right = ["QUIET DIGNITY", "HYPE-3 FANS+2"]
+
+[[card]]
+id = "deadline"
+art = "tv"
+text = "THE BOSS WANTS YOU FINISHED IN FIVE WEEKS, FOR THE MOVIE TIE-IN."
+left = ["SHIP IT", "BUGS+4 HYPE+2"]
+right = ["BEG FOR A WEEK", "BUGS-2 HYPE-3"]
+
+[[card]]
+id = "advert"
+art = "tv"
+text = "A TV AD. A KID YELLS YOUR NAME AT A JOYSTICK FOR THIRTY SECONDS."
+left = ["YELL LOUDER", "HYPE+4 FANS-2"]
+right = ["SHOW THE GAME", "FANS+3 HYPE-3"]
+
+[[card]]
+id = "review"
+art = "stick"
+text = "A REVIEWER PLUGS YOU IN. HE FINDS THE PIT YOU KEEP FALLING INTO."
+left = ["CALL IT A FEATURE", "BUGS+2 HYPE+2 FANS-3"]
+right = ["QUIETLY FIX IT", "BUGS-3 HYPE-2"]
+
+[[card]]
+id = "sticker"
+art = "crate"
+text = "THE STORE MANAGER HOLDS A STICKER GUN. YOU ARE 39 DOLLARS."
+left = ["STAY PREMIUM", "PRICE+3 FANS-3"]
+right = ["MARK ME DOWN", "PRICE-4 FANS+3"]
+
+[[card]]
+id = "kid"
+art = "stick"
+text = "A KID PICKS YOU UP. READS THE BACK. LOOKS AT THE GAME NEXT TO YOU."
+left = ["PROMISE EVERYTHING", "HYPE+3 BUGS+2"]
+right = ["BE HONEST", "FANS+2 HYPE-3"]
+
+[[card]]
+id = "crash"
+art = "tv"
+text = "THE WAREHOUSES ARE FULL. NOBODY IS BUYING. THE WORD IS CRASH."
+left = ["BARGAIN BIN", "PRICE-4 FANS+2"]
+right = ["HOLD THE LINE", "PRICE+2 HYPE-3"]
+
+[[card]]
+id = "trucks"
+art = "cover"
+text = "FOURTEEN TRUCKS LOAD UP AT NIGHT. THE DRIVERS SAY NEW MEXICO."
+left = ["HIDE IN A CRATE", "FANS-2 PRICE+2", "attic"]
+right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "desert"]
+
+[[card]]
+id = "desert"
+art = "cover"
+text = "THE DESERT. A VERY LARGE HOLE. A MAN WITH CEMENT IS WHISTLING."
+left = ["PLAY DEAD", "HYPE-2 FANS+2", "dig"]
+right = ["BECOME A LEGEND", "HYPE+4 PRICE-3", "dig"]
+
+[[card]]
+id = "attic"
+art = "crate"
+text = "AN ATTIC. A SHOEBOX. THIRTY YEARS OF DUST AND ONE SPIDER."
+left = ["MIND YOUR LABEL", "PRICE+3 FANS-2", "auction"]
+right = ["BEFRIEND THE SPIDER", "FANS+2 HYPE-2", "auction"]
+
+[[card]]
+id = "dig"
+art = "cover"
+text = "2014. A FILM CREW WITH SHOVELS. THE LEGEND WAS TRUE. YOU ARE IT."
+left = ["SMILE FOR CAMERAS", "HYPE+3 FANS+2 PRICE-2", "museum"]
+right = ["STAY BURIED", "HYPE-3 PRICE+3", "museum"]
+
+[[card]]
+id = "auction"
+art = "cart"
+text = "AN ONLINE AUCTION. YOUR PHOTO IS BLURRY. THE BIDS ARE NOT."
+left = ["MINT, ISH", "PRICE+4 BUGS+1 FANS-2"]
+right = ["SOLD AS SEEN", "PRICE-2 FANS+3"]
+
+[[card]]
+id = "museum"
+art = "tv"
+text = "A MUSEUM WANTS YOU BEHIND GLASS. A KID WANTS TO PLAY YOU."
+left = ["TAKE THE GLASS", "PRICE+2 FANS-2", "win"]
+right = ["GO WITH THE KID", "FANS+2 PRICE-2", "win2"]

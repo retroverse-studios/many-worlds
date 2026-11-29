@@ -1,0 +1,12 @@
+# macOS droppings, and the AppleDouble files exFAT makes
+.DS_Store
+._*
+
+# build output
+build/
+*.lst
+*.sym
+__pycache__/
+
+# emulator state
+.gopher2600/

@@ -1,0 +1,119 @@
+# Neon Alley: cyberpunk. One block against the megacorps.
+title = "NEON ALLEY"
+blurb = "THE CORPS OWN THE CITY. YOU OWN ONE BLOCK, A DECK AND A GRUDGE."
+stats = ["GRID", "CASH", "CREW", "DATA"]
+cover = "cover"
+
+[colours]
+names = 0xAC
+bars = 0x5A
+pick = 0xAE
+
+[endings]
+low = [
+  "THE CORPS CUT YOUR POWER, YOUR NET AND YOUR NAME. YOU ARE OFFLINE.",
+  "EVICTED BY AN ALGORITHM. YOUR BED IS NOW A BILLBOARD.",
+  "THE STREET FORGETS YOUR FACE, THEN REMEMBERS IT WITH BRICKS.",
+  "YOU WALK BLIND INTO THE TRAP. IT WAS LABELLED TRAP.",
+]
+high = [
+  "YOU RUN THE GRID NOW. YOU ARE THE THING YOU WERE FIGHTING.",
+  "TOO RICH TO IGNORE. A BIGGER FISH BUYS YOU, AND YOUR DEBTS.",
+  "THE CROWD MAKES YOU A MESSIAH AND BURNS THE CITY IN YOUR NAME.",
+  "YOU KNOW TOO MUCH. THE BANNED TECH REWRITES YOU OVERNIGHT.",
+]
+win = [
+  "THE BLOCK IS YOURS. SMALL, LOUD, AND NOBODY'S PROPERTY.",
+  "YOU LIVE IN THE NET NOW. THE RENT IS ZERO. THE VIEW IS ALL.",
+]
+
+[[card]]
+id = "fixer"
+art = "street"
+text = "A FIXER SLIDES A STOLEN CORP KEYCARD ACROSS THE BAR."
+left = ["PASS", "CASH+2 DATA-2"]
+right = ["BUY IT", "CASH-3 GRID+3"]
+
+[[card]]
+id = "blackout"
+art = "cover"
+text = "THE BLOCK IS DARK AGAIN. THE CORP GRID HUMS NEXT DOOR."
+left = ["LEAVE IT", "CREW-3 GRID+1"]
+right = ["SPLICE IN", "CREW+3 GRID-2 DATA+1"]
+
+[[card]]
+id = "ripper"
+art = "chip"
+text = "A RIPPERDOC HAS BANNED NEURAL WARE. HALF PRICE. NO REFUNDS."
+left = ["WALK AWAY", "DATA-2 CREW+2"]
+right = ["JACK IT IN", "DATA+4 CASH-3"]
+
+[[card]]
+id = "megacorp"
+art = "cover"
+text = "THE MEGACORP WANTS TO HIRE YOU. QUIETLY. THE PAY IS OBSCENE."
+left = ["SPIT ON IT", "GRID-2 CREW+3"]
+right = ["SIGN", "CASH+4 CREW-4"]
+
+[[card]]
+id = "ai"
+art = "ai"
+text = "A ROGUE AI ASKS YOU, VERY POLITELY, TO OPEN ONE SMALL PORT."
+left = ["DENY", "DATA-2 GRID+2", "riot"]
+right = ["OPEN IT", "DATA+4 GRID-3", "fridge"]
+
+[[card]]
+id = "fridge"
+art = "ai"
+text = "THE AI LIVES IN YOUR FRIDGE NOW. IT HAS IDEAS ABOUT THE MARKET."
+left = ["PULL THE PLUG", "DATA-3 GRID+2"]
+right = ["INVEST", "CASH+4 GRID-2 DATA+1"]
+
+[[card]]
+id = "riot"
+art = "street"
+text = "RIOT ON LEVEL 9. THE GANGS WANT GUNS. THE COPS WANT NAMES."
+left = ["ARM THE GANGS", "CREW+3 GRID-3"]
+right = ["GIVE NAMES", "GRID+3 CREW-4"]
+
+[[card]]
+id = "drone"
+art = "cover"
+text = "A DELIVERY DRONE CRASHES ON YOUR ROOF. THE BOX IS TICKING."
+left = ["OPEN IT", "DATA+3 CREW-2"]
+right = ["SELL IT SEALED", "CASH+3 DATA-2"]
+
+[[card]]
+id = "noodles"
+art = "street"
+text = "YOUR NOODLE GUY IS A CORP INFORMANT. HIS BROTH IS PERFECT."
+left = ["EXPOSE HIM", "CREW+2 GRID-2"]
+right = ["KEEP EATING", "GRID+2 DATA-2"]
+
+[[card]]
+id = "kid"
+art = "chip"
+text = "A KID HACKER BREAKS YOUR FIREWALL FOR FUN AND LEAVES A SMILEY."
+left = ["HIRE THE KID", "CREW+2 DATA+2 CASH-3"]
+right = ["REPORT THE KID", "GRID+2 CREW-3"]
+
+[[card]]
+id = "rent"
+art = "chip"
+text = "RENT IS DUE. YOUR LANDLORD IS AN ALGORITHM. NO MERCY."
+left = ["PAY UP", "CASH-4 GRID+2"]
+right = ["HACK THE LEDGER", "CASH+2 DATA-2 GRID-2"]
+
+[[card]]
+id = "heist"
+art = "cover"
+text = "THE CREW HAS A PLAN: THE CORP VAULT, TONIGHT, THROUGH THE VENTS."
+left = ["TOO RISKY", "CREW-3 DATA+1"]
+right = ["WE GO", "CASH+4 GRID-4 CREW+1"]
+
+[[card]]
+id = "dawn"
+art = "ai"
+text = "DAWN. THE CITY IS STILL OWNED. BUT YOUR BLOCK HAS ITS LIGHTS ON."
+left = ["STAY AND FIGHT", "CREW+1 CASH-1", "win"]
+right = ["UPLOAD YOURSELF", "DATA+1 CREW-1", "win2"]

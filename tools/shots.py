@@ -20,7 +20,7 @@ ROM = os.path.join(ROOT, "build", "swipeverse-2600.bin")
 OUT = os.path.join(ROOT, "assets")
 
 
-def run(taps, shots, frames):
+def run_rom(taps, shots, frames):
     """Run with taps [(button, frame)], and return {frame: picture} for each frame in shots."""
     with tempfile.TemporaryDirectory() as tmp:
         rom = os.path.join(tmp, "sv.bin")
@@ -53,22 +53,28 @@ def main():
         im.save(os.path.join(OUT, name + ".png"), optimize=True)
         made.append(name)
 
-    save(run([], [80], 100)[80], "title")
+    save(run_rom([], [80], 100)[80], "title")
     for i, d in enumerate(decks):
         name = d["folder"].split("-", 1)[1]
         taps = [("right", 90 + 30 * k) for k in range(i + 1)]
         t = 90 + 30 * (i + 1)
         taps += [("fire", t + 40), ("left" if i % 2 else "right", t + 90)]
-        got = run(taps, [t + 30, t + 80, t + 130], t + 140)
+        got = run_rom(taps, [t + 30, t + 80, t + 130], t + 140)
         save(got[t + 30], f"cover-{name}")
         save(got[t + 130], f"card-{name}")
-    # an ending: the third deck, always answering left
+    # an ending: the third deck, always answering left. The rules say how many answers that takes.
+    sys.path.insert(0, HERE)
+    import deck as D
+    run, answers = D.Run(decks[2], 3), 0
+    while run.ending is None:
+        run.answer("left")
+        answers += 1
     taps = [("right", 90), ("right", 120), ("right", 150), ("fire", 200)]
-    t = 250
-    for _ in range(6):
+    t = 260
+    for _ in range(answers):
         taps += [("left", t), ("fire", t + 30)]
-        t += 60
-    save(run(taps, [t + 20], t + 30)[t + 20], "ending")
+        t += 70
+    save(run_rom(taps, [t + 20], t + 30)[t + 20], "ending")
     print(f"{len(made)} pictures in assets/: {', '.join(made)}")
 
 

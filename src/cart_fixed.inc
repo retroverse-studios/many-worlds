@@ -7,23 +7,25 @@
 ;   SvStr     words from a deck's slice to the picture
 ;   SvPut     one byte to the picture
 
-PIC_Y0  = 33                    ; the kernel's index of the picture's bottom row, row 46
-PIC_H   = 36
+PIC_Y0  = 31                    ; the kernel's index of the picture's bottom row, row 48
+PIC_H   = 25
 
 ; The zone of each row, by the kernel's index: 79 - row. First in the file,
-; where the 80 bytes sit inside one page; the check below says if they stop. Rows 0-5 the top
-; line, 6-10 the bars, 11-46 the picture, 47-65 the question, 66-72 the
-; left answer, 73-79 the right.
-ZoneOf  ds 7, Z_ANSR
-        ds 7, Z_ANSL
+; where the 80 bytes sit inside one page; the check below says if they stop.
+; Rows 0-23 the four stats' bands, six rows each; 24-48 the picture; 49-67
+; the question; 68-73 the left answer; 74-79 the right.
+ZoneOf  ds 6, Z_ANSR
+        ds 6, Z_ANSL
         ds 19, Z_TEXT
 .z      SET 0
         REPEAT PIC_H
         .byte .z
 .z      SET .z + 1
         REPEND
-        ds 5, Z_BARS
-        ds 6, Z_NAMES
+        ds 6, Z_BAND+3
+        ds 6, Z_BAND+2
+        ds 6, Z_BAND+1
+        ds 6, Z_BAND
         IF >ZoneOf != >(ZoneOf + 79)
             ECHO "ZoneOf crosses a page: the kernel's ldx would take a cycle more"
             ERR
@@ -90,7 +92,7 @@ SvKB    sta WSYNC
         jmp HiEnd
 
 ; ---------------------------------------------------------------- copies
-; SvCol: 36 bytes from sptr, in slice dslice, to column X (0-11) of the
+; SvCol: 25 bytes from sptr, in slice dslice, to column X (0-11) of the
 ; picture's rows. One byte at a time: the deck's slice in, read, the RAM in,
 ; write. The write never crosses a page: a column is 81 bytes in one page.
         SUBROUTINE

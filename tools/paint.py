@@ -3,7 +3,7 @@
     python3 tools/paint.py            write every master PNG
     python3 tools/paint.py SHEET.png  and a contact sheet of them all
 
-A picture is 96 dots by 36 rows, one colour a row on black (tools/art.py).
+A picture is 96 dots by 25 rows, one colour a row on black (tools/art.py).
 These are built from small shapes drawn as text below, enlarged, on a
 background of bands of colour. The PNGs this writes are the masters the
 cartridge is built from, so a picture can also be redrawn by hand in a pixel
@@ -34,9 +34,9 @@ class Pic:
         """bands: [(first row, colour), ...]: each colour runs to the next band."""
         self.bits = [[0] * W for _ in range(H)]
         self.col = [0x0E] * H
-        for i, (y, c) in enumerate(bands):
-            end = bands[i + 1][0] if i + 1 < len(bands) else H
-            for r in range(y, end):
+        for i, (y, c) in enumerate(bands):       # bands are written for 36 rows, and scaled to fit
+            end = bands[i + 1][0] * H // 36 if i + 1 < len(bands) else H
+            for r in range(y * H // 36, end):
                 self.col[r] = c
 
     def dot(self, x, y, on=1):
@@ -159,7 +159,6 @@ shape("sword", """
 ...###...
 ...###...
 ...###...
-...###...
 .#######.
 #########
 ...###...
@@ -189,7 +188,6 @@ shape("chapel", """
 ..#########..
 .###########.
 .###.....###.
-.###.###.###.
 .###.###.###.
 .###.###.###.
 """)
@@ -274,7 +272,6 @@ shape("human", """
 #########
 #.#####.#
 #.#####.#
-#.#####.#
 ..#####..
 ..##.##..
 ..##.##..
@@ -331,7 +328,6 @@ shape("boss", """
 ...#######...
 .###########.
 #############
-#############
 """)
 shape("raygun", """
 ..............#.
@@ -375,8 +371,6 @@ shape("rocket", """
 .....#.....
 ....###....
 ...#####...
-...#####...
-...#...#...
 ...#...#...
 ...#####...
 ...#####...
@@ -397,7 +391,6 @@ shape("pizza", """
 ...###.##.##...
 ....#######....
 ....###.###....
-.....#####.....
 .....#####.....
 ......###......
 .......#.......
@@ -422,7 +415,6 @@ shape("planet", """
 .########..#######
 #.....##########..
 .##############...
-..#############...
 ...###########....
 ....#########.....
 ......#####.......
@@ -518,6 +510,7 @@ shape("card", """
 """)
 
 # ------------------------------------------------------------------ colours
+# Bands of colour down a picture: (first row of 36, colour).
 SUNSET = [(0, 0x44), (4, 0x36), (9, 0x28), (14, 0x2A), (19, 0x1A), (24, 0x1C), (30, 0x1E)]
 NIGHT = [(0, 0x84), (8, 0x86), (16, 0x88), (24, 0x8A), (30, 0x9C)]
 DUSK = [(0, 0x64), (6, 0x56), (12, 0x58), (18, 0x4A), (24, 0x3A), (30, 0x2C)]
@@ -528,30 +521,31 @@ ROSE = [(0, 0x58), (8, 0x5A), (16, 0x4A), (24, 0x4C), (30, 0x3C)]
 BONE = [(0, 0x08), (8, 0x0A), (18, 0x0C), (28, 0x0E)]
 BLOOD = [(0, 0x42), (8, 0x44), (16, 0x46), (24, 0x36), (30, 0x38)]
 RAINBOW = [(0, 0x46), (5, 0x38), (9, 0x2A), (13, 0x1C), (17, 0xDA), (21, 0xC8), (25, 0xA8), (29, 0x86), (33, 0x66)]
+FLOOR = H - 1                   # the bottom row: a dotted floor
 
 
-def lit(bands, shape_name, sx=3, sy=2, y=None, ground=30, extra=None):
-    """A black shape against rows of light: a silhouette at sunset."""
+def lit(bands, shape_name, sx=3, sy=2, ground=FLOOR, extra=None):
+    """A black shape against rows of light: a silhouette at sunset, standing on the ground."""
     p = Pic(bands)
     p.box(0, 0, W - 1, ground - 1)
     p.shade(0, ground, W - 1, H - 1, 2)
-    h = len(SHAPES[shape_name]) * sy
-    p.mid(shape_name, ground - h if y is None else y, sx, sy, on=0)
+    p.mid(shape_name, ground - len(SHAPES[shape_name]) * sy, sx, sy, on=0)
     if extra:
         extra(p)
     return p
 
 
-def dark(bands, shape_name, sx=3, sy=2, y=None, stars=40, ground=32, extra=None, seed=3):
-    """A bright shape on black: stars above, a dotted floor below."""
+def dark(bands, shape_name, sx=3, sy=2, stars=24, floor=True, extra=None, seed=3):
+    """A bright shape on black, in the middle: stars round it, a dotted floor under it."""
     p = Pic(bands)
-    p.stars(stars, 0, ground - 2, seed)
-    p.shade(0, ground, W - 1, H - 1, 2)
+    p.stars(stars, 0, H - 3, seed)
     h = len(SHAPES[shape_name]) * sy
     w = len(SHAPES[shape_name][0]) * sx
-    x = (W - w) // 2
-    top = ground - 1 - h if y is None else y
+    x, top = (W - w) // 2, max(0, (FLOOR - h) // 2)
     p.box(x - 3, top - 1, x + w + 2, top + h, 0)        # no stars through the shape
+    if floor:
+        p.box(0, FLOOR, W - 1, FLOOR, 0)
+        p.shade(0, FLOOR, W - 1, FLOOR, 2)
     p.mid(shape_name, top, sx, sy)
     if extra:
         extra(p)
@@ -560,20 +554,20 @@ def dark(bands, shape_name, sx=3, sy=2, y=None, stars=40, ground=32, extra=None,
 
 def doom(bands=BONE):
     p = Pic(bands)
-    p.mid("skull", 5, 3, 2)
-    p.shade(0, 30, W - 1, H - 1, 3)
+    p.mid("skull", 1, 3, 2)
+    p.shade(0, FLOOR - 1, W - 1, FLOOR, 3)
     for x in (10, 80):
-        p.box(x + 2, 8, x + 3, 27)
-        p.box(x, 12, x + 5, 13)
+        p.box(x + 2, 4, x + 3, 21)
+        p.box(x, 8, x + 5, 9)
     return p
 
 
 def win(bands=GOLD):
     p = Pic(bands)
-    p.stars(26, 0, 35, 9)
-    p.box(22, 4, 73, 31, 0)
-    p.mid("star", 6, 3, 2)
-    for x, y in ((8, 8), (80, 20), (12, 24), (84, 6)):
+    p.stars(18, 0, H - 1, 9)
+    p.box(26, 0, 69, H - 1, 0)
+    p.mid("star", 0, 3, 2)
+    for x, y in ((6, 2), (80, 11), (12, 12), (82, 0)):
         p.put("star", x, y, 1, 1)
     return p
 
@@ -583,20 +577,20 @@ def paint():
 
     # ---- the title
     p = Pic(RAINBOW)
-    p.words("SWIPEVERSE", 6, 2, 2, 2, gap=2)
-    p.box(6, 14, 87, 14)
-    p.words("2600", 27, 18, 3, 3, gap=3)
-    p.put("card", 4, 20, 1, 1)
-    p.put("card", 81, 20, 1, 1)
-    p.words("<", 17, 24, 2, 1)
-    p.words(">", 72, 24, 2, 1)
+    p.words("SWIPEVERSE", 6, 1, 2, 2, gap=2)
+    p.box(6, 12, 87, 12)
+    p.words("2600", 26, 14, 3, 2, gap=3)
+    p.put("card", 4, 12, 1, 1)
+    p.put("card", 81, 12, 1, 1)
+    p.words("<", 17, 17, 2, 1)
+    p.words(">", 73, 17, 2, 1)
     out.append(p.save("title", "logo"))
 
     # ---- The Uneasy Crown
     d = ("decks", "10-uneasy-crown", "art")
-    out.append(lit(SUNSET, "castle", 4, 2, extra=lambda p: p.disc(78, 7, 5, 0)).save(*d, "cover"))
-    out.append(dark(GOLD, "crown", 4, 2, y=6).save(*d, "court"))
-    out.append(lit(BLOOD, "sword", 3, 2, y=3, ground=31).save(*d, "war"))
+    out.append(lit(SUNSET, "castle", 4, 2, extra=lambda p: p.disc(80, 5, 4, 0)).save(*d, "cover"))
+    out.append(dark(GOLD, "crown", 4, 2).save(*d, "court"))
+    out.append(lit(BLOOD, "sword", 3, 2).save(*d, "war"))
     out.append(dark(GOLD, "sack", 4, 2, stars=0).save(*d, "gold"))
     out.append(lit(DUSK, "chapel", 3, 2).save(*d, "faith"))
     out.append(doom().save(*d, "doom"))
@@ -604,68 +598,64 @@ def paint():
 
     # ---- Neon Alley
     d = ("decks", "20-neon-alley", "art")
-    p = Pic([(0, 0x64), (6, 0x66), (12, 0x58), (18, 0x5A), (24, 0x4A), (30, 0xAC)])
+    p = Pic([(0, 0x64), (6, 0x66), (12, 0x58), (18, 0x5A), (24, 0x4A), (33, 0xAC)])
     rnd = random.Random(7)
     x = 0
     while x < W:
-        w, top = rnd.choice((7, 9, 11, 13)), rnd.randrange(4, 22)
-        for yy in range(top + 1, 31, 2):
+        w, top = rnd.choice((7, 9, 11, 13)), rnd.randrange(2, 15)
+        for yy in range(top + 1, FLOOR - 1, 2):
             for xx in range(x + 1, min(x + w - 1, W), 2):
                 if rnd.random() < 0.6:
                     p.dot(xx, yy)
         p.box(x, top, min(x + w - 2, W - 1), top)
         x += w
-    p.shade(0, 32, W - 1, H - 1, 2)
-    p.stars(10, 0, 4, 2)
+    p.shade(0, FLOOR, W - 1, FLOOR, 2)
+    p.stars(8, 0, 2, 2)
     out.append(p.save(*d, "cover"))
-    out.append(dark(NIGHT, "eye", 4, 3, y=4, stars=0).save(*d, "ai"))
-    out.append(dark([(0, 0xC8), (12, 0xCA), (24, 0xDA)], "chip", 4, 2, y=6, stars=0).save(*d, "chip"))
-    out.append(dark(ROSE, "visor", 4, 2, y=6, stars=14).save(*d, "street"))
+    out.append(dark(NIGHT, "eye", 4, 2, stars=0).save(*d, "ai"))
+    out.append(dark([(0, 0xC8), (12, 0xCA), (24, 0xDA)], "chip", 4, 2, stars=0).save(*d, "chip"))
+    out.append(dark(ROSE, "visor", 4, 2, stars=10).save(*d, "street"))
     out.append(doom([(0, 0x54), (10, 0x56), (20, 0x58), (30, 0x5A)]).save(*d, "doom"))
     out.append(win([(0, 0xA8), (10, 0xAA), (20, 0xAC), (30, 0xAE)]).save(*d, "win"))
 
     # ---- Cat Overlord
     d = ("decks", "30-cat-overlord", "art")
-    out.append(lit(ROSE, "cat", 4, 2, ground=31, extra=lambda p: p.disc(16, 8, 5, 0)).save(*d, "cover"))
-    out.append(dark(SEA, "fish", 5, 3, y=7, stars=0).save(*d, "fish"))
-    out.append(lit(GOLD, "vase", 3, 2, ground=27, extra=lambda p: p.box(20, 27, 75, 28, 0)).save(*d, "vase"))
-    out.append(dark(GRASS, "human", 3, 2, y=5, stars=0).save(*d, "human"))
-    out.append(dark(GOLD, "box", 4, 2, stars=0, y=10).save(*d, "box"))
-    out.append(dark(BONE, "mouse", 4, 2, stars=0, y=7).save(*d, "mouse"))
+    out.append(lit(ROSE, "cat", 4, 2, extra=lambda p: p.disc(14, 5, 4, 0)).save(*d, "cover"))
+    out.append(dark(SEA, "fish", 5, 3, stars=0).save(*d, "fish"))
+    out.append(lit(GOLD, "vase", 3, 2, ground=22, extra=lambda p: p.box(20, 22, 75, 23, 0)).save(*d, "vase"))
+    out.append(dark(GRASS, "human", 3, 2, stars=0).save(*d, "human"))
+    out.append(dark(GOLD, "box", 4, 2, stars=0).save(*d, "box"))
+    out.append(dark(BONE, "mouse", 4, 2, stars=0).save(*d, "mouse"))
     out.append(doom(ROSE).save(*d, "doom"))
     out.append(win().save(*d, "win"))
 
     # ---- Doom Inc Intern
     d = ("decks", "40-doom-inc", "art")
-
-    def smoke(p):
-        for x, y in ((44, 2), (50, 0), (40, 0)):
-            p.box(x, y, x + 2, y + 1, 0)
-    out.append(lit(BLOOD, "volcano", 5, 2, ground=30, extra=smoke).save(*d, "cover"))
-    out.append(dark(DUSK, "boss", 4, 2, y=5, stars=0).save(*d, "boss"))
-    out.append(dark(GRASS, "raygun", 4, 2, y=8, stars=20).save(*d, "ray"))
-    out.append(dark(GOLD, "mug", 4, 2, y=6, stars=0).save(*d, "coffee"))
-    out.append(dark(SEA, "shark", 4, 2, y=8, stars=0).save(*d, "shark"))
+    out.append(lit(BLOOD, "volcano", 5, 2).save(*d, "cover"))
+    out.append(dark(DUSK, "boss", 4, 2, stars=0).save(*d, "boss"))
+    out.append(dark(GRASS, "raygun", 4, 2, stars=14).save(*d, "ray"))
+    out.append(dark(GOLD, "mug", 4, 2, stars=0).save(*d, "coffee"))
+    out.append(dark(SEA, "shark", 4, 2, stars=0).save(*d, "shark"))
     out.append(doom(BLOOD).save(*d, "doom"))
     out.append(win(GRASS).save(*d, "win"))
 
     # ---- Pizza Rocket
     d = ("decks", "50-pizza-rocket", "art")
-    out.append(dark(NIGHT, "rocket", 3, 2, y=3, stars=50, ground=34).save(*d, "cover"))
-    out.append(dark(GOLD, "pizza", 4, 2, y=4, stars=0).save(*d, "pizza"))
-    out.append(dark(GRASS, "alien", 5, 3, y=6, stars=24).save(*d, "alien"))
-    out.append(dark(DUSK, "planet", 4, 2, y=4, stars=40, ground=36).save(*d, "planet"))
-    out.append(dark(SEA, "ufo", 4, 3, y=5, stars=30).save(*d, "ufo"))
+    out.append(dark(NIGHT, "rocket", 3, 2, stars=40, floor=False).save(*d, "cover"))
+    out.append(dark(GOLD, "pizza", 4, 2, stars=0, floor=False).save(*d, "pizza"))
+    out.append(dark(GRASS, "alien", 5, 2, stars=18).save(*d, "alien"))
+    out.append(dark(DUSK, "planet", 4, 2, stars=30, floor=False).save(*d, "planet"))
+    out.append(dark(SEA, "ufo", 4, 2, stars=22).save(*d, "ufo"))
     out.append(doom(NIGHT).save(*d, "doom"))
     out.append(win().save(*d, "win"))
 
     # ---- Landfill 1983
     d = ("decks", "60-landfill-1983", "art")
-    out.append(lit(SUNSET, "dozer", 4, 2, ground=30).save(*d, "cover"))
-    out.append(dark(BONE, "cart", 4, 2, y=6, stars=0).save(*d, "cart"))
-    out.append(dark(ROSE, "stick", 4, 2, y=8, stars=0).save(*d, "stick"))
-    out.append(dark(SEA, "tv", 4, 2, y=5, stars=0).save(*d, "tv"))
-    out.append(lit(GOLD, "crate", 4, 2, ground=29).save(*d, "crate"))
+    out.append(lit(SUNSET, "dozer", 4, 2).save(*d, "cover"))
+    out.append(dark(BONE, "cart", 4, 2, stars=0).save(*d, "cart"))
+    out.append(dark(ROSE, "stick", 4, 2, stars=0).save(*d, "stick"))
+    out.append(dark(SEA, "tv", 4, 2, stars=0).save(*d, "tv"))
+    out.append(lit(GOLD, "crate", 4, 2).save(*d, "crate"))
     out.append(doom(SUNSET).save(*d, "doom"))
     out.append(win(RAINBOW).save(*d, "win"))
     return out

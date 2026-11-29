@@ -1,6 +1,6 @@
 """Pictures for SwipeVerse 2600.
 
-A picture on the cartridge is 96 dots across and 36 down. Every row has one
+A picture on the cartridge is 96 dots across and 25 down. Every row has one
 colour: a dot is either that colour or black. This tool turns a painting into
 such a picture, and keeps it as a small PNG (the "master") that can be opened
 and touched up in any pixel editor.
@@ -8,12 +8,12 @@ and touched up in any pixel editor.
     python3 tools/art.py import PAINTING MASTER.png [--focus 0.5] [--gamma 1.0] [--sat 1.4]
         Make a master from a painting of any size.
     python3 tools/art.py check MASTER.png ...
-        Check masters: 96 by 36, one colour a row besides black.
+        Check masters: 96 by 25, one colour a row besides black.
     python3 tools/art.py sheet OUT.png MASTER.png ...
         A contact sheet, drawn with the 2600's wide dots.
 
 A dot on the television is 12/7 as wide as a scanline is tall, and a row is
-two scanlines, so the picture is shown about 2.3 times as wide as it is
+two scanlines, so the picture is shown about 3.3 times as wide as it is
 tall. `import` crops the painting to that shape first: --focus says where,
 from 0 (the top) to 1 (the bottom).
 """
@@ -23,7 +23,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from palette import NTSC, rgb, nearest  # noqa: E402
 
-W, H = 96, 36
+W, H = 96, 25
 DOT_W, DOT_H = 12 / 7, 2.0                 # a dot, in scanline heights
 SHAPE = (W * DOT_W) / (H * DOT_H)          # the picture's width over its height on the television
 

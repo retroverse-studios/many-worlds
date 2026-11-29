@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SwipeVerse 2600</title>
-<meta name="description" content="Six small worlds on one Atari 2600 cartridge. Each card asks a question with two answers, and every answer costs you something. Play it in the browser.">
+<meta name="description" content="Six small worlds on one Atari 2600 cartridge. Each card asks a question with two answers, every answer costs you something, and your answers steer the story. Play it in the browser.">
 <meta property="og:title" content="SwipeVerse 2600">
 <meta property="og:description" content="Six small worlds on one Atari 2600 cartridge. Left or right. Every answer costs you something.">
 <meta property="og:image" content="https://retroverse-studios.github.io/swipeverse-2600/assets/title.png">
@@ -99,7 +99,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
   <div class="hero">
     <div>
       <h1>SwipeVerse <span>2600</span></h1>
-      <p class="lede">Six small worlds on one Atari 2600 cartridge. A card asks a question. You answer left or right. Every answer costs you something.</p>
+      <p class="lede">Six small worlds on one Atari 2600 cartridge. A card asks a question. You answer left or right. Every answer costs you something, and some of them come back.</p>
       <p>Rule a kingdom, run a block of a neon city, be a cat, survive an internship with a supervillain, deliver a pizza to Neptune, or spend 1983 as a game cartridge nobody is buying.</p>
       <div class="buttons">
         <a class="btn solid" href="#play">Play in the browser</a>
@@ -119,31 +119,31 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
 
   <section id="worlds">
     <h2>The worlds</h2>
-    <p>Each world is a deck of 12 to 14 cards with a story that forks. Each has its own four stats, eight ways to lose and two good endings.</p>
+    <p>Each world is a deck of 20 or so cards, and a run shows about eleven of them. Each has its own four stats, eight ways to lose and three good endings.</p>
     <div class="worlds">
       <article class="world">
-        <img src="assets/card-uneasy-crown.png" width="800" height="618" alt="A card from The Uneasy Crown: a crown, and the question CORONATION DAY. THE CROWN IS HEAVY AND THE CROWD IS WATCHING." loading="lazy">
+        <img src="assets/card-uneasy-crown.png" width="800" height="618" alt="A card from The Uneasy Crown: four coloured bars for ARMY, GOLD, FOLK and FAITH, a crown, and the question CORONATION DAY. THE CROWN IS HEAVY. THE CROWD IS STARING." loading="lazy">
         <div><h3>The Uneasy Crown</h3><p>The old king is dead. The crown is yours. So are his enemies.</p><p class="stats">ARMY &middot; GOLD &middot; FOLK &middot; FAITH</p></div>
       </article>
       <article class="world">
-        <img src="assets/card-neon-alley.png" width="800" height="618" alt="A card from Neon Alley: a face in a visor, and a fixer offering a stolen keycard." loading="lazy">
+        <img src="assets/card-neon-alley.png" width="800" height="618" alt="A card from Neon Alley: bars for GRID, CASH, CREW and DATA, a face in a visor, and a fixer sliding over a corp keycard." loading="lazy">
         <div><h3>Neon Alley</h3><p>The corps own the city. You own one block, a deck and a grudge.</p><p class="stats">GRID &middot; CASH &middot; CREW &middot; DATA</p></div>
       </article>
       <article class="world">
-        <img src="assets/cover-cat-overlord.png" width="800" height="618" alt="Cat Overlord's cover: a black cat against a pink sky." loading="lazy">
-        <div><h3>Cat Overlord</h3><p>You are the cat. The humans think the house is theirs. How sweet.</p><p class="stats">CLAWS &middot; SNACK &middot; STAFF &middot; SMUG</p></div>
+        <img src="assets/cover-cat-overlord.png" width="800" height="618" alt="Cat Overlord's cover: bars for CLAWS, SNACK, STAFF and SMUG over a black cat against a pink sky." loading="lazy">
+        <div><h3>Cat Overlord</h3><p>The house is yours. The staff do not know yet.</p><p class="stats">CLAWS &middot; SNACK &middot; STAFF &middot; SMUG</p></div>
       </article>
       <article class="world">
         <img src="assets/card-doom-inc.png" width="800" height="618" alt="A card from Doom Inc Intern: a volcano at sunset, and the question DAY ONE AT DOOM INC. THE LAIR IS A VOLCANO. PARKING IS EXTRA." loading="lazy">
         <div><h3>Doom Inc Intern</h3><p>Your first job. The boss is a supervillain. The coffee is free.</p><p class="stats">BOSS &middot; CASH &middot; GOONS &middot; DOOM</p></div>
       </article>
       <article class="world">
-        <img src="assets/card-pizza-rocket.png" width="800" height="618" alt="A card from Pizza Rocket: a slice of pizza, and the question ONE LARGE PEPPERONI FOR NEPTUNE. THIRTY MINUTES OR IT IS FREE." loading="lazy">
+        <img src="assets/card-pizza-rocket.png" width="800" height="618" alt="A card from Pizza Rocket: bars for HEAT, TIPS, FUEL and FAME, and a slice of pizza." loading="lazy">
         <div><h3>Pizza Rocket</h3><p>One large pepperoni for Neptune. Hot, on time, and in one piece.</p><p class="stats">HEAT &middot; TIPS &middot; FUEL &middot; FAME</p></div>
       </article>
       <article class="world">
         <img src="assets/cover-landfill-1983.png" width="800" height="618" alt="Landfill 1983's cover: a bulldozer against a sunset." loading="lazy">
-        <div><h3>Landfill 1983</h3><p>It is 1982. You are a game cartridge. Nobody is buying.</p><p class="stats">HYPE &middot; PRICE &middot; FANS &middot; BUGS</p></div>
+        <div><h3>Landfill 1983</h3><p>1982. You are a game cartridge. Nobody buys.</p><p class="stats">HYPE &middot; PRICE &middot; FANS &middot; BUGS</p></div>
       </article>
     </div>
   </section>
@@ -152,18 +152,19 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
     <h2>How to play</h2>
     <div class="two">
       <div>
-        <p>Four bars sit at the top of every card. They start half full. Push the joystick left or right to pick an answer. It lights up, and a dash appears under each stat it will move: short for a little, long for a lot. The dash does not say which way. That part is in the words.</p>
-        <p>Fire commits. Run a bar down to nothing and the run is over. Fill a bar and the run is over too. Too much gold brings a dragon.</p>
+        <p>Four bars sit at the top of every card, each in its own colour. They start half full. Push the joystick left or right to pick an answer. It lights up, and so do the bars it will move, with a dash under each name: short for a little, long for a lot. Nothing says which way. That part is in the words.</p>
+        <p>Fire commits. Run a bar down to nothing and the run is over. Fill a bar and the run is over too. Too much gold brings a dragon. A bar close to either end flashes white.</p>
+        <p>Your answers steer the story. Which card comes next depends on every answer so far, so the same answers tell the same tale and one changed answer tells another. Some answers come back: spare the witch, and she may turn up later with a cure.</p>
         <table>
           <tr><th></th><th>Choosing a world</th><th>In a run</th></tr>
           <tr><td>Left, right</td><td>The next world</td><td>Pick an answer</td></tr>
           <tr><td>Fire</td><td>Play it</td><td>Commit the answer</td></tr>
           <tr><td>RESET</td><td>The title</td><td>The deck again</td></tr>
-          <tr><td>SELECT</td><td></td><td>Back to the worlds</td></tr>
+          <tr><td>SELECT</td><td></td><td>Leave, back to the worlds</td></tr>
         </table>
-        <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/manual.md">The manual</a> has the rest.</p>
+        <p>In the player above, <kbd>Shift+Space</kbd> is SELECT and <kbd>Shift+Enter</kbd> is RESET. <a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/manual.md">The manual</a> has the rest.</p>
       </div>
-      <img class="screen" src="assets/ending.png" width="800" height="618" alt="An ending in Cat Overlord: a skull, the STAFF bar empty, and the words THE STAFF GET A GOLDFISH. LESS TROUBLE. YOU ARE REHOMED." loading="lazy">
+      <img class="screen" src="assets/ending.png" width="800" height="618" alt="An ending in Cat Overlord: a skull, the SNACK bar full, and the words YOU ARE NOW ROUND. YOU CANNOT REACH THE SILL. OR ANYTHING." loading="lazy">
     </div>
   </section>
 
@@ -171,16 +172,22 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
     <h2>Add a world of your own</h2>
     <div class="two">
       <div>
-        <p>A deck is a folder with one text file and a few pictures of 96 by 36 pixels. Drop it in <code>decks/</code>, run <code>make</code>, and the cartridge has another world. The 128K cartridge has room for about seven more.</p>
-        <p>The build checks every line fits the screen, that every card can be reached, and that the story can be won. A second tool plays each deck 8,000 times to see whether it is fair.</p>
+        <p>A deck is a folder with one text file and a few pictures of 96 by 25 pixels. Drop it in <code>decks/</code>, run <code>make</code>, and the cartridge has another world. The 128K cartridge has room for about five more.</p>
+        <p>An answer can set a flag, and a later card can need it. That is all it takes to make a choice come back. The build checks every line fits the screen and plays 3,000 runs to see that every card turns up. A second tool plays each deck 8,000 times to see whether it is fair.</p>
         <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/adding-a-deck.md">How to add a deck.</a></p>
       </div>
 <pre>[[card]]
-id = "vase"
-art = "vase"
-text = "A VASE SITS AT THE EDGE OF THE SHELF. IT IS LOOKING AT YOU."
-left = ["PUSH IT", "SMUG+3 STAFF-3"]
-right = ["LET IT LIVE", "SMUG-3 STAFF+2"]</pre>
+id = "witch"
+art = "faith"
+text = "A WITCH IN THE FOREST CURES THE SICK."
+left = ["PROTECT HER", "FOLK+3 FAITH-4", "set:witch"]
+right = ["HAND HER OVER", "FAITH+3 FOLK-3"]
+
+[[card]]
+id = "witch-cure"
+needs = "witch"
+text = "THE WITCH YOU SPARED IS BACK."
+...</pre>
     </div>
   </section>
 
@@ -189,9 +196,10 @@ right = ["LET IT LIVE", "SMUG-3 STAFF+2"]</pre>
     <ul>
       <li>The console's own 6507 does all the work. The cartridge only holds memory: 128K of ROM and 1K of RAM for the picture.</li>
       <li>The screen is 96 dots across and 80 rows down, the picture <a href="https://b3s23.retroverse.studio/">B3/S23</a> uses for Conway's Life. The 2600 cannot draw that many dots in one pass, so each frame draws half the columns. It flickers at 30 times a second, which a television's glow, or an emulator's phosphor setting, smooths over.</li>
-      <li>Every row has one colour, set as the beam comes round. That is where the sunsets come from.</li>
-      <li>Text is 24 characters to a line, so a card's question has about 65 characters to say what it has to say. The decks were written for that, not cut down to it.</li>
-      <li>A card's picture is 36 rows of 96 dots. SwipeVerse's paintings did not survive being shrunk that far, so these were drawn new at that size.</li>
+      <li>Every row has one colour, set as the beam comes round. That is where the sunsets come from, and why the four stats are stacked: one row, one colour.</li>
+      <li>The story is steered by one byte. Every answer is stirred into it with a shift register, the trick David Crane used to make Pitfall!'s 255 jungle screens, and the byte picks the next card. Nothing is random. The answers are the seed.</li>
+      <li>Text is 24 characters to a line, so a card's question has about 60 characters to say what it has to say. The decks were written for that, not cut down to it. M and W are drawn wide, two characters each, so they do not read as H.</li>
+      <li>A card's picture is 25 rows of 96 dots. SwipeVerse's paintings did not survive being shrunk that far, so these were drawn new at that size.</li>
     </ul>
     <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/how-it-works.md">How it works</a>, with the measurements.</p>
   </section>
@@ -200,7 +208,7 @@ right = ["LET IT LIVE", "SMUG-3 STAFF+2"]</pre>
     <h2>How it was made</h2>
     <p>SwipeVerse 2600 is a small relative of <a href="https://swipeverse.app/">SwipeVerse</a>, a card game for the browser with the same rules and much longer cards. Michael Borck had the idea and set the direction. The code, the decks, the pictures, the tests and this page were written with Claude, an AI model made by Anthropic, working in Claude Code, on 29 November 2026.</p>
     <p>It is built on the <a href="https://github.com/retroverse-studios/atari-lab-kit">Atari lab kit</a>, the framework under <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>.</p>
-    <p>What has been checked: a test plays every deck through in a cycle-exact model of the 6507 and compares every word, bar, picture and stat with the deck files, and every frame is 262 lines. What has not: nobody has run it on a real console yet, and nobody has sat and listened to the sound.</p>
+    <p>What has been checked: a test plays every deck through twice in a cycle-exact model of the 6507, beside a Python copy of the rules, and compares every card chosen, word, bar, picture and stat. Every frame is 262 lines. What has not: nobody has run it on a real console yet, played the decks through by hand, or sat and listened to the sound.</p>
   </section>
 </main>
 

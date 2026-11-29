@@ -1,125 +1,175 @@
 # The Uneasy Crown: the classic. You are the new monarch.
 title = "THE UNEASY CROWN"
-blurb = "THE OLD KING IS DEAD. THE CROWN IS YOURS. SO ARE HIS ENEMIES."
+blurb = "THE OLD KING IS DEAD. HIS FOES ARE YOURS."
 stats = ["ARMY", "GOLD", "FOLK", "FAITH"]
+icons = ["sword", "coin", "folk", "cross"]
 cover = "cover"
-
-[colours]
-bars = 0x1C
-pick = 0x1E
+length = 8
+finale = "jubilee-dragon"
 
 [endings]
 low = [
-  "WITH NO ARMY LEFT, THE NEIGHBOURS WALK IN AND TAKE THE THRONE.",
-  "THE TREASURY IS BARE. THE CROWN IS SOLD TO PAY THE COOK.",
-  "THE PEOPLE STORM THE GATE. YOU LEAVE BY A WINDOW.",
-  "THE BISHOP CALLS YOU A HERETIC. THE PYRE IS WARM.",
+  "NO ARMY LEFT. THE NEIGHBOURS STROLL IN AND TAKE THE THRONE.",
+  "THE VAULT IS BARE. THE CROWN IS SOLD TO PAY THE COOK.",
+  "THE PEOPLE STORM THE GATE. YOU LEAVE BY A HIGH TOILET.",
+  "THE BISHOP CALLS YOU A HERETIC. THE PYRE IS LIT.",
 ]
 high = [
   "YOUR GENERALS NO LONGER NEED A KING. THEY HAVE EACH OTHER.",
-  "SO MUCH GOLD THAT A DRAGON MOVES IN. IT KEEPS THE CASTLE.",
-  "THE PEOPLE LOVE YOU SO MUCH THEY VOTE. YOU LOSE.",
-  "THE CHURCH MAKES YOU A SAINT. SAINTS ARE ALWAYS DEAD.",
+  "SO RICH THAT A SECOND, BIGGER DRAGON ARRIVES. IT STAYS.",
+  "THE PEOPLE LOVE YOU. THEY HOLD A VOTE. YOU LOSE IT.",
+  "THE CHURCH DECLARES YOU A SAINT. SAINTS ARE ALL DEAD.",
 ]
 win = [
-  "TEN YEARS ON THE THRONE AND STILL A HEAD TO WEAR THE CROWN.",
+  "TEN YEARS ON THE THRONE AND STILL A HEAD TO PUT THE CROWN ON.",
   "YOU ABDICATE AT THE TOP AND OPEN A QUIET LITTLE INN.",
+  "YOU RULE ON, A DRAGON AS CHANCELLOR. TAXES ARRIVE EARLY.",
 ]
 
+# ---- the opening
 [[card]]
 id = "coronation"
 art = "court"
-text = "CORONATION DAY. THE CROWN IS HEAVY AND THE CROWD IS WATCHING."
+text = "CORONATION DAY. THE CROWN IS HEAVY. THE CROWD IS STARING."
 left = ["A FEAST FOR ALL", "FOLK+3 GOLD-3"]
 right = ["A PARADE OF SPEARS", "ARMY+3 FOLK-2"]
 
+# ---- the pool: eight of these a run, chosen by your answers so far
 [[card]]
 id = "taxes"
 art = "gold"
 text = "THE TREASURER COUGHS. THE ROOF LEAKS AND THE VAULT ECHOES."
-left = ["RAISE THE TAXES", "GOLD+4 FOLK-3"]
-right = ["SELL A FEW TITLES", "GOLD+2 ARMY-2"]
+left = ["RAISE THE TAXES", "GOLD+4 FOLK-4"]
+right = ["SELL A FEW TITLES", "GOLD+2 ARMY-3"]
 
 [[card]]
 id = "bishop"
 art = "faith"
-text = "THE BISHOP WANTS A CATHEDRAL. A BIG ONE. WITH HIS FACE ON IT."
-left = ["BUILD IT", "FAITH+4 GOLD-4", "border"]
-right = ["A NICE SHED, MAYBE", "FAITH-3 GOLD+1", "witch"]
+text = "THE BISHOP ASKS FOR A CATHEDRAL. A BIG ONE. HIS FACE ON IT."
+left = ["BUILD IT", "FAITH+4 GOLD-4"]
+right = ["A NICE SHED, PERHAPS", "FAITH-4 GOLD+1"]
 
 [[card]]
 id = "witch"
 art = "faith"
-text = "A WITCH IN THE WOODS CURES THE SICK. THE BISHOP IS FURIOUS."
-left = ["PROTECT HER", "FOLK+3 FAITH-4"]
-right = ["HAND HER OVER", "FAITH+3 FOLK-3"]
+text = "A WITCH IN THE FOREST CURES THE SICK. THE BISHOP IS FURIOUS."
+left = ["PROTECT HER", "FOLK+3 FAITH-4", "set:witch"]
+right = ["HAND HER OVER", "FAITH+3 FOLK-4"]
 
 [[card]]
 id = "border"
 art = "war"
-text = "RAIDERS BURN A BORDER TOWN. THE GENERAL SHARPENS HIS SWORD."
-left = ["RIDE TO WAR", "ARMY+2 GOLD-3 FOLK+1"]
-right = ["PAY THEM TO LEAVE", "GOLD-4 ARMY-2"]
+text = "RAIDERS BURN A BORDER VILLAGE. THE GENERAL POLISHES HIS BLADE."
+left = ["RIDE OUT", "ARMY+2 GOLD-4 FOLK+1"]
+right = ["PAY THE RAIDERS", "GOLD-4 ARMY-3"]
 
 [[card]]
 id = "dragon"
 art = "cover"
-text = "A DRAGON LANDS ON THE NORTH TOWER. IT WOULD LIKE A WORD."
-left = ["SEND THE KNIGHTS", "ARMY-4 FOLK+2"]
-right = ["OFFER IT A SALARY", "GOLD-3 ARMY+4"]
+text = "A DRAGON LANDS ON THE NORTH TURRET. IT HAS A PROPOSAL."
+left = ["SEND IN KNIGHTS", "ARMY-4 FOLK+2"]
+right = ["OFFER IT A SALARY", "GOLD-4 ARMY+4", "set:dragon"]
 
 [[card]]
 id = "jester"
 art = "court"
-text = "THE JESTER'S NEW SONG IS ABOUT YOU. THE COURT CANNOT STOP SINGING."
-left = ["LAUGH ALONG", "FOLK+2 ARMY-2"]
-right = ["THE DUNGEON", "ARMY+1 FOLK-3"]
+text = "THE JESTER HAS A SONG ABOUT YOU. THE COURT CAN'T STOP SINGING IT."
+left = ["LAUGH ALONG", "FOLK+2 ARMY-3", "set:jester"]
+right = ["THE DUNGEON", "ARMY+1 FOLK-4"]
 
 [[card]]
-id = "marriage"
+id = "proposal"
 art = "court"
-text = "A RICH NEIGHBOUR OFFERS A ROYAL MARRIAGE. THE PORTRAIT IS OF A HORSE."
-left = ["SAY I DO", "GOLD+4 FAITH-2"]
-right = ["STAY SINGLE", "FOLK+1 GOLD-2"]
+text = "A RICH NEIGHBOUR OFFERS A ROYAL SPOUSE. THE PORTRAIT IS OF A HORSE."
+left = ["SAY YES", "GOLD+4 FAITH-3"]
+right = ["STAY SINGLE", "FOLK+1 GOLD-3"]
 
 [[card]]
 id = "plague"
 art = "faith"
-text = "PLAGUE IN THE TOWN. THE PRIESTS SAY PRAY. THE DOCTOR SAYS WASH."
+text = "PLAGUE IN THE CITY. THE PRIESTS SAY PRAY. THE DOCTOR SAYS SOAP."
 left = ["PRAY HARDER", "FAITH+3 FOLK-4"]
-right = ["BUY SOAP FOR ALL", "FOLK+3 GOLD-3 FAITH-1"]
+right = ["SOAP FOR ALL", "FOLK+3 GOLD-4 FAITH-1"]
 
 [[card]]
-id = "tournament"
+id = "joust"
 art = "war"
-text = "THE KNIGHTS ARE BORED AND BREAKING THINGS. A TOURNAMENT?"
-left = ["LET THEM JOUST", "ARMY+2 GOLD-2 FOLK+2"]
-right = ["SEND THEM FARMING", "GOLD+2 ARMY-3"]
+text = "THE KNIGHTS ARE BORED AND BREAKING THINGS. A JOUST, PERHAPS?"
+left = ["LET THE KNIGHTS TILT", "ARMY+2 GOLD-3 FOLK+2"]
+right = ["OFF TO THE FIELDS", "GOLD+2 ARMY-4"]
 
 [[card]]
-id = "miracle"
+id = "turnip"
 art = "faith"
-text = "A PEASANT FINDS YOUR FACE IN A TURNIP. PILGRIMS ARE COMING."
-left = ["BLESS THE TURNIP", "FAITH+3 GOLD+2 FOLK-2"]
-right = ["EAT THE TURNIP", "FAITH-3 FOLK+2"]
-
-[[card]]
-id = "coup"
-art = "war"
-text = "YOUR COUSIN HAS AN ARMY, A CLAIM AND A VERY SMUG LETTER."
-left = ["FIGHT FOR IT", "ARMY-3 FOLK-1 FAITH+2", "harvest"]
-right = ["BUY HIS GENERALS", "GOLD-4 ARMY+3", "harvest"]
+text = "A PEASANT FINDS YOUR FACE IN A TURNIP. PILGRIMS ARE ARRIVING."
+left = ["BLESS THE TURNIP", "FAITH+3 GOLD+2 FOLK-3"]
+right = ["EAT THE TURNIP", "FAITH-4 FOLK+2"]
 
 [[card]]
 id = "harvest"
 art = "gold"
-text = "THE BEST HARVEST IN A HUNDRED YEARS. EVERYONE WANTS THE CREDIT."
-left = ["THANK THE FARMERS", "FOLK+3 FAITH-2"]
-right = ["THANK THE HEAVENS", "FAITH+3 FOLK-2"]
+text = "THE BEST HARVEST IN A CENTURY. EVERYONE CLAIMS THE CREDIT."
+left = ["THANK THE FIELD HANDS", "FOLK+3 FAITH-3"]
+right = ["THANK THE HEAVENS", "FAITH+3 FOLK-3"]
+
+[[card]]
+id = "spy"
+art = "court"
+text = "YOUR SPY SAYS THE DUKE IS PLOTTING. THE DUKE SAYS THE SPY IS."
+left = ["TRUST THE SPY", "ARMY+2 GOLD-3"]
+right = ["TRUST THE DUKE", "GOLD+3 ARMY-4"]
+
+[[card]]
+id = "cousin"
+art = "war"
+text = "YOUR COUSIN HAS AN ARMY, A CLAIM AND A VERY SNEERING LETTER."
+left = ["FIGHT FOR IT", "ARMY+1 FOLK-3", "to:battle"]
+right = ["BUY HIS GENERALS", "GOLD-4 ARMY+3"]
+
+# ---- cards that only turn up because of something you did
+[[card]]
+id = "witch-cure"
+needs = "witch"
+art = "faith"
+text = "THE WITCH YOU SPARED IS BACK. SHE HAS A CURE FOR YOUR GOUT."
+left = ["DRINK IT", "FOLK+2 FAITH-4 ARMY+1"]
+right = ["TIP IT OUT", "FAITH+2 FOLK-3"]
+
+[[card]]
+id = "dragon-raise"
+needs = "dragon"
+art = "cover"
+text = "YOUR HIRED DRAGON HAS HEARD OF UNIONS. IT ASKS FOR A RISE."
+left = ["PAY THE DRAGON", "GOLD-4 ARMY+2"]
+right = ["REFUSE", "ARMY-4 GOLD+2"]
+
+[[card]]
+id = "jester-seat"
+needs = "jester"
+art = "court"
+text = "THE JESTER IS BETTER LIKED THAN YOU. HE ASKS FOR A COUNCIL SEAT."
+left = ["A SEAT IT IS", "FOLK+3 FAITH-3 ARMY-1"]
+right = ["A SHORT ROPE", "FOLK-4 ARMY+2"]
+
+# ---- the story's own cards: reached only by an answer that leads to them
+[[card]]
+id = "battle"
+art = "war"
+text = "SUNRISE. YOUR COUSIN'S ARMY IS LARGER THAN HIS LETTER SAID."
+left = ["CHARGE", "ARMY-4 FOLK+2"]
+right = ["A DUEL, JUST US", "ARMY+2 FAITH-3"]
+
+[[card]]
+id = "jubilee-dragon"
+needs = "dragon"
+art = "cover"
+text = "TEN YEARS A RULER. THE DRAGON HOLDS THE CAKE AND EYES THE GUESTS."
+left = ["RULE ON, WITH IT", "ARMY+1 GOLD-1", "to:win3"]
+right = ["RETIRE TO AN INN", "GOLD-3 FOLK+1", "to:win2"]
 
 [[card]]
 id = "jubilee"
 art = "court"
-text = "TEN YEARS A MONARCH. THE CROWN STILL FITS. WHAT NOW?"
-left = ["RULE ON", "ARMY+1 GOLD-1", "win"]
-right = ["RETIRE TO AN INN", "GOLD-2 FOLK+1", "win2"]
+text = "TEN YEARS A RULER. THE CROWN STILL FITS. SO DOES YOUR HEAD."
+left = ["RULE ON", "ARMY+1 GOLD-1", "to:win"]
+right = ["RETIRE TO AN INN", "GOLD-3 FOLK+1", "to:win2"]

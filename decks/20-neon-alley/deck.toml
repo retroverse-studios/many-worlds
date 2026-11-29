@@ -1,17 +1,19 @@
 # Neon Alley: cyberpunk. One block against the megacorps.
 title = "NEON ALLEY"
-blurb = "THE CORPS OWN THE CITY. YOU OWN ONE BLOCK, A DECK AND A GRUDGE."
+blurb = "THE CORPS OWN THE CITY. YOU OWN A GRUDGE."
 stats = ["GRID", "CASH", "CREW", "DATA"]
+icons = ["bolt", "tag", "crowd", "chip"]
 cover = "cover"
+length = 8
+finale = "dawn-ai"
 
 [colours]
-names = 0xAC
-bars = 0x5A
+stats = [0x10, 0xC0, 0x50, 0xA0]            # yellow, green, magenta, cyan
 pick = 0xAE
 
 [endings]
 low = [
-  "THE CORPS CUT YOUR POWER, YOUR NET AND YOUR NAME. YOU ARE OFFLINE.",
+  "THE CORPS CUT YOUR NET, YOUR POWER AND YOUR NAME. YOU ARE OFFLINE.",
   "EVICTED BY AN ALGORITHM. YOUR BED IS NOW A BILLBOARD.",
   "THE STREET FORGETS YOUR FACE, THEN REMEMBERS IT WITH BRICKS.",
   "YOU WALK BLIND INTO THE TRAP. IT WAS LABELLED TRAP.",
@@ -25,95 +27,162 @@ high = [
 win = [
   "THE BLOCK IS YOURS. SMALL, LOUD, AND NOBODY'S PROPERTY.",
   "YOU LIVE IN THE NET NOW. THE RENT IS ZERO. THE VIEW IS ALL.",
+  "YOU AND THE FRIDGE BUY THE CORP. IT IS CHAIRMAN. YOU GET ICE.",
 ]
 
+# ---- the opening
 [[card]]
 id = "fixer"
 art = "street"
-text = "A FIXER SLIDES A STOLEN CORP KEYCARD ACROSS THE BAR."
-left = ["PASS", "CASH+2 DATA-2"]
-right = ["BUY IT", "CASH-3 GRID+3"]
+text = "YOUR FIRST NIGHT AS BOSS. A FIXER SLIDES OVER A CORP KEYCARD."
+left = ["PASS", "CASH+3 DATA-3"]
+right = ["BUY IT", "CASH-3 GRID+4"]
 
-[[card]]
-id = "blackout"
-art = "cover"
-text = "THE BLOCK IS DARK AGAIN. THE CORP GRID HUMS NEXT DOOR."
-left = ["LEAVE IT", "CREW-3 GRID+1"]
-right = ["SPLICE IN", "CREW+3 GRID-2 DATA+1"]
-
-[[card]]
-id = "ripper"
-art = "chip"
-text = "A RIPPERDOC HAS BANNED NEURAL WARE. HALF PRICE. NO REFUNDS."
-left = ["WALK AWAY", "DATA-2 CREW+2"]
-right = ["JACK IT IN", "DATA+4 CASH-3"]
-
+# ---- the pool: eight of these a run, chosen by your answers so far
 [[card]]
 id = "megacorp"
 art = "cover"
 text = "THE MEGACORP WANTS TO HIRE YOU. QUIETLY. THE PAY IS OBSCENE."
-left = ["SPIT ON IT", "GRID-2 CREW+3"]
-right = ["SIGN", "CASH+4 CREW-4"]
-
-[[card]]
-id = "ai"
-art = "ai"
-text = "A ROGUE AI ASKS YOU, VERY POLITELY, TO OPEN ONE SMALL PORT."
-left = ["DENY", "DATA-2 GRID+2", "riot"]
-right = ["OPEN IT", "DATA+4 GRID-3", "fridge"]
-
-[[card]]
-id = "fridge"
-art = "ai"
-text = "THE AI LIVES IN YOUR FRIDGE NOW. IT HAS IDEAS ABOUT THE MARKET."
-left = ["PULL THE PLUG", "DATA-3 GRID+2"]
-right = ["INVEST", "CASH+4 GRID-2 DATA+1"]
+left = ["SPIT ON IT", "GRID-3 CREW+3"]
+right = ["SIGN", "CASH+4 CREW-3 DATA-2", "set:corp"]
 
 [[card]]
 id = "riot"
 art = "street"
 text = "RIOT ON LEVEL 9. THE GANGS WANT GUNS. THE COPS WANT NAMES."
-left = ["ARM THE GANGS", "CREW+3 GRID-3"]
-right = ["GIVE NAMES", "GRID+3 CREW-4"]
+left = ["ARM THE GANGS", "CREW+4 GRID-3", "set:gang"]
+right = ["GIVE NAMES", "GRID+4 CREW-4"]
 
 [[card]]
-id = "drone"
-art = "cover"
-text = "A DELIVERY DRONE CRASHES ON YOUR ROOF. THE BOX IS TICKING."
-left = ["OPEN IT", "DATA+3 CREW-2"]
-right = ["SELL IT SEALED", "CASH+3 DATA-2"]
-
-[[card]]
-id = "noodles"
-art = "street"
-text = "YOUR NOODLE GUY IS A CORP INFORMANT. HIS BROTH IS PERFECT."
-left = ["EXPOSE HIM", "CREW+2 GRID-2"]
-right = ["KEEP EATING", "GRID+2 DATA-2"]
+id = "doc"
+art = "chip"
+text = "A BACK-ALLEY DOC HAS BANNED NEURAL WARE. HALF PRICE. NO REFUNDS."
+left = ["WALK AWAY", "DATA-4 CREW+2"]
+right = ["JACK IT IN", "DATA+4 CASH-4", "set:ware"]
 
 [[card]]
 id = "kid"
 art = "chip"
 text = "A KID HACKER BREAKS YOUR FIREWALL FOR FUN AND LEAVES A SMILEY."
-left = ["HIRE THE KID", "CREW+2 DATA+2 CASH-3"]
-right = ["REPORT THE KID", "GRID+2 CREW-3"]
+left = ["HIRE THE KID", "CREW+2 DATA+3 CASH-4", "set:kid"]
+right = ["REPORT THE KID", "GRID+3 DATA-3 CREW-1"]
+
+[[card]]
+id = "ai"
+art = "ai"
+text = "A ROGUE AI ASKS YOU, VERY POLITELY, TO OPEN ONE SMALL PORT."
+left = ["DENY", "DATA-4 GRID+2"]
+right = ["OPEN IT", "DATA+4 GRID-3", "set:ai to:fridge"]
+
+[[card]]
+id = "blackout"
+art = "cover"
+text = "THE BLOCK IS DARK AGAIN. THE CORP GRID HUMS NEXT DOOR."
+left = ["LIGHT CANDLES", "CREW-4 GRID+2"]
+right = ["SPLICE IN", "CREW+3 GRID-3 DATA+1"]
+
+[[card]]
+id = "drone"
+art = "cover"
+text = "A DELIVERY DRONE CRASHES ON YOUR ROOF. THE BOX IS TICKING."
+left = ["OPEN IT", "DATA+3 CREW-3"]
+right = ["SELL IT SEALED", "CASH+4 DATA-3"]
+
+[[card]]
+id = "noodles"
+art = "street"
+text = "YOUR NOODLE GUY IS A CORP INFORMANT. HIS BROTH IS PERFECT."
+left = ["EXPOSE HIM", "CREW+3 GRID-2 DATA-1"]
+right = ["KEEP EATING", "GRID+3 DATA-3"]
 
 [[card]]
 id = "rent"
 art = "chip"
 text = "RENT IS DUE. YOUR LANDLORD IS AN ALGORITHM. NO MERCY."
 left = ["PAY UP", "CASH-4 GRID+2"]
-right = ["HACK THE LEDGER", "CASH+2 DATA-2 GRID-2"]
+right = ["HACK THE LEDGER", "CASH+3 DATA-2 GRID-3"]
 
 [[card]]
 id = "heist"
 art = "cover"
-text = "THE CREW HAS A PLAN: THE CORP VAULT, TONIGHT, THROUGH THE VENTS."
-left = ["TOO RISKY", "CREW-3 DATA+1"]
-right = ["WE GO", "CASH+4 GRID-4 CREW+1"]
+text = "THE CREW HAS A PLAN. THE CORP VAULT, TONIGHT, THROUGH THE VENTS."
+left = ["TOO RISKY", "CREW-4 DATA+2"]
+right = ["WE GO", "CREW+2 GRID-3", "to:vault"]
+
+[[card]]
+id = "vending"
+art = "street"
+text = "THE SNACK MACHINES HAVE A UNION. THEY WANT POWER. THE PLUG KIND."
+left = ["PLUG THEM ALL IN", "GRID-4 CASH+3"]
+right = ["UNPLUG THE LEADER", "GRID+3 CREW-4"]
+
+[[card]]
+id = "cop"
+art = "street"
+text = "A COP OFFERS PROTECTION. HIS BADGE IS A STICKER. HIS GUN IS NOT."
+left = ["PAY HIM", "CASH-4 GRID+3"]
+right = ["PEEL THE STICKER", "CREW+3 GRID-3 DATA+1"]
+
+# ---- the story's own cards: reached only by an answer that leads to them
+[[card]]
+id = "fridge"
+art = "ai"
+text = "THE AI LIVES IN YOUR FRIDGE NOW. IT HAS IDEAS ABOUT THE MARKET."
+left = ["JUST CHILL THE MILK", "DATA-4 GRID+3"]
+right = ["INVEST", "CASH+4 GRID-3 DATA+1"]
+
+[[card]]
+id = "vault"
+art = "cover"
+text = "THE VAULT HOLDS NO CASH. JUST ONE SERVER AND A GUARD, ASLEEP."
+left = ["TAKE THE SERVER", "DATA+4 GRID-3"]
+right = ["ROB THE GUARD", "CASH+3 CREW-2"]
+
+# ---- cards that only turn up because of something you did
+[[card]]
+id = "gang-back"
+needs = "gang"
+art = "street"
+text = "THE GANG YOU ARMED IS BACK. THEY WANT A LOGO AND A DENTAL PLAN."
+left = ["FUND THE DENTIST", "CASH-4 CREW+3"]
+right = ["TAKE THE GUNS BACK", "GRID+2 CREW-4"]
+
+[[card]]
+id = "ware-update"
+needs = "ware"
+art = "chip"
+text = "THE WARE YOU JACKED IN HAS AN UPDATE. IT WILL RESTART YOU."
+left = ["INSTALL NOW", "DATA+4 CREW-2"]
+right = ["REMIND ME LATER", "DATA-4 GRID+2"]
+
+[[card]]
+id = "kid-back"
+needs = "kid"
+art = "chip"
+text = "THE KID YOU HIRED GOT INTO THE CORP PAYROLL. YOU ARE NOW A VP."
+left = ["DRAW THE SALARY", "CASH+4 CREW-3"]
+right = ["LEAK THE PAYROLL", "DATA+3 GRID-4 CREW+1"]
+
+[[card]]
+id = "corp-back"
+needs = "corp"
+art = "cover"
+text = "THE CORP YOU SIGNED WITH HAS A FIRST JOB. EVICT YOUR NEIGHBOURS."
+left = ["DO THE JOB", "CASH+3 CREW-4"]
+right = ["LOSE THE MEMO", "GRID-4 CREW+2"]
+
+# ---- the finale: the fridge's version first, then everyone else's
+[[card]]
+id = "dawn-ai"
+needs = "ai"
+art = "ai"
+text = "DAWN. THE LIGHTS ARE ON. THE FRIDGE HAS DRAFTED A TAKEOVER BID."
+left = ["SIGN THE BID", "CASH+1 CREW-1", "to:win3"]
+right = ["UPLOAD YOURSELF", "DATA+1 CREW-1", "to:win2"]
 
 [[card]]
 id = "dawn"
 art = "ai"
 text = "DAWN. THE CITY IS STILL OWNED. BUT YOUR BLOCK HAS ITS LIGHTS ON."
-left = ["STAY AND FIGHT", "CREW+1 CASH-1", "win"]
-right = ["UPLOAD YOURSELF", "DATA+1 CREW-1", "win2"]
+left = ["STAY AND FIGHT", "CREW+1 CASH-1", "to:win"]
+right = ["UPLOAD YOURSELF", "DATA+1 CREW-1", "to:win2"]

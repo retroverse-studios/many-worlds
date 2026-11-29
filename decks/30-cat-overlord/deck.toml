@@ -1,126 +1,201 @@
 # Cat Overlord: you are the cat. The humans are staff.
 title = "CAT OVERLORD"
-blurb = "YOU ARE THE CAT. THE HUMANS THINK THE HOUSE IS THEIRS. HOW SWEET."
+blurb = "THE HOUSE IS YOURS. THE STAFF DO NOT KNOW YET."
 stats = ["CLAWS", "SNACK", "STAFF", "SMUG"]
+icons = ["paw", "fish", "folk", "smile"]
 cover = "cover"
+length = 8
+finale = "throne-mice"
 
 [colours]
-names = 0x5C
-bars = 0x3A
 pick = 0x4E
 
 [endings]
 low = [
   "NOBODY FEARS YOU. THE DOG WEARS YOUR COLLAR NOW.",
-  "THE BOWL IS EMPTY. YOU FADE AWAY, DRAMATICALLY, BY THE DOOR.",
+  "THE BOWL IS EMPTY. YOU FADE AWAY BY THE DOOR, LOUDLY.",
   "THE STAFF GET A GOLDFISH. LESS TROUBLE. YOU ARE REHOMED.",
   "YOU FETCH A BALL. YOU HAVE BECOME A DOG.",
 ]
 high = [
   "TOO FERAL. THE STAFF MOVE OUT. YOU RULE AN EMPTY HOUSE.",
-  "YOU ARE NOW ROUND. YOU CANNOT REACH THE WINDOWSILL. OR ANYTHING.",
+  "YOU ARE NOW ROUND. YOU CANNOT REACH THE SILL. OR ANYTHING.",
   "THEY LOVE YOU SO MUCH THEY BUY YOU A SWEATER. AND A HAT.",
   "SO SMUG YOU STOP BLINKING. THE VET IS CALLED.",
 ]
 win = [
   "YOU PURR. THE STAFF BELIEVE IT IS FOR THEM. LET THEM.",
   "THE NIGHT IS YOURS. BREAKFAST IS AT FIVE. THEY KNOW.",
+  "THE MICE PAY IN CHEESE. THE STAFF PAY IN TUNA. YOU RULE BOTH.",
 ]
 
+# A draw starts somewhere in the file and takes the first card after that
+# point that can be shown. So the order below is on purpose. A card that
+# needs a flag sits where it catches the most draws once its flag is set:
+# just after the opening, or after cards that are out of the pool. Moved
+# to the end of the file they turned up in about 1 run in 20.
+
+# ---- the opening
 [[card]]
 id = "dawn"
 art = "human"
 text = "5 A.M. THE STAFF ARE ASLEEP. YOUR BOWL IS ONLY HALF FULL."
-left = ["SCREAM", "SNACK+3 STAFF-3"]
-right = ["WAIT NOBLY", "SMUG-2 STAFF+2"]
+left = ["SCREAM", "SNACK+3 STAFF-4"]
+right = ["WAIT NOBLY", "STAFF+3 SNACK-4"]
+
+# ---- the pool: eight of these a run, chosen by your answers so far.
+# ---- A card with `needs` only turns up because of something you did.
+[[card]]
+id = "baby-crawl"
+needs = "baby"
+art = "human"
+text = "THE SMALL HUMAN YOU GUARDED CAN CRAWL. IT WANTS YOUR TAIL."
+left = ["LEND THE TAIL", "STAFF+3 SMUG-4"]
+right = ["GO UP THE CURTAINS", "CLAWS+3 STAFF-3"]
+
+[[card]]
+id = "mice-trap"
+needs = "mice"
+art = "mouse"
+text = "THE MICE YOU SPARED ARE LOUD. THE STAFF BUY A TRAP."
+left = ["SPRING IT YOURSELF", "SNACK+2 CLAWS-4"]
+right = ["LOOK BUSY", "STAFF+3 SNACK-4"]
 
 [[card]]
 id = "vase"
 art = "vase"
 text = "A VASE SITS AT THE EDGE OF THE SHELF. IT IS LOOKING AT YOU."
-left = ["PUSH IT", "SMUG+3 STAFF-3"]
-right = ["LET IT LIVE", "SMUG-3 STAFF+2"]
-
-[[card]]
-id = "box"
-art = "box"
-text = "A PARCEL ARRIVES. THE GIFT IS BORING. THE BOX IS PERFECT."
-left = ["CLAIM THE BOX", "SMUG+2 CLAWS-2"]
-right = ["SHRED THE BOX", "CLAWS+3 STAFF-2"]
+left = ["PUSH IT", "SMUG+4 STAFF-4", "set:vase"]
+right = ["LET IT LIVE", "STAFF+3 SMUG-4"]
 
 [[card]]
 id = "mouse"
 art = "mouse"
 text = "A MOUSE IN THE KITCHEN. IT OFFERS YOU HALF THE CHEESE."
-left = ["TAKE THE DEAL", "SNACK+3 CLAWS-3", "cousins"]
-right = ["NO DEALS", "CLAWS+3 SNACK-2", "vet"]
+left = ["TAKE THE DEAL", "SNACK+4 CLAWS-3", "set:mice to:cousins"]
+right = ["NO DEALS", "CLAWS+3 SNACK-3"]
 
+# reached only by taking the mouse's deal
 [[card]]
 id = "cousins"
 art = "mouse"
 text = "THE MOUSE HAS MOVED IN ITS COUSINS. THEY CALL YOU BOSS."
-left = ["RUN A SYNDICATE", "SNACK+3 STAFF-3"]
-right = ["EVICTIONS", "CLAWS+3 SMUG-2"]
+left = ["RUN A SYNDICATE", "SNACK+4 STAFF-3"]
+right = ["COUSINS PAY DOUBLE", "SMUG+3 CLAWS-3"]
 
 [[card]]
-id = "vet"
-art = "human"
-text = "THE CARRIER IS OUT. THE STAFF ARE USING THE NICE VOICE."
-left = ["HIDE IN THE WALL", "SMUG+2 STAFF-3"]
-right = ["GO WITH DIGNITY", "STAFF+3 SMUG-3 CLAWS-1"]
+id = "vase-back"
+needs = "vase"
+art = "vase"
+text = "THE VASE YOU PUSHED IS BACK. GLUED. ON A HIGHER SHELF."
+left = ["CLIMB. PUSH.", "CLAWS+2 SMUG+2 STAFF-4"]
+right = ["ADMIRE THE GLUE", "STAFF+2 SMUG-4"]
+
+[[card]]
+id = "dog-back"
+needs = "dog"
+art = "cover"
+text = "THE DOG YOU ALLOWED IS BACK. IT IS ASLEEP IN YOUR BED."
+left = ["USE IT AS A PILLOW", "SMUG+3 CLAWS-4"]
+right = ["RECLAIM THE BED", "CLAWS+3 STAFF-3"]
 
 [[card]]
 id = "dog"
 art = "cover"
 text = "THE NEIGHBOUR'S DOG IS VISITING. IT WANTS TO BE FRIENDS."
-left = ["ONE SWIFT SLAP", "CLAWS+3 STAFF-2"]
-right = ["ALLOW IT", "STAFF+2 SMUG-3"]
+left = ["ONE SWIFT SLAP", "CLAWS+3 STAFF-3"]
+right = ["ALLOW IT", "STAFF+3 SNACK-4", "set:dog"]
 
 [[card]]
 id = "laptop"
 art = "human"
-text = "THE STAFF IS TYPING. THE KEYBOARD IS WARM AND UNGUARDED."
-left = ["SIT ON IT", "SMUG+3 STAFF-2"]
-right = ["SUPERVISE", "STAFF+2 SMUG-2"]
+text = "THE STAFF ARE TYPING. THE KEYBOARD IS WARM AND UNGUARDED."
+left = ["SIT ON IT", "SMUG+4 STAFF-3"]
+right = ["SUPERVISE", "STAFF+3 SNACK-3"]
+
+[[card]]
+id = "box"
+art = "box"
+text = "A PARCEL ARRIVES. THE GIFT IS BORING. THE BOX IS PERFECT."
+left = ["CLAIM THE BOX", "SMUG+4 CLAWS-3"]
+right = ["SHRED THE BOX", "CLAWS+4 STAFF-2"]
+
+[[card]]
+id = "vet"
+art = "human"
+text = "THE CARRIER IS OUT. THE STAFF ARE USING THE NICE VOICE."
+left = ["HIDE IN THE WALL", "SMUG+3 SNACK-3 STAFF-2"]
+right = ["GO WITH DIGNITY", "STAFF+3 SMUG-3", "to:vet-table"]
+
+# reached only by going with dignity
+[[card]]
+id = "vet-table"
+art = "human"
+text = "THE VET HOLDS A THERMOMETER. YOU KNOW WHERE IT GOES."
+left = ["BITE THE VET", "CLAWS+4 STAFF-4"]
+right = ["THINK OF TUNA", "SNACK+2 SMUG-4"]
 
 [[card]]
 id = "salmon"
 art = "fish"
 text = "A WHOLE SALMON, COOLING ON THE COUNTER. NOBODY IS WATCHING."
 left = ["TAKE IT ALL", "SNACK+5 STAFF-4"]
-right = ["ONE POLITE BITE", "SNACK+2 SMUG-2"]
-
-[[card]]
-id = "bath"
-art = "human"
-text = "THE WORD BATH HAS BEEN SPOKEN ALOUD IN THIS HOUSE."
-left = ["DRAW BLOOD", "CLAWS+3 STAFF-4"]
-right = ["GO LIMP", "STAFF+2 SMUG-4"]
+right = ["ONE POLITE BITE", "SNACK+2 SMUG-3"]
 
 [[card]]
 id = "baby"
 art = "human"
 text = "THE STAFF BRING HOME A SMALL LOUD HUMAN. IT HAS YOUR SPOT."
-left = ["GUARD IT", "STAFF+4 SMUG-2 CLAWS-1"]
-right = ["PLOT", "SMUG+2 STAFF-3"]
+left = ["GUARD IT", "STAFF+4 SMUG-3 CLAWS-2", "set:baby"]
+right = ["PLOT", "SMUG+3 STAFF-4"]
+
+[[card]]
+id = "dot"
+art = "cover"
+text = "THE RED DOT IS BACK. IT CANNOT BE CAUGHT. YOU KNOW THIS."
+left = ["CHASE IT ANYWAY", "CLAWS+4 SMUG-4"]
+right = ["IGNORE IT. COOLLY.", "SMUG+4 CLAWS-3"]
 
 [[card]]
 id = "diet"
 art = "fish"
-text = "NEW FOOD. THE BAG SAYS LIGHT. THE BAG IS LYING ABOUT FOOD."
-left = ["HUNGER STRIKE", "SNACK-4 SMUG+3"]
-right = ["EAT. JUDGE THEM.", "SNACK+2 SMUG-2"]
+text = "NEW FOOD. THE BAG SAYS LIGHT. IT TASTES OF THE BAG."
+left = ["HUNGER STRIKE", "SMUG+3 SNACK-5"]
+right = ["EAT. JUDGE THEM.", "SNACK+2 SMUG-3"]
 
 [[card]]
 id = "zoomies"
 art = "cover"
 text = "3 A.M. A GREAT ENERGY RISES. THE HALLWAY IS LONG AND EMPTY."
-left = ["RUN. SCREAM.", "CLAWS+2 STAFF-3 SMUG+1"]
-right = ["SLEEP ON THE STAFF", "STAFF+3 CLAWS-2"]
+left = ["RUN. SCREAM.", "CLAWS+3 STAFF-4"]
+right = ["SLEEP ON THE STAFF", "STAFF+3 CLAWS-3"]
+
+[[card]]
+id = "bath"
+art = "human"
+text = "THE WORD BATH HAS BEEN SPOKEN ALOUD IN THIS HOUSE."
+left = ["DRAW BLOOD", "CLAWS+4 STAFF-4"]
+right = ["GO LIMP", "STAFF+3 SMUG-4"]
+
+[[card]]
+id = "guest"
+art = "human"
+text = "A GUEST SAYS SHE IS NOT A CAT PERSON. SHE HAS A LAP."
+left = ["TAKE THE LAP", "SMUG+4 STAFF-2"]
+right = ["VANISH UPSTAIRS", "STAFF+3 SMUG-3"]
+
+# ---- the finale: the first is for runs that took the mouse's deal
+[[card]]
+id = "throne-mice"
+needs = "mice"
+art = "mouse"
+text = "EVENING. THE LAP IS FREE. THE MICE HAVE LAID ON A CHEESE BOARD."
+left = ["RULE STAFF AND MICE", "SNACK+1 STAFF-1", "to:win3"]
+right = ["WALK THE ROOFTOPS", "CLAWS+1 SNACK-1", "to:win2"]
 
 [[card]]
 id = "throne"
 art = "cover"
 text = "EVENING. THE WARM LAP IS FREE. THE HOUSE IS QUIET. YOU RULE."
-left = ["ACCEPT THE LAP", "STAFF+1 CLAWS-1", "win"]
-right = ["WALK THE ROOFTOPS", "CLAWS+1 STAFF-1", "win2"]
+left = ["ACCEPT THE LAP", "STAFF+1 CLAWS-1", "to:win"]
+right = ["WALK THE ROOFTOPS", "CLAWS+1 SNACK-1", "to:win2"]

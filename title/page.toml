@@ -1,10 +1,9 @@
 # The carousel's first page: the title.
 heading = "RETROVERSE STUDIOS"
-blurb = "MANY WORLDS ON ONE CARTRIDGE. EVERY ANSWER COSTS YOU SOMETHING."
+blurb = "EVERY ANSWER COSTS YOU SOMETHING."
 hint1 = "LEFT OR RIGHT: A WORLD"
 hint2 = "FIRE: PLAY IT"
 
 [colours]
-names = 0x0A
 text = 0x0E
 idle = 0x1C

@@ -1,13 +1,17 @@
 # Landfill 1983: you are a game cartridge that nobody is buying.
+#
+# The order of the cards matters here. A draw starts somewhere in the file and
+# takes the next pool card after that spot, so a card that follows a run of
+# cards outside the pool turns up far more often. That is why the two story
+# scenes sit between pool cards, and why a card that needs a flag sits right
+# under the card that sets it.
 title = "LANDFILL 1983"
-blurb = "IT IS 1982. YOU ARE A GAME CARTRIDGE. NOBODY IS BUYING."
+blurb = "1982. YOU ARE A GAME CARTRIDGE. NOBODY BUYS."
 stats = ["HYPE", "PRICE", "FANS", "BUGS"]
+icons = ["horn", "tag", "heart", "bug"]
 cover = "cover"
-
-[colours]
-names = 0x2C
-bars = 0x38
-pick = 0x1E
+length = 8
+finale = "trucks-kid"
 
 [endings]
 low = [
@@ -25,8 +29,10 @@ high = [
 win = [
   "BEHIND GLASS, IN SOFT LIGHT. PEOPLE WHISPER. YOU ARE HISTORY.",
   "A LIVING ROOM FLOOR. A WARM TV. SOMEONE BLOWS ON YOU AND GRINS.",
+  "THE KID TAKES YOU HOME. FORTY YEARS ON, HIS KID FALLS IN YOUR PIT.",
 ]
 
+# ---- the opening
 [[card]]
 id = "shelf"
 art = "cart"
@@ -34,12 +40,37 @@ text = "CHRISTMAS 1982. YOU ARE A NEW GAME CARTRIDGE. THE SHELF IS CROWDED."
 left = ["LOUD BOX ART", "HYPE+3 FANS-2"]
 right = ["QUIET DIGNITY", "HYPE-3 FANS+2"]
 
+# ---- the pool: eight of these a run, chosen by your answers so far.
+# ---- A card with `needs` only turns up because of the answer above it.
 [[card]]
-id = "deadline"
+id = "review"
+art = "stick"
+text = "A REVIEWER PLUGS YOU IN. HE FINDS THE PIT YOU KEEP FALLING INTO."
+left = ["CALL IT A FEATURE", "BUGS+2 HYPE+2 FANS-3", "set:lied"]
+right = ["QUIETLY FIX IT", "BUGS-4 HYPE-2"]
+
+[[card]]
+id = "review-back"
+needs = "lied"
+art = "stick"
+text = "THE REVIEWER YOU LIED TO GIVES YOU 2 OUT OF 10. ONE IS FOR THE BOX."
+left = ["QUOTE THE 2 ON THE BOX", "HYPE+4 FANS-3"]
+right = ["SEND A FIXED COPY", "BUGS-3 PRICE-3 FANS+2"]
+
+[[card]]
+id = "sequel"
 art = "tv"
-text = "THE BOSS WANTS YOU FINISHED IN FIVE WEEKS, FOR THE MOVIE TIE-IN."
-left = ["SHIP IT", "BUGS+4 HYPE+2"]
-right = ["BEG FOR A WEEK", "BUGS-2 HYPE-3"]
+text = "THE BOSS WANTS A SEQUEL IN FIVE WEEKS, FOR THE MOVIE TIE-IN."
+left = ["SHIP IT", "BUGS+4 HYPE+2", "set:rushed"]
+right = ["BEG FOR A WEEK", "BUGS-3 HYPE-3"]
+
+[[card]]
+id = "sequel-out"
+needs = "rushed"
+art = "tv"
+text = "THE SEQUEL YOU RUSHED IS OUT. IT CRASHES IF THE HERO TURNS LEFT."
+left = ["SELL IT AS HARD MODE", "HYPE+3 BUGS+3 FANS-2"]
+right = ["RECALL THE LOT", "BUGS-3 PRICE-3 HYPE-1"]
 
 [[card]]
 id = "advert"
@@ -48,72 +79,116 @@ text = "A TV AD. A KID YELLS YOUR NAME AT A JOYSTICK FOR THIRTY SECONDS."
 left = ["YELL LOUDER", "HYPE+4 FANS-2"]
 right = ["SHOW THE GAME", "FANS+3 HYPE-3"]
 
-[[card]]
-id = "review"
-art = "stick"
-text = "A REVIEWER PLUGS YOU IN. HE FINDS THE PIT YOU KEEP FALLING INTO."
-left = ["CALL IT A FEATURE", "BUGS+2 HYPE+2 FANS-3"]
-right = ["QUIETLY FIX IT", "BUGS-3 HYPE-2"]
-
-[[card]]
-id = "sticker"
-art = "crate"
-text = "THE STORE MANAGER HOLDS A STICKER GUN. YOU ARE 39 DOLLARS."
-left = ["STAY PREMIUM", "PRICE+3 FANS-3"]
-right = ["MARK ME DOWN", "PRICE-4 FANS+3"]
-
-[[card]]
-id = "kid"
-art = "stick"
-text = "A KID PICKS YOU UP. READS THE BACK. LOOKS AT THE GAME NEXT TO YOU."
-left = ["PROMISE EVERYTHING", "HYPE+3 BUGS+2"]
-right = ["BE HONEST", "FANS+2 HYPE-3"]
-
-[[card]]
-id = "crash"
-art = "tv"
-text = "THE WAREHOUSES ARE FULL. NOBODY IS BUYING. THE WORD IS CRASH."
-left = ["BARGAIN BIN", "PRICE-4 FANS+2"]
-right = ["HOLD THE LINE", "PRICE+2 HYPE-3"]
-
-[[card]]
-id = "trucks"
-art = "cover"
-text = "FOURTEEN TRUCKS LOAD UP AT NIGHT. THE DRIVERS SAY NEW MEXICO."
-left = ["HIDE IN A CRATE", "FANS-2 PRICE+2", "attic"]
-right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "desert"]
-
-[[card]]
-id = "desert"
-art = "cover"
-text = "THE DESERT. A VERY LARGE HOLE. A MAN WITH CEMENT IS WHISTLING."
-left = ["PLAY DEAD", "HYPE-2 FANS+2", "dig"]
-right = ["BECOME A LEGEND", "HYPE+4 PRICE-3", "dig"]
-
+# ---- a story scene: the finale's HIDE IN A CRATE leads here
 [[card]]
 id = "attic"
 art = "crate"
 text = "AN ATTIC. A SHOEBOX. THIRTY YEARS OF DUST AND ONE SPIDER."
-left = ["MIND YOUR LABEL", "PRICE+3 FANS-2", "auction"]
-right = ["BEFRIEND THE SPIDER", "FANS+2 HYPE-2", "auction"]
-
-[[card]]
-id = "dig"
-art = "cover"
-text = "2014. A FILM CREW WITH SHOVELS. THE LEGEND WAS TRUE. YOU ARE IT."
-left = ["SMILE FOR CAMERAS", "HYPE+3 FANS+2 PRICE-2", "museum"]
-right = ["STAY BURIED", "HYPE-3 PRICE+3", "museum"]
+left = ["MIND YOUR LABEL", "PRICE+3 FANS-2", "to:auction"]
+right = ["BEFRIEND THE SPIDER", "FANS+2 HYPE-3", "to:auction"]
 
 [[card]]
 id = "auction"
 art = "cart"
 text = "AN ONLINE AUCTION. YOUR PHOTO IS BLURRY. THE BIDS ARE NOT."
-left = ["MINT, ISH", "PRICE+4 BUGS+1 FANS-2"]
-right = ["SOLD AS SEEN", "PRICE-2 FANS+3"]
+left = ["MINT, ISH", "PRICE+3 BUGS+1 FANS-2", "to:win"]
+right = ["SOLD AS SEEN", "FANS+3 PRICE-2", "to:win2"]
+
+# ---- the pool again
+[[card]]
+id = "kid"
+art = "stick"
+text = "A KID PICKS YOU UP. READS THE BACK. LOOKS AT THE GAME NEXT TO YOU."
+left = ["PROMISE EVERYTHING", "HYPE+3 BUGS+2"]
+right = ["BE HONEST", "FANS+3 HYPE-3", "set:kid"]
 
 [[card]]
-id = "museum"
+id = "kid-back"
+needs = "kid"
+art = "stick"
+text = "THE KID YOU WERE HONEST WITH IS SAVING UP. HE HAS FOUR DOLLARS."
+left = ["WAIT FOR HIM", "FANS+3 PRICE-4"]
+right = ["39 IS 39", "PRICE+3 FANS-3"]
+
+[[card]]
+id = "sticker"
+art = "crate"
+text = "THE STORE MANAGER HOLDS A STICKER GUN. YOU ARE 39 DOLLARS."
+left = ["STAY PREMIUM", "PRICE+4 FANS-3"]
+right = ["MARK ME DOWN", "PRICE-4 FANS+3"]
+
+# ---- a story scene: the finale's GET ON THE TRUCK leads here
+[[card]]
+id = "desert"
+art = "cover"
+text = "THE DESERT. A VERY LARGE HOLE. A MAN WITH CEMENT IS WHISTLING."
+left = ["PLAY DEAD", "HYPE-3 PRICE+2", "to:dig"]
+right = ["BECOME A LEGEND", "HYPE+3 FANS-2", "to:dig"]
+
+[[card]]
+id = "dig"
+art = "cover"
+text = "2014. A FILM CREW AND SHOVELS. THE LEGEND WAS TRUE. YOU ARE IT."
+left = ["TAKE THE GLASS CASE", "PRICE+3 FANS-2", "to:win"]
+right = ["FIND A WARM TV", "FANS+3 HYPE-2", "to:win2"]
+
+# ---- the pool again
+[[card]]
+id = "egg"
+art = "cart"
+text = "YOUR CODER GETS NO CREDIT. HE HIDES HIS NAME IN A SECRET ROOM."
+left = ["KEEP HIS SECRET", "BUGS+3 FANS+3 HYPE-2", "set:egg"]
+right = ["TELL THE BOSS", "BUGS-3 FANS-3"]
+
+[[card]]
+id = "egg-found"
+needs = "egg"
+art = "cart"
+text = "THE SECRET ROOM YOU KEPT QUIET IS FOUND. BY A KID. THEN BY THE BOSS."
+left = ["RUN A PRIZE HUNT", "HYPE+4 FANS+2 BUGS+2"]
+right = ["PATCH IT OUT", "BUGS-3 FANS-4"]
+
+[[card]]
+id = "clone"
+art = "crate"
+text = "A CLONE OF YOU TURNS UP. SAME GAME, GREEN BOX, HALF THE PRICE."
+left = ["SEND THE LAWYERS", "PRICE+4 FANS-2"]
+right = ["BE FLATTERED", "HYPE+2 PRICE-3"]
+
+[[card]]
+id = "wiggle"
+art = "cart"
+text = "A KID FINDS A TRICK: PULL YOU HALF OUT AND THE SCORE GOES MAD."
+left = ["PRINT IT ON THE BOX", "HYPE+2 BUGS+4"]
+right = ["DENY EVERYTHING", "BUGS-3 FANS-2"]
+
+[[card]]
+id = "crash"
 art = "tv"
-text = "A MUSEUM WANTS YOU BEHIND GLASS. A KID WANTS TO PLAY YOU."
-left = ["TAKE THE GLASS", "PRICE+2 FANS-2", "win"]
-right = ["GO WITH THE KID", "FANS+2 PRICE-2", "win2"]
+text = "THE WAREHOUSES ARE FULL. NOBODY IS BUYING. THE WORD IS CRASH."
+left = ["BARGAIN BIN", "PRICE-4 FANS+3"]
+right = ["HOLD THE LINE", "PRICE+4 HYPE-3"]
+
+[[card]]
+id = "kiosk"
+art = "stick"
+text = "THE STORE HAS A DEMO KIOSK. THE JOYSTICK IS STICKY. KIDS QUEUE."
+left = ["TAKE THE SLOT", "FANS+4 BUGS+3"]
+right = ["STAY IN THE WRAP", "PRICE+4 FANS-3"]
+
+# ---- the finale: the first for runs that were honest with the kid,
+# ---- the second for every other run
+[[card]]
+id = "trucks-kid"
+needs = "kid"
+art = "cover"
+text = "FOURTEEN TRUCKS AT THE DOOR. SO IS THE KID YOU WERE HONEST WITH."
+left = ["GO HOME WITH THE KID", "FANS+2 PRICE-2", "to:win3"]
+right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]
+
+[[card]]
+id = "trucks"
+art = "cover"
+text = "FOURTEEN TRUCKS LOAD UP AT NIGHT. THE DRIVERS SAY NEW MEXICO."
+left = ["HIDE IN A CRATE", "PRICE+2 FANS-2", "to:attic"]
+right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]

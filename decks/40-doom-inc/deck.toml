@@ -1,12 +1,20 @@
-# Doom Inc Intern: your first week at a supervillain's lair.
+# Doom Inc Intern: your first week at a supervillain's volcano lair.
+#
+# The order of the cards matters. A draw starts at some card and takes the first
+# one after it that can be shown, so a card that follows cards which cannot be
+# drawn (the opening, a led-to card, the finale, a card whose flag is not set)
+# turns up more often. The four cards that bring a choice back are spread through
+# the pool for that reason, not kept in a block at the end.
 title = "DOOM INC INTERN"
-blurb = "YOUR FIRST JOB. THE BOSS IS A SUPERVILLAIN. THE COFFEE IS FREE."
+blurb = "YOUR BOSS IS A VILLAIN. THE COFFEE IS FREE."
 stats = ["BOSS", "CASH", "GOONS", "DOOM"]
+icons = ["eye", "tag", "crowd", "skull"]
 cover = "cover"
+length = 8
+finale = "countdown-cat"
 
 [colours]
-names = 0x3C
-bars = 0x46
+stats = [0x80, 0x10, 0xC0, 0x40]            # blue, gold, green, red
 pick = 0x1E
 
 [endings]
@@ -18,109 +26,176 @@ low = [
 ]
 high = [
   "PROMOTED TO HEIR. HEIRS HERE LAST ABOUT A WEEK.",
-  "SO MUCH MONEY THE TAX OFFICE ARRIVES. EVEN DOOM FEARS THEM.",
+  "SO MUCH CASH THE TAX OFFICE ARRIVES. EVEN THE BOSS HIDES.",
   "THE GOONS MAKE YOU LEADER. THE BOSS MAKES YOU A CRATER.",
   "THE DEVICE WORKS. OOPS. NO MORE MOON, TIDES OR TUESDAYS.",
 ]
 win = [
   "HIRED. A BADGE, DENTAL AND YOUR OWN SMALL VOLCANO.",
   "WORLD SAVED. NOBODY THANKS YOU. THE REFERENCE LETTER GLOWS.",
+  "THE CAT RUNS DOOM INC NOW. YOU ARE ITS INTERN. NAPS ARE PAID.",
 ]
 
+# ---- the opening
 [[card]]
 id = "dayone"
 art = "cover"
 text = "DAY ONE AT DOOM INC. THE LAIR IS A VOLCANO. PARKING IS EXTRA."
-left = ["PAY FOR PARKING", "CASH-3 BOSS+2"]
-right = ["PARK IN HIS SPOT", "BOSS-4 GOONS+3"]
+left = ["PAY FOR PARKING", "CASH-3 BOSS+3"]
+right = ["PARK IN HIS SPOT", "BOSS-3 GOONS+3"]
 
+# ---- the pool: eight of these a run, chosen by your answers so far.
+# A card with `needs` only turns up because of something you did.
 [[card]]
-id = "coffee"
-art = "coffee"
-text = "DR DOOM WANTS COFFEE. THE MACHINE IS ALSO A PROTOTYPE BOMB."
-left = ["PRESS THE BUTTON", "DOOM+3 GOONS-3"]
-right = ["BUY HIM A LATTE", "CASH-2 BOSS+3"]
-
-[[card]]
-id = "sharks"
-art = "shark"
-text = "THE SHARKS NEED FEEDING. THE LAST INTERN'S BADGE IS IN THE TANK."
-left = ["BUY GOOD FISH", "CASH-3 GOONS+2"]
-right = ["SKIP IT", "GOONS-3 CASH+1"]
-
-[[card]]
-id = "ray"
+id = "rival"
 art = "ray"
-text = "THE DEATH RAY IS AIMED AT THE MOON. THE MANUAL IS IN SWEDISH."
-left = ["GUESS", "DOOM+4 BOSS-2"]
-right = ["READ IT PROPERLY", "DOOM-2 BOSS+2"]
-
-[[card]]
-id = "union"
-art = "boss"
-text = "THE GOONS WANT A UNION. AND DENTAL. THEY HAVE MADE SIGNS."
-left = ["JOIN THE MARCH", "GOONS+4 BOSS-4"]
-right = ["TELL THE BOSS", "BOSS+3 GOONS-4"]
+text = "A RIVAL VILLAIN OFFERS DOUBLE PAY AND A LAIR WITH WINDOWS."
+left = ["SELL SECRETS", "CASH+4 BOSS-4", "set:rival"]
+right = ["STAY LOYAL", "BOSS+3 CASH-3"]
 
 [[card]]
 id = "hero"
 art = "cover"
 text = "A HERO IS TIED UP IN THE LOBBY. HE ASKS YOU TO LOOSEN THE ROPES."
-left = ["LOOSEN THEM", "DOOM-4 GOONS+2", "escape"]
-right = ["TIGHTEN THEM", "BOSS+3 GOONS-2", "monologue"]
+left = ["LOOSEN THEM", "DOOM-4 GOONS+2", "set:hero to:vents"]
+right = ["TIGHTEN THEM", "BOSS+3 GOONS-3"]
 
+# the second card of the hero's scene: reached only from the card above
 [[card]]
-id = "escape"
+id = "vents"
 art = "boss"
 text = "THE HERO IS LOOSE IN THE VENTS. THE BOSS IS LOOKING AT YOU."
-left = ["BLAME THE SHARKS", "BOSS+1 GOONS-3", "budget"]
-right = ["CONFESS", "BOSS-4 GOONS+3", "budget"]
+left = ["BLAME THE SHARKS", "BOSS+2 GOONS-4"]
+right = ["CONFESS", "BOSS-4 GOONS+3"]
 
 [[card]]
-id = "monologue"
-art = "boss"
-text = "THE BOSS IS MONOLOGUING. IT HAS BEEN FORTY MINUTES."
-left = ["APPLAUD", "BOSS+3 DOOM-2"]
-right = ["CHECK YOUR PHONE", "BOSS-3 GOONS+2"]
+id = "hero-back"
+needs = "hero"
+art = "cover"
+text = "THE HERO YOU UNTIED IS BACK. HE WANTS THE DEATH RAY'S FUSE."
+left = ["SLIP HIM THE FUSE", "DOOM-4 GOONS+3"]
+right = ["SOUND THE ALARM", "BOSS+3 DOOM+2 GOONS-2"]
 
 [[card]]
-id = "budget"
+id = "coffee"
 art = "coffee"
-text = "ACCOUNTS ASKS WHO SPENT NINE MILLION ON A SHARK JACUZZI."
-left = ["IT WAS ME", "CASH-4 GOONS+3"]
-right = ["FORGE A RECEIPT", "CASH+3 BOSS-2"]
-
-[[card]]
-id = "rival"
-art = "ray"
-text = "A RIVAL VILLAIN OFFERS DOUBLE PAY AND A LAIR WITH WINDOWS."
-left = ["SELL SECRETS", "CASH+4 BOSS-4"]
-right = ["STAY LOYAL", "BOSS+3 CASH-2"]
-
-[[card]]
-id = "button"
-art = "ray"
-text = "A BIG RED BUTTON. THE LABEL SAYS DO NOT. NOTHING ELSE."
-left = ["PRESS IT", "DOOM+5 GOONS-3"]
-right = ["DUST IT", "DOOM-2 BOSS+1"]
+text = "THE BOSS WANTS COFFEE. THE MACHINE IS ALSO A PROTOTYPE BOMB."
+left = ["BREW IT ANYWAY", "DOOM+4 GOONS-3"]
+right = ["BUY HIM A LATTE", "CASH-4 BOSS+3"]
 
 [[card]]
 id = "party"
 art = "coffee"
 text = "OFFICE PARTY. THE THEME IS WORLD DOMINATION. AGAIN."
 left = ["BRING CAKE", "GOONS+3 CASH-2"]
-right = ["BRING A SPEECH", "BOSS+2 GOONS-3"]
+right = ["BRING A SPEECH", "BOSS+3 GOONS-3"]
+
+[[card]]
+id = "rival-back"
+needs = "rival"
+art = "ray"
+text = "THE RIVAL YOU SOLD SECRETS TO WANTS MORE. HE PAYS IN GOLD BARS."
+left = ["SELL THE BLUEPRINTS", "CASH+4 DOOM-3 BOSS-3"]
+right = ["REPORT HIM", "BOSS+3 CASH-3"]
+
+[[card]]
+id = "mother"
+art = "boss"
+text = "THE BOSS'S MOTHER IS VISITING. SHE THINKS HE SELLS INSURANCE."
+left = ["PLAY ALONG", "BOSS+3 DOOM-3"]
+right = ["SHOW HER THE RAY", "BOSS-4 DOOM+3"]
+
+[[card]]
+id = "union"
+art = "cover"
+text = "THE GOONS WANT A UNION. AND DENTAL. THEY HAVE MADE SIGNS."
+left = ["JOIN THE MARCH", "GOONS+4 BOSS-4", "set:union"]
+right = ["TELL THE BOSS", "BOSS+3 GOONS-4"]
+
+[[card]]
+id = "sharks"
+art = "shark"
+text = "THE SHARKS NEED FEEDING. THE LAST INTERN'S BADGE IS IN THE TANK."
+left = ["BUY GOOD FISH", "CASH-4 GOONS+3"]
+right = ["SKIP IT", "GOONS-4 CASH+3"]
+
+[[card]]
+id = "monologue"
+art = "boss"
+text = "THE BOSS IS MONOLOGUING. IT HAS BEEN FORTY MINUTES."
+left = ["APPLAUD", "BOSS+4 DOOM-2"]
+right = ["CHECK YOUR PHONE", "BOSS-3 GOONS+3"]
+
+[[card]]
+id = "budget"
+art = "shark"
+text = "ACCOUNTS ASKS WHO SPENT NINE MILLION ON A SHARK HOT TUB."
+left = ["IT WAS ME", "CASH-4 GOONS+3"]
+right = ["FORGE A RECEIPT", "CASH+4 BOSS-3"]
 
 [[card]]
 id = "review"
 art = "boss"
 text = "PERFORMANCE REVIEW. THE BOSS STROKES A CAT AND OPENS YOUR FILE."
-left = ["ASK FOR A RAISE", "CASH+3 BOSS-3"]
-right = ["ASK FOR THE CAT", "BOSS-2 GOONS+2"]
+left = ["ASK FOR A RAISE", "CASH+4 BOSS-3"]
+right = ["ASK FOR THE CAT", "BOSS-2 GOONS+3", "set:cat"]
+
+[[card]]
+id = "uniforms"
+art = "cover"
+text = "THE NEW GOON UNIFORMS ARE HERE. ALL SIZE SMALL. ALL PINK."
+left = ["ORDER AGAIN", "CASH-4 GOONS+3"]
+right = ["PINK IS FIERCE", "GOONS-4 CASH+3"]
+
+[[card]]
+id = "ray"
+art = "ray"
+text = "THE DEATH RAY IS AIMED AT THE MOON. THE MANUAL IS IN SWEDISH."
+left = ["GUESS", "DOOM+4 BOSS-2"]
+right = ["READ IT PROPERLY", "DOOM-3 BOSS+3"]
+
+[[card]]
+id = "union-strike"
+needs = "union"
+art = "cover"
+text = "THE UNION YOU JOINED MADE YOU ITS REP. THE GOONS WANT A STRIKE."
+left = ["CALL THE STRIKE", "GOONS+3 DOOM-3 BOSS-3"]
+right = ["OFFER BISCUITS", "CASH-2 GOONS-3 BOSS+2"]
+
+[[card]]
+id = "cat-keys"
+needs = "cat"
+art = "boss"
+text = "THE CAT YOU ASKED FOR IS YOURS. IT NAPS ON THE LAUNCH KEYS."
+left = ["MOVE THE CAT", "DOOM+4 GOONS-2"]
+right = ["LET IT SLEEP", "DOOM-3 BOSS-3 GOONS+2"]
+
+[[card]]
+id = "button"
+art = "ray"
+text = "A BIG RED BUTTON. THE LABEL SAYS DO NOT. NOTHING ELSE."
+left = ["PRESS IT", "DOOM+5 GOONS-3"]
+right = ["DUST IT", "DOOM-3 BOSS+2"]
+
+[[card]]
+id = "ransom"
+art = "ray"
+text = "THE WORLD'S LEADERS RING TO ASK THE RANSOM. THE BOSS IS AT LUNCH."
+left = ["ONE BILLION, PLEASE", "CASH+5 DOOM+2 BOSS-3"]
+right = ["TAKE A MESSAGE", "BOSS+3 CASH-3"]
+
+# ---- the finale: the first is for runs that asked for the cat
+[[card]]
+id = "countdown-cat"
+needs = "cat"
+art = "boss"
+text = "TEN SECONDS LEFT. THE CAT YOU ASKED FOR WALKS ONTO THE KEYS."
+left = ["LET THE CAT DECIDE", "BOSS-1 GOONS+1", "to:win3"]
+right = ["TAKE THE JOB", "BOSS+1 GOONS-1", "to:win"]
 
 [[card]]
 id = "countdown"
 art = "cover"
 text = "THE COUNTDOWN HAS STARTED. YOUR INTERNSHIP ENDS IN TEN SECONDS."
-left = ["TAKE THE JOB", "BOSS+1 GOONS-1", "win"]
-right = ["PULL THE PLUG", "DOOM-1 GOONS+1", "win2"]
+left = ["TAKE THE JOB", "BOSS+1 GOONS-1", "to:win"]
+right = ["PULL THE PLUG", "DOOM-1 GOONS+1", "to:win2"]

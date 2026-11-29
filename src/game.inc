@@ -7,49 +7,70 @@
 ; reached either end of its bar, or the story got to one of its own.
 ;
 ; The screen is the kit's picture, 96 dots by 80 rows:
-;   rows  0-4   a line of words: a deck's title, or the four stats' names
-;         6-8   four bars, 20 dots each     9  marks: which stats an answer moves
-;        11-46  the picture, 36 rows
-;        48-64  the question, three lines
-;        67-71  the left answer            73-77  the right answer
+;   rows  0-23  the four stats, six rows each, each in its own colour:
+;               an icon, a name and a bar of 60 dots, 3 a point
+;        24-48  the picture, 25 rows
+;        50-66  the question, three lines
+;        68-72  the left answer            74-78  the right answer
 ;
 ; Nothing is drawn all at once. Each kind of drawing has a count of what is
-; left (dbar, dpic, dtxt), and SvWork does one piece at a time while the
-; frame has time. Words and the picture are black until whole.
+; left (dlab, dbar, dpic, dtxt), and SvWork does one piece at a time while
+; the frame has time. Words and the picture are black until whole.
 ;
-; Where a deck's data is, and its layout: tools/deck.py.
+; The story. A deck's first card opens every run. After that an answer
+; either leads to a card it names, or draws one from the pool: of the cards
+; not yet shown whose flag (if they need one) is as they need it, the one
+; picked by `lfsr`, a byte that every answer so far has been stirred into.
+; So the same answers tell the same story, and one different answer sends
+; the rest another way. After `left` draws comes the finale.
+; tools/deck.py has the same rules in Python (class Run), and the layout of
+; a deck's data.
 
 ST_BROWSE = 0
 ST_CARD   = 1
 ST_END    = 2
 
 STAT_MAX  = 20
-I_START   = 9                   ; in a deck's info slice: the stats at the start
-I_TITLE   = 16                  ;   the title line
-I_NAMES   = 40                  ;   the stat names line
+I_LENGTH  = 13                  ; in a deck's info slice: draws a run, then the four stats at the start
+I_ICONS   = 18                  ;   four icons of five rows
+I_NAMES   = 40                  ;   the stats' names, six cells each
 I_BLURB   = 64                  ;   the cover's five lines
 I_ENDS    = 184                 ;   twelve endings of five lines
 I_ENDPIC  = 1624                ;   each ending's picture
+I_CARDINFO = 1640               ;   a byte a card: bit 7 in the pool, 6 needs a flag, 5 set, 0-2 which
 BLOCK     = 120                 ; five lines of 24
-PIC_SIZE  = 468                 ; a picture: 12 columns of 36, then 36 colours
+PIC_SIZE  = 325                 ; a picture: 12 columns of 25, then 25 colours
+NEXT_DRAW = $E0                 ; an answer's "next card" when the pool chooses
+TXT_DONE  = 10                  ; dtxt when all ten half lines are drawn
 
-Y_BAR     = 79 - 6              ; the kernel's index of the bars' top row
-Y_MARK    = 79 - 9              ; and of the marks
+L_MID     = $0A                 ; a stat's band: as it stands
+L_HOT     = $0E                 ;   the chosen answer moves it
+L_DIM     = $04                 ;   the chosen answer leaves it alone
+C_ALARM   = $0E                 ;   and white, on and off, when it is 3 from either end
 
-BAR_TICKS = 18                  ; timer ticks a bar, or the marks, may take: measured at 15.1
-PIC_TICKS = 20                  ; a column of the picture: measured at 17.3
+DRAW_TICKS = 14                 ; timer ticks one card of a draw may take: measured at 11.5, when it finds its card
+LAB_TICKS = 26                  ; a stat's icon and name: measured at 23.2
+BAR_TICKS = 38                  ; a bar, or the marks: measured at 34.2
+PIC_TICKS = 16                  ; a column of the picture: measured at 12.5
+
+ibuf    = mb                    ; five bytes of the kit's scratch, mb to t0: an icon on its way to the picture
+bv      = mb                    ; and single bytes of it, free outside a multiply
+bf      = pSL
+bc      = pSH
+bi      = pDL
+by      = pDH
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
 SvInit  lda #0
         sta page
-; EnterBrowse: show the carousel's page.
+; EnterBrowse: show the carousel's page. A deck's cover shows its four
+; stats too, at the values a run starts with.
 EnterBrowse
         lda #ST_BROWSE
         sta state
         sta sel
-        sta dbar
-        sta zc+Z_BARS           ; no bars on a cover
+        sta dq
         ldx page
         lda PageSlice,x
         sta islice
@@ -63,27 +84,40 @@ EnterBrowse
         lda #I_BLURB
         sta blk
         lda #dh
-        ldy #8
+        ldy #12
         jsr CopyTo              ; the deck's header
+        jsr GetStart
         lda #$FF
         sta curpic              ; another deck: another set of pictures
         lda DH_COVER
         jsr LoadPic
-        lda #0
-; NewWords: draw the words again from half line A: 0 for all six lines, 2
-; to keep the top line. Black until they are whole.
+        ldx #0
+        ldy #0
+        lda page
+        beq .title              ; the title has no stats to draw
+        ldx #$0F
+        ldy #$1F
+.title  stx dlab
+        sty dbar
+; NewWords: draw the five lines again. Black until they are whole.
 NewWords
-        sta dtxt
-        tax
         lda #0
+        sta dtxt
         sta zc+Z_TEXT
         sta zc+Z_ANSL
         sta zc+Z_ANSR
-        cpx #0
-        bne .keep
-        sta zc+Z_NAMES
-.keep   rts
+        rts
 
+; GetStart: the draws a run has, and the four stats as a run starts.
+GetStart
+        lda islice
+        sta dslice
+        lda #I_LENGTH
+        sta sptr
+        lda #$F0
+        sta sptr+1
+        lda #left
+        ldy #4
 ; CopyTo: Y+1 bytes from sptr in dslice to zero page at A.
 CopyTo  sta wp
         lda #0
@@ -107,29 +141,41 @@ LoadPic cmp curpic
 ; StartDeck: a new run of the deck on show.
         SUBROUTINE
 StartDeck
-        lda islice
-        sta dslice
-        lda #I_START
-        sta sptr
-        lda #$F0
-        sta sptr+1
-        lda #stats
-        ldy #3
-        jsr CopyTo
-        lda #$FF
-        sta curpic
+        jsr GetStart
         lda #0
         sta card
+        sta flags
+        ldx #3
+.c      sta seen,x
+        dex
+        bpl .c
+        lda page                ; each deck stirs from a start of its own
+        eor #$A5
+        sta lfsr
+        lda #$FF
+        sta curpic
+        lda #$1F
+        sta dbar
         lda #SFX_GO
         jsr Play
-        lda #0                  ; the stat names too
-; EnterCard: show the card. A = the first half line to draw.
+; EnterCard: show the card.
 EnterCard
-        pha
         lda #ST_CARD
         sta state
         lda #0
         sta sel
+        sta dq
+        lda card                ; it has been shown now
+        lsr
+        lsr
+        lsr
+        tay
+        lda card
+        and #7
+        tax
+        lda seen,y
+        ora Bit,x
+        sta seen,y
         lda card                ; sixteen cards to a slice, 128 bytes each
         lsr
         lsr
@@ -151,13 +197,13 @@ EnterCard
         ora #8                  ; its words are 8 bytes in
         sta blk
         lda #hdr
-        ldy #6
+        ldy #7
         jsr CopyTo
         lda H_PIC
         jsr LoadPic
-        lda #$1F                ; all four bars, and no marks
+        lda dbar
+        ora #$10                ; no marks yet
         sta dbar
-        pla
         jmp NewWords
 
 ; ---------------------------------------------------------------- the frame
@@ -167,7 +213,21 @@ SvWork  cmp #0
         bne Units
         jsr Sound
         jsr Input
-Units   lda dbar
+        jsr Bands
+Units   lda dq
+        beq .lab
+        TIME_LEFT DRAW_TICKS
+        bcc .out
+        jsr DrawUnit
+        jmp Units
+.lab    lda dlab
+        beq .bar
+        TIME_LEFT LAB_TICKS
+        bcc .out
+        jsr LabUnit
+        jmp Units
+.out    rts
+.bar    lda dbar
         beq .pic
         TIME_LEFT BAR_TICKS
         bcc .out
@@ -180,13 +240,12 @@ Units   lda dbar
         jsr PicUnit
         jmp Units
 .txt    lda dtxt
-        cmp #12
+        cmp #TXT_DONE
         bcs .out
         TIME_LEFT TEXT_TICKS+3
         bcc .out
         jsr TextUnit
         jmp Units
-.out    rts
 
 ; ---------------------------------------------------------------- the controls
         SUBROUTINE
@@ -200,11 +259,12 @@ Input   lda btnNew
         lsr                     ; RESET: the deck again from its first card
         bcc .norst
 .again  jmp StartDeck
-.norst  lda dtxt                ; nothing more until the card is all there
-        cmp #12
-        bcc .out
-        lda dpic
+.norst  lda dq                  ; nothing more until the card is all there
+        ora dpic
         bne .out
+        lda dtxt
+        cmp #TXT_DONE
+        bcc .out
         lda state
         cmp #ST_END
         beq .end
@@ -222,7 +282,7 @@ Input   lda btnNew
 .right  lda #2
 .pick   sta sel
         lda dbar
-        ora #$10                ; the marks under the bars
+        ora #$10                ; the marks under the names
         sta dbar
         lda #SFX_TICK
         jsr Play
@@ -262,6 +322,44 @@ Browse  lda btnNew
         jmp EnterBrowse
 .out    rts
 
+; Bands: each stat's colour, every frame. Its own hue, brighter if the
+; chosen answer moves it and dimmer if not, and flashing white in a run
+; when it is within 3 of either end.
+        SUBROUTINE
+Bands   ldx #3
+.s      lda #0
+        ldy page
+        beq .put                ; the title has no stats
+        ldy dlab
+        bne .put                ; nor has a deck whose names are still being drawn
+        ldy state
+        beq .mid                ; a cover
+        ldy stats,x
+        cpy #4
+        bcc .alarm
+        cpy #STAT_MAX-3
+        bcc .calm
+.alarm  lda frame
+        and #$10
+        beq .calm
+        lda #C_ALARM
+        bne .put
+.calm   lda sel
+        beq .mid
+        jsr GetFx
+        cmp #0
+        beq .dim
+        lda #L_HOT
+        bne .hue
+.dim    lda #L_DIM
+        bne .hue
+.mid    lda #L_MID
+.hue    ora DH_HUES,x
+.put    sta zc+Z_BAND,x
+        dex
+        bpl .s
+        rts
+
 ; ---------------------------------------------------------------- an answer
 ; GetFx: the chosen answer's effect on stat X, -6 to 6, in A. X is kept.
         SUBROUTINE
@@ -288,6 +386,13 @@ GetFx   lda sel
         SUBROUTINE
 Commit  ldx #3
 .s      jsr GetFx
+        cmp #0
+        beq .same
+        pha
+        lda Bit,x               ; its bar is to draw again
+        ora dbar
+        sta dbar
+        pla
         clc
         adc stats,x
         bpl .nn
@@ -296,7 +401,7 @@ Commit  ldx #3
         bcc .ok
         lda #STAT_MAX
 .ok     sta stats,x
-        dex
+.same   dex
         bpl .s
         ldx #0                  ; a stat at either end is the end
 .d      lda stats,x
@@ -306,18 +411,50 @@ Commit  ldx #3
         inx
         cpx #4
         bne .d
-        ldy sel
-        lda H_NEXT-1,y
-        cmp #$F0
-        bcs .story
-        sta card
+        lda H_SETS              ; the flag the answer sets, if it sets one
+        ldx sel
+        dex
+        bne .rs
+        lsr
+        lsr
+        lsr
+        lsr
+.rs     and #$0F
+        cmp #8
+        bcs .nf
+        tax
+        lda flags
+        ora Bit,x
+        sta flags
+.nf     lda lfsr                ; the answer is stirred in: add it, then one turn of an LFSR
+        clc
+        adc sel
+        lsr
+        bcc .nx
+        eor #$B8
+.nx     sta lfsr
         lda #SFX_LEFT
+        ldy sel
         cpy #1
         beq .snd
         lda #SFX_RIGHT
 .snd    jsr Play
-        lda #2
-        jmp EnterCard
+        ldy sel
+        lda H_NEXT-1,y
+        cmp #$F0
+        bcs .story
+        cmp #NEXT_DRAW
+        beq .draw
+        sta card
+        jmp GateCard
+.draw   lda left
+        beq Finale
+        lda #1                  ; draw from the pool: count first. DrawUnit does it, a card a piece
+        sta dq
+        lda #0
+        sta dc
+        sta de
+        rts
 .story  and #3
         ora #8
         bne EnterEnd
@@ -346,14 +483,16 @@ EnterEnd
         sta sptr
         lda #>($F000 + I_ENDPIC)
         sta sptr+1
-        lda #pSL                ; one byte, into the kit's scratch
+        lda #t0
         ldy #0
         jsr CopyTo
-        lda pSL
+        lda t0
         jsr LoadPic
         lda #0
         sta sel
-        lda #$1F
+        sta dq
+        lda dbar
+        ora #$10
         sta dbar
         lda #SFX_DOOM
         ldx ending
@@ -361,66 +500,151 @@ EnterEnd
         bcc .snd2
         lda #SFX_WIN
 .snd2   jsr Play
-        lda #2
         jmp NewWords
 
+; Finale: the card after the last draw.
+Finale  lda DH_FINALE
+        sta card
+; GateCard: show `card`, or if it needs a flag the run has not got, the
+; first card after it that fits.
+GateCard
+        ldx card
+        jsr GetInfo
+        jsr Fits
+        bcs .go
+        inc card
+        bne GateCard
+.go     jmp EnterCard
+
+; GetInfo: card X's byte of the deck's card table, in A.
+        SUBROUTINE
+GetInfo txa
+        clc
+        adc #<($F000 + I_CARDINFO)
+        sta sptr
+        lda #>($F000 + I_CARDINFO)
+        sta sptr+1
+        lda islice
+        sta dslice
+        lda #t0
+        ldy #0
+        jsr CopyTo
+        lda t0
+        rts
+
+; Fits: A = a card's byte. Carry set if it needs no flag, or its flag is as it needs.
+        SUBROUTINE
+Fits    sta t0
+        and #$40
+        beq .yes
+        lda t0
+        and #7
+        tax
+        lda flags
+        and Bit,x
+        beq .clear
+        lda t0                  ; the flag is set: is that what the card needs?
+        and #$20
+        beq .no
+.yes    sec
+        rts
+.clear  lda t0
+        and #$20
+        beq .yes
+.no     clc
+        rts
+
+; DrawUnit: one card of a draw from the pool. Pass 1 counts the cards that
+; can be shown: in the pool, not yet seen, their flag as they need it. Then
+; lfsr picks one of that many, and pass 2 finds it.
+        SUBROUTINE
+DrawUnit
+        ldx dc
+        cpx DH_NCARDS
+        bcs .end
+        inc dc
+        stx bi
+        txa
+        lsr
+        lsr
+        lsr
+        tay
+        txa
+        and #7
+        tax
+        lda seen,y
+        and Bit,x
+        bne .skip               ; shown already
+        ldx bi
+        jsr GetInfo
+        bpl .skip               ; not in the pool
+        jsr Fits
+        bcc .skip
+        lda dq
+        cmp #2
+        beq .find
+        inc de
+.skip   rts
+.find   lda de
+        beq .found
+        dec de
+        rts
+.found  lda bi
+        sta card
+        dec left
+        jmp EnterCard
+.end    lda dq
+        cmp #2
+        beq .none
+        lda de
+        beq .none
+        lda lfsr                ; lfsr mod the count
+.m      cmp de
+        bcc .k
+        sbc de
+        bcs .m
+.k      sta de
+        lda #2
+        sta dq
+        lda #0
+        sta dc
+        rts
+.none   jmp Finale              ; nothing left that fits
+
 ; ---------------------------------------------------------------- drawing, a piece at a time
-; TextUnit: half a line of words, 12 characters.
+; TextUnit: half a line of words, 12 cells.
         SUBROUTINE
 TextUnit
         lda dtxt
-        lsr                     ; the line, 0-5. Carry: its right half
+        lsr                     ; the line, 0-4. Carry: its right half
         tax
         lda #0
         bcc .l
         lda #12
 .l      sta tcol
-        cpx #0
-        bne .blk
-        lda #I_TITLE            ; the top line: a title when choosing, else the stats' names
-        ldy state
-        beq .t
-        lda #I_NAMES
-.t      sta tptr
-        lda #$F0
-        sta tptr+1
-        lda islice
-        bne .go                 ; a slice is never 0 here: 0 is the game's
-.blk    lda blk
         clc
-        adc LineOff-1,x
+        adc LineOff,x
+        clc
+        adc blk
         sta tptr
         lda blk+1
         adc #0
         sta tptr+1
         lda blk+2
-.go     sta dslice
-        lda tptr
-        clc
-        adc tcol
-        sta tptr
-        bcc .n
-        inc tptr+1
-.n      lda LineRow,x
+        sta dslice
+        lda LineRow,x
         sta trow
         lda #12
         sta tlen
         jsr SvStr
         inc dtxt
         lda dtxt
-        cmp #12
+        cmp #TXT_DONE
         bne .out
-; Recolour: every zone of words its colour, the chosen answer its own.
+; Recolour: the words their colours, the chosen answer its own.
 Recolour
-        lda DH_CNAMES
-        sta zc+Z_NAMES
         lda DH_CTEXT
         sta zc+Z_TEXT
-        lda #0
-        ldx state
-        beq .nb
-        lda DH_CBARS
-.nb     sta zc+Z_BARS
         lda DH_CIDLE
         tay
         ldx sel
@@ -435,8 +659,8 @@ Recolour
         sty zc+Z_ANSR
 .out    rts
 
-LineOff .byte 0, 24, 48, 72, 96 ; lines 1-5 within the five
-LineRow .byte 0, 48, 54, 60, 67, 73
+LineOff .byte 0, 24, 48, 72, 96
+LineRow .byte 50, 56, 62, 68, 74
 
 ; PicUnit: the next column of the picture, or at the last its colours.
         SUBROUTINE
@@ -479,12 +703,62 @@ PicUnit lda curpic              ; four pictures to a slice
 PicLo   .byte <$F000, <($F000+PIC_SIZE), <($F000+2*PIC_SIZE), <($F000+3*PIC_SIZE)
 PicHi   .byte >$F000, >($F000+PIC_SIZE), >($F000+2*PIC_SIZE), >($F000+3*PIC_SIZE)
 
-; BarUnit: one stat's bar, or the marks. A bar is 20 dots in a cell of 24:
-; three rows, the middle one with a dotted track for the part not filled.
-bv      = mb                    ; the kit's scratch, free outside a multiply
-bf      = pSL
-bc      = pSH
-bi      = pDL
+; LabUnit: one stat's icon, in the first 8 dots of its band, and its name
+; after it.
+        SUBROUTINE
+LabUnit ldx #0                  ; the lowest bit set
+        lda dlab
+.f      lsr
+        bcs .got
+        inx
+        bne .f
+.got    lda dlab
+        and ClrBit,x
+        sta dlab
+        stx bi
+        lda islice
+        sta dslice
+        lda Times5,x
+        clc
+        adc #I_ICONS
+        sta sptr
+        lda #$F0
+        sta sptr+1
+        lda #ibuf
+        ldy #4
+        jsr CopyTo
+        ldx bi
+        lda BandY,x
+        sta by
+        lda #0
+        sta bc
+.r      ldx bc
+        lda ibuf,x
+        ldx #0
+        ldy by
+        jsr SvPut
+        dec by
+        inc bc
+        lda bc
+        cmp #5
+        bne .r
+        ldx bi
+        lda Times6,x
+        sta trow
+        clc
+        adc #I_NAMES
+        sta tptr
+        lda #$F0
+        sta tptr+1
+        lda #2
+        sta tcol
+        lda #6
+        sta tlen
+        jmp SvStr
+
+; BarUnit: one stat's bar, or the marks. A bar is the right 64 dots of the
+; band: a wall at each end, and between them 60 dots, 3 for each point.
+; Three rows, the middle one with a dotted track for the part not filled.
         SUBROUTINE
 BarUnit ldx #0                  ; the lowest bit set
         lda dbar
@@ -497,12 +771,16 @@ BarUnit ldx #0                  ; the lowest bit set
         sta dbar
         cpx #4
         beq Marks
+        lda BandY,x
+        sec
+        sbc #1
+        sta by                  ; the bar's top row
         lda stats,x
         sta bv
-        txa
         asl
-        adc Zero3,x             ; carry is clear: 3 x stat
-        sta bc
+        adc bv
+        adc #2                  ; the bar's first two dots are the wall and a gap
+        sta bv
         lda #0
         sta bi
 .b      lda bv                  ; this byte's dots: 0 to 8 of what is left
@@ -511,6 +789,10 @@ BarUnit ldx #0                  ; the lowest bit set
         lda #8
 .lt     tax
         lda Fill,x
+        ldx bi
+        bne .nz
+        and #$3F                ; the gap after the wall
+.nz     ora Wall,x
         sta bf
         lda bv
         sec
@@ -518,29 +800,35 @@ BarUnit ldx #0                  ; the lowest bit set
         bcs .ok
         lda #0
 .ok     sta bv
+        lda bi
+        clc
+        adc #4
+        sta bc
+        tax
         lda bf
-        ldx bc
-        ldy #Y_BAR
-        jsr SvPut
-        lda bf
-        ldx bc
-        ldy #Y_BAR-2
+        ldy by
         jsr SvPut
         ldx bi
-        lda Track,x
-        ora bf
+        lda bf
+        ora Track,x
         ldx bc
-        ldy #Y_BAR-1
+        ldy by
+        dey
         jsr SvPut
-        inc bc
+        lda bf
+        ldx bc
+        ldy by
+        dey
+        dey
+        jsr SvPut
         inc bi
         lda bi
-        cmp #3
+        cmp #8
         bne .b
         rts
 
-; Marks: under each stat the chosen answer moves, a dash; a long one for 3
-; or more. Which way it moves is not shown.
+; Marks: under the name of each stat the chosen answer moves, a dash; a
+; long one for 3 or more. Which way it moves is not shown.
         SUBROUTINE
 Marks   ldx #3
 .s      stx bi
@@ -556,36 +844,37 @@ Marks   ldx #3
         adc #0                  ; carry is set: the size of a loss
 .pos    cmp #0
         beq .put
-        ldy #$F0                ; a short dash: dots 8-11 of the cell
-        sty bv
+        ldy #$FF                ; a short dash: 8 dots
+        sty bf
         cmp #3
         bcc .put
-        ldy #$FF                ; a long one: dots 4-15
-        sty bv
-        ldy #$0F
-        sty bf
-.put    lda bi
-        asl
-        adc bi
-        sta bc
-        tax
+        sty bv                  ; a long one: 16
+.put    ldx bi
+        lda BandY,x
+        sec
+        sbc #5
+        sta by
+        tay
         lda bf
-        ldy #Y_MARK
+        ldx #1
         jsr SvPut
-        ldx bc
-        inx
         lda bv
-        ldy #Y_MARK
+        ldx #2
+        ldy by
         jsr SvPut
         ldx bi
         dex
         bpl .s
         rts
 
-Zero3   .byte 0, 1, 2, 3
+Bit     .byte $01, $02, $04, $08, $10, $20, $40, $80
 ClrBit  .byte $FE, $FD, $FB, $F7, $EF
+Times5  .byte 0, 5, 10, 15
+Times6  .byte 0, 6, 12, 18
+BandY   .byte 79, 73, 67, 61    ; the kernel's index of each band's top row
 Fill    .byte $00, $80, $C0, $E0, $F0, $F8, $FC, $FE, $FF
-Track   .byte $AA, $AA, $A0
+Wall    .byte $80, 0, 0, 0, 0, 0, 0, $01
+Track   .byte $2A, $AA, $AA, $AA, $AA, $AA, $AA, $A8
 
 ; The twelve endings' words in the info slice.
 EndLo

@@ -15,9 +15,10 @@ TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc
 all: $(ROM)
 
 # The kit's tables.
-$(GEN)/font.inc: $(KIT)/tools/make_font.py
+# The font is the kit's with a wide M and W: tools/font.py.
+$(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
-	$(PY) $(KIT)/tools/make_font.py $@
+	$(PY) tools/font.py $@
 $(GEN)/dither.inc: $(KIT)/tools/make_dither.py
 	@mkdir -p $(GEN)
 	$(PY) $(KIT)/tools/make_dither.py $@
@@ -26,7 +27,7 @@ $(GEN)/squares.inc: $(KIT)/tools/make_squares.py
 	$(PY) $(KIT)/tools/make_squares.py $@
 
 # The decks: every decks/*/deck.toml and its pictures, packed into slices.
-$(GEN)/decks.bin: $(DECKS) tools/deck.py tools/art.py tools/palette.py
+$(GEN)/decks.bin: $(DECKS) tools/deck.py tools/art.py tools/palette.py tools/font.py tools/icons.py
 	@mkdir -p $(GEN)
 	$(PY) tools/deck.py build $(GEN)
 
@@ -56,7 +57,7 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each piece of work:
 #   make run ARGS="--frames 600 right@30 fire@60 left@120 fire@150"
-WATCH := BarUnit@0,PicUnit@0,TextUnit@0,Input@0,Sound@0,SvCol,SvCopy,SvStr,SvPut,DrawStr
+WATCH := DrawUnit@0,LabUnit@0,BarUnit@0,PicUnit@0,TextUnit@0,Input@0,Bands@0,Sound@0,SvCol,SvCopy,SvStr,SvPut,DrawStr
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 

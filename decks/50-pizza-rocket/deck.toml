@@ -1,13 +1,11 @@
 # Pizza Rocket: one large pepperoni, to Neptune, hot.
 title = "PIZZA ROCKET"
-blurb = "ONE LARGE PEPPERONI FOR NEPTUNE. HOT, ON TIME, AND IN ONE PIECE."
+blurb = "ONE LARGE PEPPERONI FOR NEPTUNE. KEEP IT HOT."
 stats = ["HEAT", "TIPS", "FUEL", "FAME"]
+icons = ["flame", "coin", "tank", "star"]
 cover = "cover"
-
-[colours]
-names = 0x9C
-bars = 0x2A
-pick = 0x1E
+length = 8
+finale = "door-hiker"
 
 [endings]
 low = [
@@ -25,88 +23,162 @@ high = [
 win = [
   "DELIVERED HOT. FIVE STARS, AND THERE ARE A LOT OF STARS HERE.",
   "DELIVERED WITH STYLE. THEY NAME A MOON AFTER YOUR GARLIC BREAD.",
+  "THE HITCHHIKER'S FAMILY SETS YOU A PLACE. SIX ARMS PASS THE SALT.",
 ]
 
+# ---- the opening
 [[card]]
 id = "order"
 art = "pizza"
 text = "ONE LARGE PEPPERONI FOR NEPTUNE. THIRTY MINUTES OR IT IS FREE."
-left = ["FULL THRUST", "FUEL-3 HEAT+2"]
-right = ["CRUISE AND SAVE", "FUEL+2 HEAT-3"]
+left = ["FULL THRUST", "FUEL-3 HEAT+4"]
+right = ["CRUISE AND SAVE", "FUEL+3 HEAT-4"]
+
+# ---- the pool: eight of these a run, chosen by your answers so far.
+# A card that follows from another card's answer sits right under it:
+# a `needs` card comes back later in the run, a `to:` card comes next.
+[[card]]
+id = "hitchhiker"
+art = "alien"
+text = "A HITCHHIKER WITH SIX ARMS OFFERS TO HOLD THE BOX. ALL OF THEM."
+left = ["WELCOME ABOARD", "HEAT+4 TIPS-3", "set:hiker"]
+right = ["NO RIDERS", "FAME-4 TIPS+2"]
+
+[[card]]
+id = "hiker-slice"
+needs = "hiker"
+art = "alien"
+text = "THE HITCHHIKER YOU PICKED UP HOLDS THE BOX. HE IS ALSO CHEWING."
+left = ["BILL HIM", "TIPS+4 HEAT-3"]
+right = ["LOOK AWAY", "HEAT+3 FAME-3"]
 
 [[card]]
 id = "asteroids"
 art = "planet"
 text = "ASTEROID FIELD AHEAD. THE LONG WAY ROUND ADDS A WEEK."
-left = ["THREAD THE NEEDLE", "FAME+3 FUEL-3"]
-right = ["COAST ROUND SLOWLY", "FUEL+1 HEAT-4"]
-
-[[card]]
-id = "hitchhiker"
-art = "alien"
-text = "A HITCHHIKER WITH SIX ARMS OFFERS TO HOLD THE BOX. ALL OF THEM."
-left = ["WELCOME ABOARD", "HEAT+3 TIPS-3"]
-right = ["NO RIDERS", "FAME-3 TIPS+1"]
+left = ["THREAD THE NEEDLE", "FAME+3 FUEL-4"]
+right = ["COAST ROUND SLOWLY", "FUEL+2 HEAT-3 FAME-2"]
 
 [[card]]
 id = "police"
 art = "ufo"
 text = "SPACE POLICE. YOU WERE DOING LIGHTSPEED IN A SCHOOL ZONE."
-left = ["BRIBE WITH A SLICE", "TIPS-3 FAME+2"]
+left = ["BRIBE WITH A SLICE", "TIPS-4 FAME+2", "set:bribe"]
 right = ["OUTRUN THEM", "FUEL-4 FAME+3"]
+
+[[card]]
+id = "bribe-back"
+needs = "bribe"
+art = "ufo"
+text = "THE COP YOU BRIBED IS BACK. HE HAS BROUGHT THE WHOLE STATION."
+left = ["SLICES ALL ROUND", "TIPS-4 FAME+3"]
+right = ["ASK FOR AN ESCORT", "HEAT+3 FUEL-3"]
 
 [[card]]
 id = "warmer"
 art = "pizza"
 text = "THE WARMER IS FAILING. THE ENGINE ROOM IS VERY, VERY WARM."
 left = ["PIZZA ON THE REACTOR", "HEAT+5 FUEL-2 FAME-1"]
-right = ["HUG THE BOX", "HEAT+2 FAME-3"]
+right = ["HUG THE BOX", "HEAT+2 FAME-4"]
 
 [[card]]
 id = "rival"
 art = "cover"
 text = "A RIVAL COURIER PULLS ALONGSIDE AND REVS. HE POINTS AT SATURN."
-left = ["RACE HIM", "FUEL-4 FAME+4"]
-right = ["WAVE HIM PAST", "FAME-3 FUEL+2"]
+left = ["RACE HIM", "FUEL-3 FAME+2", "to:race"]
+right = ["WAVE HIM PAST", "FAME-4 FUEL+3"]
 
 [[card]]
-id = "blackhole"
+id = "race"
 art = "planet"
-text = "A BLACK HOLE DRIVE-THRU. FREE FUEL, IT SAYS. TIME MAY VARY."
-left = ["FILL HER UP", "FUEL+5 HEAT-4"]
-right = ["KEEP FLYING", "FUEL-2 FAME+1"]
+text = "THE RINGS OF SATURN. HE CUTS INSIDE. THE PIZZA SLIDES IN ITS BOX."
+left = ["CUT INSIDE HIM", "FAME+4 HEAT-4"]
+right = ["SAVE THE PIZZA", "HEAT+3 FAME-3"]
 
 [[card]]
 id = "critic"
 art = "alien"
 text = "A FOOD CRITIC FLAGS YOU DOWN. HE HAS A STAR MAP AND AN APPETITE."
-left = ["FREE SAMPLE", "FAME+4 TIPS-3"]
-right = ["CUSTOMERS FIRST", "TIPS+2 FAME-3"]
+left = ["FREE SAMPLE", "FAME+4 TIPS-3", "set:critic"]
+right = ["CUSTOMERS FIRST", "TIPS+3 FAME-3"]
+
+[[card]]
+id = "critic-review"
+needs = "critic"
+art = "alien"
+text = "THE CRITIC YOU FED HAS PUBLISHED. TWO STARS. HE CALLS IT BRAVE."
+left = ["PRINT IT ON THE BOX", "FAME+4 TIPS-2"]
+right = ["WRITE BACK, ANGRILY", "HEAT+3 FAME-3"]
+
+[[card]]
+id = "blackhole"
+art = "planet"
+text = "A BLACK HOLE DRIVE-THRU. FREE FUEL, IT SAYS. TIME MAY VARY."
+left = ["FILL HER UP", "FUEL+5 HEAT-4", "to:tuesday"]
+right = ["KEEP FLYING", "FUEL-3 HEAT+2"]
+
+[[card]]
+id = "tuesday"
+art = "planet"
+text = "YOU COME OUT LAST TUESDAY. THE PIZZA HAS NOT BEEN ORDERED YET."
+left = ["WAIT BY THE PHONE", "TIPS+3 HEAT-4"]
+right = ["DELIVER IT EARLY", "FAME+4 TIPS-3"]
 
 [[card]]
 id = "pirates"
 art = "ufo"
 text = "PIRATES. THEY DO NOT WANT THE SHIP. THEY WANT THE GARLIC BREAD."
-left = ["HAND IT OVER", "TIPS-3 FUEL+2"]
+left = ["TRADE IT FOR FUEL", "FUEL+4 TIPS-3", "set:bread"]
 right = ["DEFEND THE BREAD", "FAME+3 FUEL-3"]
+
+[[card]]
+id = "bread-back"
+needs = "bread"
+art = "ufo"
+text = "THE PIRATES YOU FED ARE BACK. THEY WANT A STANDING ORDER."
+left = ["SIGN THEM UP", "TIPS+5 FAME-3"]
+right = ["NO FIXED ADDRESS", "FAME+2 FUEL-3"]
 
 [[card]]
 id = "wrongplanet"
 art = "planet"
 text = "THE ADDRESS SAYS NEPTUNE. THIS IS URANUS. EVERYONE IS LAUGHING."
-left = ["LAUGH TOO", "FAME+2 HEAT-3"]
-right = ["LEAVE AT ONCE", "FUEL-3 HEAT+1"]
+left = ["LAUGH TOO", "FAME+2 HEAT-4"]
+right = ["LEAVE AT ONCE", "FUEL-3 HEAT+2"]
 
 [[card]]
 id = "pineapple"
 art = "pizza"
-text = "THE CUSTOMER CALLS. NOW THEY WANT PINEAPPLE. YOU ARE IN ORBIT."
-left = ["ADD PINEAPPLE", "TIPS+3 FAME-3"]
-right = ["REFUSE ON PRINCIPLE", "FAME+3 TIPS-3"]
+text = "THE CUSTOMER CALLS. PINEAPPLE, PLEASE. YOU ARE IN ORBIT."
+left = ["ADD PINEAPPLE", "TIPS+4 FAME-4"]
+right = ["REFUSE ON PRINCIPLE", "FAME+4 TIPS-3"]
+
+[[card]]
+id = "boss"
+art = "cover"
+text = "THE BOSS CALLS. THE TRACKER SAYS YOU ARE PARKED AT A MOON BAR."
+left = ["IT IS A FUEL STOP", "FUEL+4 TIPS-3"]
+right = ["BLAME THE TRACKER", "TIPS+4 FAME-3"]
+
+[[card]]
+id = "barge"
+art = "ufo"
+text = "A PARTY BARGE HAILS YOU. THEY WILL PAY TRIPLE FOR THAT PIZZA."
+left = ["SELL ONE SLICE", "TIPS+5 HEAT-3"]
+right = ["IT IS SPOKEN FOR", "FAME+2 TIPS-3"]
+
+# ---- the finale: the hitchhiker's version first, then everyone else's
+[[card]]
+id = "door-hiker"
+needs = "hiker"
+art = "alien"
+text = "NEPTUNE. THE DOOR OPENS. FORTY EYES. THE HITCHHIKER SAYS HI, DAD."
+left = ["STAY FOR DINNER", "HEAT+1 TIPS-1", "to:win3"]
+right = ["BOW AND LEAVE", "FAME+2 TIPS-2", "to:win2"]
 
 [[card]]
 id = "door"
 art = "alien"
 text = "NEPTUNE. THE DOOR OPENS. FORTY EYES LOOK AT THE BOX, THEN AT YOU."
-left = ["ASK FOR A TIP", "TIPS+3 FAME-2", "win"]
-right = ["BOW AND LEAVE", "FAME+2 TIPS-2", "win2"]
+left = ["ASK FOR A TIP", "TIPS+3 FAME-2", "to:win"]
+right = ["BOW AND LEAVE", "FAME+2 TIPS-2", "to:win2"]

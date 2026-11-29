@@ -4,7 +4,7 @@ A SwipeVerse cartridge for the Atari 2600.
 
 Six small worlds on one cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later, and the same answers always tell the same tale. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
 
-**[Play it in the browser](https://retroverse-studios.github.io/many-worlds/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
+**[Play it in the browser](https://manyworlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
 
 ![The title](assets/title.png)
 
@@ -78,6 +78,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 | `tests/test_game.py` | The test described above |
 | `kit/` | A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit). Not edited here |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
+| `CNAME` | The page's address, for GitHub Pages |
 
 ## Credits
 

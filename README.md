@@ -6,7 +6,9 @@ Six small worlds on one cartridge. A card asks a question, you answer left or ri
 
 **[Play it in the browser](https://manyworlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
 
-![The title](assets/title.png)
+<img src="assets/art/box-front.jpg" width="300" alt="The box: MANY WORLDS over a painting of a traveller on a golden road, a dragon and a rocket"> <img src="assets/title.png" width="420" alt="The title screen">
+
+The painting is how it feels. The screen is how it looks.
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
@@ -78,6 +80,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 | `tests/test_game.py` | The test described above |
 | `kit/` | A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit). Not edited here |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
+| `art/`, `tools/box.py` | The box and the six worlds as paintings, how each was made, and the tool that sets the type on the box |
 | `CNAME` | The page's address, for GitHub Pages |
 
 ## Credits
@@ -88,4 +91,6 @@ The 96 by 80 picture comes from [B3/S23](https://github.com/retroverse-studios/b
 
 Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with Claude, an AI model made by Anthropic, working in Claude Code. Five of the six decks were grown to their present size by helper sessions of the same model, each given one deck and the checks to pass. He has not reviewed the code or played the decks through yet.
 
-Code, decks, pictures and ROMs: MIT licence (`LICENSE`). Documents and the landing page: CC BY-NC-SA 4.0 (`LICENSE-DOCS`). Atari is a trademark of its owner, which has no connection with this project.
+The paintings on the box and the landing page were made with a generative image model on his own machine: `art/README.md` has the prompts.
+
+Code, decks, screen pictures and ROMs: MIT licence (`LICENSE`). Documents, paintings and the landing page: CC BY-NC-SA 4.0 (`LICENSE-DOCS`). Atari is a trademark of its owner, which has no connection with this project.

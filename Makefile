@@ -51,6 +51,10 @@ art:
 shots: $(ROM)
 	$(PY) tools/shots.py
 
+# The box front and the landing page's copies of the paintings.
+box:
+	$(PY) tools/box.py
+
 release: $(ROM)
 	@mkdir -p downloads
 	cp $(ROM) downloads/$(NAME).bin
@@ -61,5 +65,5 @@ WATCH := DrawUnit@0,LabUnit@0,BarUnit@0,PicUnit@0,TextUnit@0,Input@0,Bands@0,Sou
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 
-.PHONY: all test art shots release run
+.PHONY: all test art shots box release run
 .DELETE_ON_ERROR:

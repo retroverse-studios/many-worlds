@@ -10,3 +10,6 @@ __pycache__/
 
 # emulator state
 .gopher2600/
+
+# paintings tried and not chosen
+art/candidates/

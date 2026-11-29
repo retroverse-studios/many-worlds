@@ -1,4 +1,4 @@
-; SwipeVerse 2600. A deck of dilemmas, two answers each, four stats to keep
+; Many Worlds, a SwipeVerse cartridge. A deck of dilemmas, two answers each, four stats to keep
 ; off both ends of their bars. One cartridge holds many decks.
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K

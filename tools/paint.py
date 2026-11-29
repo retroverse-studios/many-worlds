@@ -19,8 +19,10 @@ from art import W, H, save_master, sheet  # noqa: E402
 from make_font import G  # noqa: E402
 
 SHAPES = {}
-# The kit's W is three dots wide and reads as an H when it is drawn large. The logo uses this one.
-WIDE = {"W": ["#...#", "#...#", "#.#.#", "#.#.#", ".#.#."]}
+# The kit's M, N and W are three dots wide and read badly when drawn large. The logo uses these.
+WIDE = {"W": ["#...#", "#...#", "#.#.#", "#.#.#", ".#.#."],
+        "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+        "N": ["#...#", "##..#", "#.#.#", "#..##", "#...#"]}
 
 
 def shape(name, text):
@@ -575,15 +577,15 @@ def win(bands=GOLD):
 def paint():
     out = []
 
-    # ---- the title
+    # ---- the title: MANY over WORLDS
     p = Pic(RAINBOW)
-    p.words("SWIPEVERSE", 6, 1, 2, 2, gap=2)
-    p.box(6, 12, 87, 12)
-    p.words("2600", 26, 14, 3, 2, gap=3)
-    p.put("card", 4, 12, 1, 1)
-    p.put("card", 81, 12, 1, 1)
-    p.words("<", 17, 17, 2, 1)
-    p.words(">", 73, 17, 2, 1)
+    p.words("MANY", 19, 1, 3, 2, gap=3)
+    p.words("WORLDS", 10, 13, 3, 2, gap=3)
+    for x in (2, 87):                           # a card each side of MANY
+        p.box(x, 1, x + 6, 10)
+        p.box(x + 1, 2, x + 5, 9, 0)
+        p.box(x + 3, 4, x + 3, 7)
+    p.box(0, 24, W - 1, 24)
     out.append(p.save("title", "logo"))
 
     # ---- The Uneasy Crown

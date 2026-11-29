@@ -1,14 +1,16 @@
-# SwipeVerse 2600
+# Many Worlds
 
-Six small worlds on one Atari 2600 cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later, and the same answers always tell the same tale. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
+A SwipeVerse cartridge for the Atari 2600.
 
-**[Play it in the browser](https://retroverse-studios.github.io/swipeverse-2600/)** · [Download the ROM](downloads/swipeverse-2600.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
+Six small worlds on one cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later, and the same answers always tell the same tale. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
+
+**[Play it in the browser](https://retroverse-studios.github.io/many-worlds/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
 
 ![The title](assets/title.png)
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
-**Status, 2026-11-29: build 0.2.** The engine and six decks of 20 to 22 cards. Every check below passes. Nobody has run it on a real console, played the decks through by hand, or listened to the sound.
+**Status, 2026-11-29: build 0.3.** The engine and six decks of 20 to 22 cards. Until this build the cartridge was called SwipeVerse 2600. Every check below passes. Nobody has run it on a real console, played the decks through by hand, or listened to the sound.
 
 ## The decks
 
@@ -30,7 +32,7 @@ Each has 20 to 22 cards, of which a run shows about eleven. Each has eight ways 
 Needs dasm and Python 3.11 or later with Pillow.
 
 ```
-make            # build/swipeverse-2600.bin, exactly 131,072 bytes
+make            # build/many-worlds.bin, exactly 131,072 bytes
 make test       # every check that needs no person
 make release    # copy the ROM to downloads/ for the web player
 make art        # draw the cartridge's own pictures again, and a sheet of them

@@ -1,4 +1,4 @@
-"""Pictures for SwipeVerse 2600.
+"""Pictures for Many Worlds.
 
 A picture on the cartridge is 96 dots across and 25 down. Every row has one
 colour: a dot is either that colour or black. This tool turns a painting into

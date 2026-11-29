@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SwipeVerse 2600</title>
+<title>Many Worlds: a SwipeVerse cartridge for the Atari 2600</title>
 <meta name="description" content="Six small worlds on one Atari 2600 cartridge. Each card asks a question with two answers, every answer costs you something, and your answers steer the story. Play it in the browser.">
-<meta property="og:title" content="SwipeVerse 2600">
+<meta property="og:title" content="Many Worlds">
 <meta property="og:description" content="Six small worlds on one Atari 2600 cartridge. Left or right. Every answer costs you something.">
-<meta property="og:image" content="https://retroverse-studios.github.io/swipeverse-2600/assets/title.png">
+<meta property="og:image" content="https://retroverse-studios.github.io/many-worlds/assets/title.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Crect x='7' y='4' width='18' height='24' rx='3' fill='none' stroke='%23e8e84a' stroke-width='3'/%3E%3Cpath d='M12 16h8M17 12l4 4-4 4' stroke='%23e46f6f' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -55,6 +55,7 @@ kbd { border: 1px solid var(--line); padding: .05em .4em; background: var(--pane
 .btn:hover, .btn.solid { background: var(--pick); color: #14140a; }
 .btn.solid:hover { background: #fff; border-color: #fff; color: #000; }
 .small { color: var(--dim); font-size: .9rem; }
+.kicker { font: 700 .8rem/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--rose); margin: -.4rem 0 1.2rem; }
 
 .player { width: 100%; max-width: 54rem; aspect-ratio: 4 / 3.75; border: 1px solid var(--line); display: block; background: #000; }
 
@@ -90,7 +91,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
       <a href="#worlds">The worlds</a>
       <a href="#rules">How to play</a>
       <a href="#decks">Add a deck</a>
-      <a href="https://github.com/retroverse-studios/swipeverse-2600">Source</a>
+      <a href="https://github.com/retroverse-studios/many-worlds">Source</a>
     </nav>
   </div>
 </header>
@@ -98,22 +99,23 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
 <main class="wrap">
   <div class="hero">
     <div>
-      <h1>SwipeVerse <span>2600</span></h1>
+      <h1>Many <span>Worlds</span></h1>
+      <p class="kicker">A SwipeVerse cartridge for the Atari 2600</p>
       <p class="lede">Six small worlds on one Atari 2600 cartridge. A card asks a question. You answer left or right. Every answer costs you something, and some of them come back.</p>
       <p>Rule a kingdom, run a block of a neon city, be a cat, survive an internship with a supervillain, deliver a pizza to Neptune, or spend 1983 as a game cartridge nobody is buying.</p>
       <div class="buttons">
         <a class="btn solid" href="#play">Play in the browser</a>
-        <a class="btn" href="downloads/swipeverse-2600.bin" download>Download the ROM</a>
+        <a class="btn" href="downloads/many-worlds.bin" download>Download the ROM</a>
       </div>
       <p class="small">128K, cartridge type 3E. For Stella, or a Harmony, UnoCart or PlusCart cartridge.</p>
     </div>
-    <img class="screen" src="assets/title.png" width="800" height="618" alt="The title screen: SWIPEVERSE 2600 in bands of colour, and under it the words MANY WORLDS ON ONE CARTRIDGE. EVERY ANSWER COSTS YOU SOMETHING.">
+    <img class="screen" src="assets/title.png" width="800" height="618" alt="The title screen: MANY WORLDS in bands of colour, and under it the words A SWIPEVERSE CARTRIDGE. EVERY ANSWER COSTS YOU.">
   </div>
 
   <section id="play">
     <h2>Play it here</h2>
     <p>Press POWER ON, then click the picture so it hears the keys. The <kbd>left</kbd> and <kbd>right</kbd> arrows turn through the worlds and pick answers. <kbd>Space</kbd> is the fire button.</p>
-    <iframe class="player" src="play/index.html" title="SwipeVerse 2600 in an emulator" allow="fullscreen; autoplay"></iframe>
+    <iframe class="player" src="play/index.html" title="Many Worlds in an emulator" allow="fullscreen; autoplay"></iframe>
     <p class="small">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/index.html">Open the player by itself.</a></p>
   </section>
 
@@ -162,7 +164,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
           <tr><td>RESET</td><td>The title</td><td>The deck again</td></tr>
           <tr><td>SELECT</td><td></td><td>Leave, back to the worlds</td></tr>
         </table>
-        <p>In the player above, <kbd>Shift+Space</kbd> is SELECT and <kbd>Shift+Enter</kbd> is RESET. <a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/manual.md">The manual</a> has the rest.</p>
+        <p>In the player above, <kbd>Shift+Space</kbd> is SELECT and <kbd>Shift+Enter</kbd> is RESET. <a href="https://github.com/retroverse-studios/many-worlds/blob/main/docs/manual.md">The manual</a> has the rest.</p>
       </div>
       <img class="screen" src="assets/ending.png" width="800" height="618" alt="An ending in Cat Overlord: a skull, the SNACK bar full, and the words YOU ARE NOW ROUND. YOU CANNOT REACH THE SILL. OR ANYTHING." loading="lazy">
     </div>
@@ -174,7 +176,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--d
       <div>
         <p>A deck is a folder with one text file and a few pictures of 96 by 25 pixels. Drop it in <code>decks/</code>, run <code>make</code>, and the cartridge has another world. The 128K cartridge has room for about five more.</p>
         <p>An answer can set a flag, and a later card can need it. That is all it takes to make a choice come back. The build checks every line fits the screen and plays 3,000 runs to see that every card turns up. A second tool plays each deck 8,000 times to see whether it is fair.</p>
-        <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/adding-a-deck.md">How to add a deck.</a></p>
+        <p><a href="https://github.com/retroverse-studios/many-worlds/blob/main/docs/adding-a-deck.md">How to add a deck.</a></p>
       </div>
 <pre>[[card]]
 id = "witch"
@@ -201,12 +203,12 @@ text = "THE WITCH YOU SPARED IS BACK."
       <li>Text is 24 characters to a line, so a card's question has about 60 characters to say what it has to say. The decks were written for that, not cut down to it. M and W are drawn wide, two characters each, so they do not read as H.</li>
       <li>A card's picture is 25 rows of 96 dots. SwipeVerse's paintings did not survive being shrunk that far, so these were drawn new at that size.</li>
     </ul>
-    <p><a href="https://github.com/retroverse-studios/swipeverse-2600/blob/main/docs/how-it-works.md">How it works</a>, with the measurements.</p>
+    <p><a href="https://github.com/retroverse-studios/many-worlds/blob/main/docs/how-it-works.md">How it works</a>, with the measurements.</p>
   </section>
 
   <section id="made">
     <h2>How it was made</h2>
-    <p>SwipeVerse 2600 is a small relative of <a href="https://swipeverse.app/">SwipeVerse</a>, a card game for the browser with the same rules and much longer cards. Michael Borck had the idea and set the direction. The code, the decks, the pictures, the tests and this page were written with Claude, an AI model made by Anthropic, working in Claude Code, on 29 November 2026.</p>
+    <p>Many Worlds is a small relative of <a href="https://swipeverse.app/">SwipeVerse</a>, a card game for the browser with the same rules and much longer cards. Michael Borck had the idea and set the direction. The code, the decks, the pictures, the tests and this page were written with Claude, an AI model made by Anthropic, working in Claude Code, on 29 November 2026.</p>
     <p>It is built on the <a href="https://github.com/retroverse-studios/atari-lab-kit">Atari lab kit</a>, the framework under <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>.</p>
     <p>What has been checked: a test plays every deck through twice in a cycle-exact model of the 6507, beside a Python copy of the rules, and compares every card chosen, word, bar, picture and stat. Every frame is 262 lines. What has not: nobody has run it on a real console yet, played the decks through by hand, or sat and listened to the sound.</p>
   </section>
@@ -215,7 +217,7 @@ text = "THE WITCH YOU SPARED IS BACK."
 <footer>
   <div class="wrap">
     <p>Code, decks, pictures and ROM: MIT licence. Documents and this page: CC BY-NC-SA 4.0. The emulator is Stellerator, under its own MIT licence. Atari is a trademark of its owner, which has no connection with this project.</p>
-    <p><a href="https://github.com/retroverse-studios/swipeverse-2600">github.com/retroverse-studios/swipeverse-2600</a></p>
+    <p><a href="https://github.com/retroverse-studios/many-worlds">github.com/retroverse-studios/many-worlds</a></p>
   </div>
 </footer>
 </body>

@@ -16,7 +16,7 @@ from PIL import Image, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CHECK = os.environ.get("ATARI_CHECK", os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs"))
-ROM = os.path.join(ROOT, "build", "swipeverse-2600.bin")
+ROM = os.path.join(ROOT, "build", "many-worlds.bin")
 OUT = os.path.join(ROOT, "assets")
 
 

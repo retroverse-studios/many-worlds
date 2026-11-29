@@ -1,6 +1,6 @@
-# SwipeVerse 2600: how to play
+# Many Worlds: how to play
 
-One cartridge, six small worlds. Each world is a deck of cards. A card asks a question and offers two answers. Every answer moves some of your four stats. Let any stat run out, or fill up, and the run is over.
+A SwipeVerse cartridge for the Atari 2600. One cartridge, six small worlds. Each world is a deck of cards. A card asks a question and offers two answers. Every answer moves some of your four stats. Let any stat run out, or fill up, and the run is over.
 
 ## The controls
 
@@ -69,5 +69,5 @@ The screen is 96 dots across, more than the 2600 can draw in one pass. So it dra
 ## Playing it
 
 - **In a browser.** Open the landing page and press POWER ON.
-- **In Stella.** Open `downloads/swipeverse-2600.bin`. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on. Nobody has tried this ROM in Stella yet.
+- **In Stella.** Open `downloads/many-worlds.bin`. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on. Nobody has tried this ROM in Stella yet.
 - **On a console.** A Harmony, UnoCart or PlusCart cartridge runs 3E files. Nobody has tried this ROM on one yet.

@@ -1,4 +1,4 @@
-; SwipeVerse's own routines in the fixed slice: what must run while the
+; This cartridge's own routines in the fixed slice: what must run while the
 ; cartridge's RAM, or a deck's slice, is in the window instead of the game.
 ;
 ;   SvKernel  the picture, with a colour for every row

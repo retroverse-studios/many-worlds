@@ -1,4 +1,4 @@
-"""The deck compiler for SwipeVerse 2600, and the rules of the game in Python.
+"""The deck compiler for Many Worlds, and the rules of the game in Python.
 
     python3 tools/deck.py build OUTDIR      write decks.bin, deck_dir.inc and decks.json
     python3 tools/deck.py check [FILE]      read and check every deck, or one deck file

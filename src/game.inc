@@ -1,4 +1,4 @@
-; game.inc: SwipeVerse 2600, the whole game. The kit's room 0.
+; game.inc: Many Worlds, the whole game. The kit's room 0.
 ;
 ; Three states. Choosing: a carousel of pages, the title and then a cover
 ; for each deck; left and right turn it, fire plays the deck on show.

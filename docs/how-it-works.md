@@ -1,4 +1,4 @@
-# How SwipeVerse 2600 works
+# How Many Worlds works
 
 This is the design as built on 29 November 2026. `00-original-spec.md` is the draft it started from. The last section says where the two differ and why.
 
@@ -128,6 +128,7 @@ The screenshots on the landing page come from a second emulator, 6502.ts, which 
 
 | The spec said | What was built | Why |
 |---|---|---|
+| The name SwipeVerse 2600 | Many Worlds, a SwipeVerse cartridge | Nobody swipes a joystick. The cartridge holds many decks, which the screen calls worlds, and every answer sends the story down another one |
 | One reality a cartridge | Six decks on one, chosen from a carousel | Michael asked for one cartridge with a menu |
 | F4SC: 32K with 128 bytes of RAM | 3E: 128K with 1K of RAM | The lab kit already had a 96-dot picture and text for 3E. A whole screen of dots in RAM makes every layout the same problem |
 | Art screens at 96 by 80, and a separate card screen with a 48-dot picture and no flicker | One screen. A 96 by 25 picture on every card. All of it flickers | Michael asked for the high-resolution dots throughout, since nothing moves and nothing is timed |

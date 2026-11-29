@@ -166,7 +166,7 @@ def play_run(g, d, page, who, seed, first):
 def main():
     model = json.load(open(os.path.join(ROOT, "build", "gen", "decks.json")))
     decks = model["decks"]
-    g = Game(os.path.join(ROOT, "build", "swipeverse-2600.bin"), os.path.join(ROOT, "build", "swipeverse-2600.sym"))
+    g = Game(os.path.join(ROOT, "build", "many-worlds.bin"), os.path.join(ROOT, "build", "many-worlds.sym"))
     r = []
 
     # ---- the title

@@ -1,8 +1,8 @@
-# SwipeVerse 2600. `make` builds the cartridge; `make test` runs every check
+# Many Worlds. `make` builds the cartridge; `make test` runs every check
 # that needs no person; `make release` copies the ROM to downloads/ for the
 # web player. The framework is the lab kit, copied into kit/: see kit/KIT.md.
 
-NAME     := swipeverse-2600
+NAME     := many-worlds
 KIT      := kit
 ROM      := build/$(NAME).bin
 GEN      := build/gen

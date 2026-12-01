@@ -4,7 +4,7 @@ A SwipeVerse cartridge for the Atari 2600.
 
 Six small worlds on one cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later, and the same answers always tell the same tale. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
 
-**[Play it in the browser](https://manyworlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
+**[Play it in the browser](https://many-worlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
 
 <img src="assets/art/box-front.jpg" width="300" alt="The box: MANY WORLDS over a painting of a traveller on a golden road, a dragon and a rocket"> <img src="assets/title.png" width="420" alt="The title screen">
 

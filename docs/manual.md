@@ -71,3 +71,7 @@ The screen is 96 dots across, more than the 2600 can draw in one pass. So it dra
 - **In a browser.** Open the landing page and press POWER ON.
 - **In Stella.** Open `downloads/many-worlds.bin`. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on. Nobody has tried this ROM in Stella yet.
 - **On a console.** A Harmony, UnoCart or PlusCart cartridge runs 3E files. Nobody has tried this ROM on one yet.
+
+## How this was made
+
+Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and this manual were written with generative AI under his direction.

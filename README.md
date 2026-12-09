@@ -89,7 +89,7 @@ The 96 by 80 picture comes from [B3/S23](https://github.com/retroverse-studios/b
 
 ## How this is made
 
-Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with Claude, an AI model made by Anthropic, working in Claude Code. Five of the six decks were grown to their present size by helper sessions of the same model, each given one deck and the checks to pass. He has not reviewed the code or played the decks through yet.
+Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with generative AI. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass. He has not reviewed the code or played the decks through yet.
 
 The paintings on the box and the landing page were made with a generative image model on his own machine: `art/README.md` has the prompts.
 

@@ -15,7 +15,7 @@ The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://g
 
 ## What I did
 
-I had the idea and I set the direction. I have not reviewed the code or played the decks through yet. I am a long-time watcher of the scene, not a 2600 expert.
+I had the idea and I set the direction. I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
 
 ## What AI did not make
 
@@ -26,6 +26,8 @@ I had the idea and I set the direction. I have not reviewed the code or played t
 
 ## How the work is checked
 
+I have played Many Worlds in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, at each stage as it was built. I also have an UnoCart and a Wi-Fi cartridge, and will test on those next.
+
 `make test` runs these checks.
 
 - The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: the card chosen, the words, the picture dot for dot, the stats, the flags and the ending. Every frame is 262 lines.
@@ -35,7 +37,7 @@ I had the idea and I set the direction. I have not reviewed the code or played t
 
 `kit/tools/check_page.py` checks the browser player in headless Chrome.
 
-Nobody has run the game on a real console, played the decks through by hand, or listened to the sound. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/many-worlds/issues).
+Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/many-worlds/issues) or send a pull request.
 
 ## The project history
 

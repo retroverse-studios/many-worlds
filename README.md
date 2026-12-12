@@ -12,7 +12,7 @@ The painting is how it feels. The screen is how it looks.
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
-**Status, 2026-11-29: build 0.3.** The engine and six decks of 20 to 22 cards. Until this build the cartridge was called SwipeVerse 2600. Every check below passes. Nobody has run it on a real console, played the decks through by hand, or listened to the sound.
+**Status, 2026-11-29: build 0.3.** The engine and six decks of 20 to 22 cards. Until this build the cartridge was called SwipeVerse 2600. Every check below passes. Michael has played it in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge.
 
 ## The decks
 
@@ -89,7 +89,7 @@ The 96 by 80 picture comes from [B3/S23](https://github.com/retroverse-studios/b
 
 ## How this is made
 
-Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with generative AI. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass. He has not reviewed the code or played the decks through yet. [`AI-USE.md`](AI-USE.md) has the full account.
+Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with generative AI. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass. He checks the work by playing it, and does not review the code line by line. [`AI-USE.md`](AI-USE.md) has the full account.
 
 The paintings on the box and the landing page were made with a generative image model on his own machine: `art/README.md` has the prompts.
 

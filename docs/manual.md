@@ -69,8 +69,8 @@ The screen is 96 dots across, more than the 2600 can draw in one pass. So it dra
 ## Playing it
 
 - **In a browser.** Open the landing page and press POWER ON.
-- **In Stella.** Open `downloads/many-worlds.bin`. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on. Nobody has tried this ROM in Stella yet.
-- **On a console.** A Harmony, UnoCart or PlusCart cartridge runs 3E files. Nobody has tried this ROM on one yet.
+- **In Stella.** Open `downloads/many-worlds.bin`. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on.
+- **On a console.** A Harmony, UnoCart or PlusCart cartridge runs 3E files. This ROM has been played from a Harmony on a real Atari 2600.
 
 ## How this was made
 

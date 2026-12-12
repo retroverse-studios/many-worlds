@@ -1,0 +1,42 @@
+# How AI was used to make Many Worlds
+
+Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them.
+
+## What generative AI models did
+
+- Wrote the cartridge's code in 6502 assembly ([`src/`](src/)), including its sound.
+- Wrote the six decks in [`decks/`](decks/): the cards, the answers, their effects and the endings. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass.
+- Made the screen pictures. The cartridge's own pictures are drawn by `tools/paint.py` from shapes typed as text.
+- Wrote the Python tools ([`tools/`](tools/)): the deck compiler and its copy of the game's rules, the font and icons, the picture checks and the fairness simulator.
+- Wrote the tests, the documents in [`docs/`](docs/), the README and the landing page ([`index.html`](index.html)).
+- Made the paintings on the box and the landing page. These came from a generative image model run on my own machine. [`art/README.md`](art/README.md) has the prompts and says what the model was asked for and did not paint.
+
+The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit), another of my projects. It was also made with generative AI models. So was [B3/S23](https://github.com/retroverse-studios/b3s23), where the 96 by 80 picture comes from.
+
+## What I did
+
+I had the idea and I set the direction. I have not reviewed the code or played the decks through yet. I am a long-time watcher of the scene, not a 2600 expert.
+
+## What AI did not make
+
+- The [dasm](https://dasm-assembler.github.io/) assembler, Python and Pillow, which build the cartridge, were written by people.
+- The browser player in [`play/`](play/) is [Stellerator](https://github.com/6502ts/6502.ts) by Christian Speckner. See [`play/LICENSE-stellerator.md`](play/LICENSE-stellerator.md).
+- The rules are those of [SwipeVerse](https://swipeverse.app/), which follow the swipe-a-card games that came before it.
+- Steering a story with a shift register is the trick David Crane used to make Pitfall!'s jungle from one byte.
+
+## How the work is checked
+
+`make test` runs these checks.
+
+- The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: the card chosen, the words, the picture dot for dot, the stats, the flags and the ending. Every frame is 262 lines.
+- Every line of every deck fits the screen, and in 3,000 runs of each deck every card is shown and every run ends.
+- Each deck is played 8,000 times to see if it is fair.
+- The pictures are checked for size and for one colour a row, and the kit is checked to be as it was copied.
+
+`kit/tools/check_page.py` checks the browser player in headless Chrome.
+
+Nobody has run the game on a real console, played the decks through by hand, or listened to the sound. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/many-worlds/issues).
+
+## The project history
+
+Every commit so far carries a co-author line that names the model which helped. Treat the whole of Many Worlds as made with AI help.

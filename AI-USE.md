@@ -31,6 +31,7 @@ I have played Many Worlds in Stella, in the browser, and from a Harmony cartridg
 `make test` runs these checks.
 
 - The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: the card chosen, the words, the picture dot for dot, the stats, the flags and the ending. Every frame is 262 lines.
+- `make test-display` compares the cartridge's two pictures, solid and scanlines, on an emulator's screen, dot for dot.
 - Every line of every deck fits the screen, and in 3,000 runs of each deck every card is shown and every run ends.
 - Each deck is played 8,000 times to see if it is fair.
 - The pictures are checked for size and for one colour a row, and the kit is checked to be as it was copied.

@@ -10,14 +10,15 @@ A SwipeVerse cartridge for the Atari 2600. One cartridge, six small worlds. Each
 | Fire | Play the world on show | Commit the answer you picked |
 | RESET | Back to the title | The deck again from its first card |
 | SELECT | | Leave the run, back to choosing a world |
+| Joystick up, down | On the title: the picture solid or in scanlines | |
 
-Up and down do nothing. The difficulty and colour switches do nothing.
+The difficulty and colour switches do nothing.
 
 In the web player the keys are these:
 
 | Key | What |
 |---|---|
-| Left and right arrows, or A and D | The joystick |
+| Arrow keys, or W, A, S and D | The joystick |
 | Space | Fire |
 | Shift+Space | SELECT |
 | Shift+Enter | RESET |
@@ -62,9 +63,11 @@ A run shows about eleven of a world's twenty or so cards, so a second run is not
 
 Fire plays the world again. SELECT goes back to choose another.
 
-## The picture flickers
+## Solid or scanlines
 
 The screen is 96 dots across, more than the 2600 can draw in one pass. So it draws half the columns on one frame and the other half on the next, 30 times a second each. On an old television the glow of the tube joins them. In an emulator, turn on phosphor blending. The web player here already has. This is the same picture B3/S23 uses.
+
+That is the solid picture, and the cartridge starts with it. If the flicker bothers you, push up or down on the title for scanlines. Then every dot is drawn on every frame, one line tall with a dark line under it, and nothing flickers. The picture is dimmer, and neighbouring letters sit a line apart. The top line of the title says which picture is on. Your choice lasts until the power goes off.
 
 ## Playing it
 

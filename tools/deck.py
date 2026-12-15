@@ -422,7 +422,10 @@ def load_title():
              + [centre(d["hint1"], "title"), centre(d["hint2"], "title")])
     colours = dict(DEFAULT_COLOURS)
     colours.update(d.get("colours", {}))
-    return {"lines": lines, "colours": colours, "pic": {"name": "logo", "bits": bits, "colours": cols}}
+    # The display line, above the logo: which picture is on. Up or down changes it.
+    display = [centre(d["solid"], "title, solid"), centre(d["scanlines"], "title, scanlines")]
+    return {"lines": lines, "display": display, "colours": colours,
+            "pic": {"name": "logo", "bits": bits, "colours": cols}}
 
 
 def pic_bytes(p):
@@ -480,6 +483,7 @@ def pack(title, decks):
     s[I_ICONS:I_ICONS + 20] = bytes(20)
     text(s, I_NAMES, [" " * COLS])
     text(s, I_BLURB, title["lines"])
+    text(s, I_ENDS, title["display"] + [" " * COLS])     # the title has no endings: solid, scanlines, blank
 
     for d in decks:
         n, s = new_slice()
@@ -594,7 +598,7 @@ def main(argv):
             m["endings"] = [e | {"lines": for_json(e["lines"])} for e in d["endings"]]
             model.append(m)
         with open(os.path.join(out, "decks.json"), "w") as f:
-            json.dump({"title": {"lines": for_json(title["lines"])}, "decks": model, "page_slices": page_slices}, f, indent=1)
+            json.dump({"title": {"lines": for_json(title["lines"]), "display": for_json(title["display"])}, "decks": model, "page_slices": page_slices}, f, indent=1)
 
 
 if __name__ == "__main__":

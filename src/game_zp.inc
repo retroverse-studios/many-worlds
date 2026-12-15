@@ -1,4 +1,9 @@
-; The game's variables, from the kit's ROOMZP. They fill it: 86 bytes.
+; The game's variables, from the kit's ROOMZP. They fill it: 85 bytes.
+; Two more sit in the kit's multiply pointers, which nothing else uses in a
+; cartridge with KIT_NO_MULTIPLY: the game's scratch is their first bytes
+; (game.inc), and these are their second.
+ending  = pSL+1                 ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
+dopt    = pSH+1                 ; the title's display line: 2, 1 halves still to draw, 0 done
 
 ; The colour of every row of the screen, by zone. The kernel reads it.
 ;   0-24  the picture's 25 rows, bottom row first
@@ -37,11 +42,11 @@ H_FX    = hdr+1                 ; left: stats 1,2 then 3,4; right the same. A si
 H_NEXT  = hdr+5                 ; left, right: the next card, $E0 to draw one, $F0-$F3 a story ending
 H_SETS  = hdr+7                 ; the flag each answer sets: left in the high nibble. 15: none
 sel     ds 1                    ; the answer chosen: 0 none yet, 1 left, 2 right
-ending  ds 1                    ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
 blk     ds 3                    ; the 5 lines of words on show: address, slice
 ; Drawing is done a piece at a time, when a frame has time for a piece.
 dlab    ds 1                    ; bit n: stat n's icon and name are to draw
 dbar    ds 1                    ; bit n: stat n's bar is to draw. Bit 4: the marks
+;                                 (dopt, above, is drawn before any of these)
 dpic    ds 1                    ; the picture: 13 not begun, 12-1 columns left and its colours, 0 done
 dtxt    ds 1                    ; the next half line of words, 0-9. 10: done
 curpic  ds 1                    ; the picture in the RAM, $FF for none

@@ -1,7 +1,8 @@
 ; game.inc: Many Worlds, the whole game. The kit's room 0.
 ;
 ; Three states. Choosing: a carousel of pages, the title and then a cover
-; for each deck; left and right turn it, fire plays the deck on show.
+; for each deck; left and right turn it, fire plays the deck on show. On
+; the title, up or down changes the picture between solid and scanlines.
 ; A card: a picture, a question and two answers; left or right picks one,
 ; fire commits it, and its effects move the four stats. An ending: a stat
 ; reached either end of its bar, or the story got to one of its own.
@@ -35,13 +36,18 @@ I_LENGTH  = 13                  ; in a deck's info slice: draws a run, then the 
 I_ICONS   = 18                  ;   four icons of five rows
 I_NAMES   = 40                  ;   the stats' names, six cells each
 I_BLURB   = 64                  ;   the cover's five lines
-I_ENDS    = 184                 ;   twelve endings of five lines
+I_ENDS    = 184                 ;   twelve endings of five lines. The title has none: its display lines are here
 I_ENDPIC  = 1624                ;   each ending's picture
 I_CARDINFO = 1640               ;   a byte a card: bit 7 in the pool, 6 needs a flag, 5 set, 0-2 which
 BLOCK     = 120                 ; five lines of 24
 PIC_SIZE  = 325                 ; a picture: 12 columns of 25, then 25 colours
 NEXT_DRAW = $E0                 ; an answer's "next card" when the pool chooses
 TXT_DONE  = 10                  ; dtxt when all ten half lines are drawn
+OPT_BAND  = 2                   ; the title's display line is in the third stat's band, rows 12 to 16
+OPT_ROW   = 12
+O_SOLID   = 0                   ; the three lines at the title's I_ENDS
+O_SCAN    = 24
+O_BLANK   = 48
 
 L_MID     = $0A                 ; a stat's band: as it stands
 L_HOT     = $0E                 ;   the chosen answer moves it
@@ -62,7 +68,9 @@ by      = pDH
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
-SvInit  lda #0
+SvInit  lda #1                  ; the picture is solid at power on
+        sta flicker
+        lda #0
         sta page
 ; EnterBrowse: show the carousel's page. A deck's cover shows its four
 ; stats too, at the values a run starts with.
@@ -91,10 +99,12 @@ EnterBrowse
         sta curpic              ; another deck: another set of pictures
         lda DH_COVER
         jsr LoadPic
+        lda #2                  ; the display line: its words on the title, blank on a cover
+        sta dopt
         ldx #0
-        ldy #0
+        ldy #$10                ; the title has no stats to draw. The marks, to clear what a run left
         lda page
-        beq .title              ; the title has no stats to draw
+        beq .title
         ldx #$0F
         ldy #$1F
 .title  stx dlab
@@ -210,15 +220,23 @@ EnterCard
 ; Called twice a frame by the kit, with A = 0 when the controls are new.
         SUBROUTINE
 SvWork  cmp #0
-        bne Units
+        bne .late
         jsr Sound
         jsr Input
         jsr Bands
+        jmp Units
+.late   jsr Display
 Units   lda dq
-        beq .lab
+        beq .opt
         TIME_LEFT DRAW_TICKS
         bcc .out
         jsr DrawUnit
+        jmp Units
+.opt    lda dopt
+        beq .lab
+        TIME_LEFT TEXT_TICKS+3
+        bcc .out
+        jsr OptUnit
         jmp Units
 .lab    lda dlab
         beq .bar
@@ -322,15 +340,80 @@ Browse  lda btnNew
         jmp EnterBrowse
 .out    rts
 
+; Display: on the title, up or down changes the picture: solid, which
+; flickers, or scanlines. Called after the picture, not with the other
+; controls before it: the kit has already put the players where this
+; frame's picture wants them.
+        SUBROUTINE
+Display lda page
+        ora state
+        bne .out
+        lda joyNew
+        and #$30
+        beq .out
+        lda flicker
+        eor #1
+        sta flicker
+        lda #2
+        sta dopt
+        lda #SFX_TICK
+        jmp Play
+.out    rts
+
+; OptUnit: half of the display line. On the title it says which picture is
+; on; on a cover it is blank, and the stats are drawn over it afterwards.
+; The words are in the title's slice, whatever page is on show.
+        SUBROUTINE
+OptUnit lda PageSlice
+        sta dslice
+        ldx #O_BLANK
+        lda page
+        bne .src
+        ldx #O_SOLID
+        lda flicker
+        bne .src
+        ldx #O_SCAN
+.src    stx tptr
+        lda #0
+        dec dopt                ; 1: the left half. 0: the right
+        bne .l
+        lda #12
+.l      sta tcol
+        clc
+        adc tptr
+        adc #<($F000 + I_ENDS)  ; no carry: the three lines end before the page does
+        sta tptr
+        lda #>($F000 + I_ENDS)
+        sta tptr+1
+        lda #OPT_ROW
+        sta trow
+        lda #12
+        sta tlen
+        jmp SvStr
+        IF <I_ENDS + O_BLANK + 24 > 256
+            ECHO "the title's display lines cross a page"
+            ERR
+        ENDIF
+
 ; Bands: each stat's colour, every frame. Its own hue, brighter if the
 ; chosen answer moves it and dimmer if not, and flashing white in a run
-; when it is within 3 of either end.
+; when it is within 3 of either end. The title has no stats: one band holds
+; its display line, black until it is whole.
         SUBROUTINE
 Bands   ldx #3
 .s      lda #0
         ldy page
-        beq .put                ; the title has no stats
-        ldy dlab
+        bne .deck
+        cpx #OPT_BAND
+        bne .put
+        lda dopt
+        ora dbar
+        beq .show
+        lda #0
+        beq .put
+.show   lda DH_CIDLE
+        jmp .put
+.deck   ldy dlab
         bne .put                ; nor has a deck whose names are still being drawn
         ldy state
         beq .mid                ; a cover

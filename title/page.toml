@@ -3,6 +3,9 @@ heading = "RETROVERSE STUDIOS"
 blurb = "A SWIPEVERSE CARTRIDGE. EVERY ANSWER COSTS YOU."
 hint1 = "LEFT OR RIGHT: A WORLD"
 hint2 = "FIRE: PLAY IT"
+# The line above the logo. Up or down on the title changes the picture.
+solid = "UP OR DOWN: SOLID"
+scanlines = "UP OR DOWN: SCANLINES"
 
 [colours]
 text = 0x0E

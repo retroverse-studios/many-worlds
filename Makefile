@@ -10,7 +10,7 @@ DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc $(KIT)/src/*.inc)
 DECKS    := $(wildcard decks/*/deck.toml decks/*/art/*.png title/*)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc
+TABLES   := $(GEN)/font.inc
 
 all: $(ROM)
 
@@ -19,12 +19,6 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
-$(GEN)/dither.inc: $(KIT)/tools/make_dither.py
-	@mkdir -p $(GEN)
-	$(PY) $(KIT)/tools/make_dither.py $@
-$(GEN)/squares.inc: $(KIT)/tools/make_squares.py
-	@mkdir -p $(GEN)
-	$(PY) $(KIT)/tools/make_squares.py $@
 
 # The decks: every decks/*/deck.toml and its pictures, packed into slices.
 $(GEN)/decks.bin: $(DECKS) tools/deck.py tools/art.py tools/palette.py tools/font.py tools/icons.py
@@ -42,6 +36,10 @@ test: $(ROM)
 	$(PY) tools/art.py check title/logo.png decks/*/art/*.png
 	$(PY) tests/test_game.py
 	$(PY) tools/sim.py
+
+# The scanline picture against the solid one, on an emulator's screen. Needs Node.
+test-display: $(ROM)
+	$(PY) tests/test_display.py
 
 # The cartridge's own pictures, drawn again from tools/paint.py.
 art:
@@ -65,5 +63,5 @@ WATCH := DrawUnit@0,LabUnit@0,BarUnit@0,PicUnit@0,TextUnit@0,Input@0,Bands@0,Sou
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 
-.PHONY: all test art shots box release run
+.PHONY: all test test-display art shots box release run
 .DELETE_ON_ERROR:

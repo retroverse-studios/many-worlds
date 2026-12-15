@@ -1,7 +1,7 @@
 ; This cartridge's own routines in the fixed slice: what must run while the
 ; cartridge's RAM, or a deck's slice, is in the window instead of the game.
 ;
-;   SvKernel  the picture, with a colour for every row
+;   SvKernel  the picture, with a colour for every row, solid or in scanlines
 ;   SvCol     a column of a picture, from a deck's slice to the RAM
 ;   SvCopy    bytes from a deck's slice to zero page
 ;   SvStr     words from a deck's slice to the picture
@@ -14,6 +14,9 @@ PIC_H   = 25
 ; where the 80 bytes sit inside one page; the check below says if they stop.
 ; Rows 0-23 the four stats' bands, six rows each; 24-48 the picture; 49-67
 ; the question; 68-73 the left answer; 74-79 the right.
+        IF >* != >(* + 79)
+            ALIGN 256           ; the bytes before the next page are left empty
+        ENDIF
 ZoneOf  ds 6, Z_ANSR
         ds 6, Z_ANSL
         ds 19, Z_TEXT
@@ -68,12 +71,59 @@ ZoneOf  ds 6, Z_ANSR
         ENDM
 
 ; Entered from the kit early in the blank line before the picture. 160
-; lines, then to the kit's HiEnd in the last of them.
+; lines, then to the kit's HiEnd in the last of them. The kit's `flicker`
+; says which picture: SvScan's, or the solid one after it.
 SvKernel
         lda #RAM_PIC
         sta $3E
         ldy #79
-        lda frame
+        lda flicker
+        bne SvFlick
+
+; Scanlines: the kit's other picture (kit/KIT.md, "Scanlines, not flicker"),
+; with the row's colour. Every frame draws every row: its even strips on
+; the top line and its odd strips on the bottom one, so nothing flickers
+; and each dot is one line tall with a dark line under it. The kit has put
+; the players in the even place. An HMOVE at the start of the bottom line
+; moves them 8 dots right, and one at its very end, cycle 73, moves them
+; back: that late, an HMOVE moves 8 dots further left than HMP0 says. The
+; bottom line's last cycle is the next top line's first, so no WSYNC there.
+; The colour is set once a row, on the top line.
+SvScan  sta WSYNC
+SvS     CLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
+        lda #$80                ; 59: right 8 at the next line's start
+        sta HMP0                ; 62
+        sta HMP1                ; 65
+        sta WSYNC
+        sta HMOVE               ; 3: so every write is 3 cycles later, as CLINE's odd frame
+        lda COL1,y              ; 7
+        sta GRP0                ; 10
+        lda COL3,y              ; 14
+        sta GRP1                ; 17
+        ldx COL9,y              ; 21
+        jsr Return              ; 33: time to pass. The stack is empty here
+        bit frame               ; 36
+        lda COL5,y              ; 40
+        sta GRP0                ; 43
+        lda COL7,y              ; 47
+        sta GRP1                ; 50
+        stx GRP0                ; 53
+        lda COL11,y             ; 57
+        sta GRP1                ; 60
+        lda #0                  ; 62
+        sta HMP0                ; 65
+        sta HMP1                ; 68
+        dey                     ; 70
+        sta HMOVE               ; 73: late, so 0 is 8 dots left
+        bpl SvS                 ; 76, the next line's 0
+        IF >SvS != >*
+            ECHO "SvScan's loop crosses a page: the branch back would take a cycle more"
+            ERR
+        ENDIF
+        jmp HiOff               ; 2 of the line after the picture, as after HiEnd's WSYNC
+
+; Solid: half the strips a frame.
+SvFlick lda frame
         lsr
         bcs SvKB
 SvKA    sta WSYNC

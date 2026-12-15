@@ -7,6 +7,8 @@ what is in its memory and on its screen with tools/deck.py: the deck files
 as it packed them, and its Python copy of the rules (class Run). Every page
 of the carousel, then two whole runs of every deck, one with answers picked
 by a seeded coin and one by a careful player, card by card to the ending.
+The coin plays with the picture solid and the careful player with it in
+scanlines, chosen on the title with the stick.
 At each card: the words, the picture dot for dot, the four stats' icons,
 names, bars and colours, the marks, the flags, and the byte that picks the
 next card. Then the checks every kit cartridge owes: every frame 262 lines,
@@ -26,6 +28,7 @@ from icons import ICONS             # noqa: E402
 from sim import careful, coin       # noqa: E402
 
 ROWS = (50, 56, 62, 68, 74)         # the five lines of words
+OPT_ROW, OPT_BAND = 12, 2           # the title's display line, and the band whose colour it takes
 PIC_TOP, PIC_H = 24, 25
 Z_BAND, Z_ANSL, Z_ANSR = 25, 30, 31
 L_MID, L_HOT, L_DIM, C_ALARM = 0x0A, 0x0E, 0x04, 0x0E
@@ -38,7 +41,7 @@ class Game(Lab):
         for n in range(limit):
             self.frame()
             if (self.z("dtxt") == 10 and self.z("dpic") == 0 and self.z("dbar") == 0
-                    and self.z("dlab") == 0 and self.z("dq") == 0):
+                    and self.z("dlab") == 0 and self.z("dq") == 0 and self.z("dopt") == 0):
                 self.frame()
                 return n + 1
         return limit
@@ -48,9 +51,9 @@ class Game(Lab):
         lit = self.picture()
         return ["".join("#" if (x, y) in lit else "." for x in range(96)) for y in range(80)]
 
-    def words(self, grid):
+    def words(self, grid, rows=ROWS):
         out = []
-        for top in ROWS:
+        for top in rows:
             line = ""
             for c in range(24):
                 rows = tuple(grid[top + r][c * 4:c * 4 + 4] for r in range(5))
@@ -177,7 +180,30 @@ def main():
               f"the title page after {took} frames: {w[0].strip()!r} ... {w[4].strip()!r}"))
     r.append((g.pic(grid) == load_master(os.path.join(ROOT, "title", "logo.png")),
               "its picture is title/logo.png, dot for dot, and its 25 colours"))
-    r.append((all(g.zone(Z_BAND + s) == 0 for s in range(4)), "no stats on the title"))
+    idle = g.z("dh", 4)
+    r.append((all(g.zone(Z_BAND + s) == (idle if s == OPT_BAND else 0) for s in range(4)) and idle != 0,
+              "no stats on the title: three bands black, and the display line's in the hints' colour"))
+    solid, scan = strip(model["title"]["display"])
+
+    def display():
+        # The line's words, if its band shows nothing else and the other three are black.
+        # (Stats left in them by a cover stay in the picture's memory, unseen.)
+        grid = g.grid()
+        clean = "#" not in grid[OPT_ROW + 5] and all(g.zone(Z_BAND + s) == 0 for s in range(4) if s != OPT_BAND)
+        return g.words(grid, (OPT_ROW,))[0].rstrip() if clean else "?"
+
+    r.append((g.z("flicker") == 1 and display() == solid, f"the picture is solid at power on, and the title says {solid.strip()!r}"))
+    g.press("U"); g.settle()
+    r.append((g.z("flicker") == 0 and display() == scan, f"up on the title: scanlines, and it says {scan.strip()!r}"))
+    g.frames(20)
+    g.press("U"); g.settle()
+    one = g.z("flicker") == 1 and display() == solid
+    g.press("D"); g.settle()
+    two = g.z("flicker") == 0 and display() == scan
+    g.frames(20)
+    g.press("D"); g.settle()
+    r.append((one and two and g.z("flicker") == 1 and display() == solid and strip(g.words(g.grid())) == strip(model["title"]["lines"]),
+              "up or down changes it back and forth, 20 frames drawn each way, and the title's words stay"))
 
     # ---- the carousel
     good, slowest = True, 0
@@ -200,10 +226,21 @@ def main():
     g.press("R"); g.settle()
     g.press(fire=True); g.settle()
     r.append((g.z("page") == 1 and g.z("state") == 0, "fire on the title turns to the first deck"))
+    g.press("U"); g.settle()
+    g.press("D"); g.settle()
+    r.append((g.z("flicker") == 1 and g.grid()[:24] == model_bands(decks[0], decks[0]["start"]),
+              "up and down on a cover do nothing"))
 
     # ---- two runs of every deck
-    for i, d in enumerate(decks):
-        for who, name, seed in ((coin, "a coin", 1983 + i), (careful, "a careful player", 2600 + i)):
+    for who, name, seed0 in ((coin, "a coin", 1983), (careful, "a careful player", 2600)):
+        if who is careful:                              # the second run of each deck in scanlines
+            g.press(select=True); g.settle()
+            g.press(reset=True); g.settle()
+            g.press("U"); g.settle()
+            r.append((g.z("page") == 0 and g.z("flicker") == 0 and display() == scan,
+                      "back on the title after the runs, up: scanlines for the runs that follow"))
+        for i, d in enumerate(decks):
+            seed = seed0 + i
             g.press(select=True); g.settle()            # out of the last run, back to the covers
             for _ in range(len(decks) + 2):
                 if g.z("page") == i + 1:
@@ -211,6 +248,7 @@ def main():
                 g.press("R"); g.settle()
             ok, text = play_run(g, d, i + 1, who, seed, first=(who is coin))
             r.append((ok, f"{d['folder']}, {name}: {text}" + (", all as the rules and the deck say" if ok else "")))
+    r.append((g.z("flicker") == 0, "the picture stayed in scanlines through the runs"))
 
     # ---- the switches
     last = decks[-1]

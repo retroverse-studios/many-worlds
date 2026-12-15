@@ -48,6 +48,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 `make test` runs these.
 
 - **The game against its rules.** The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: which card the cartridge chose, the words on screen, the picture dot for dot, each stat's icon, name, bar and colour, the flags, the ending. Every frame is 262 lines and no read or write strays (`tests/test_game.py`).
+- **Both pictures.** `make test-display`, which needs Node, compares the scanline picture with the solid one on the emulator's screen, dot for dot (`tests/test_display.py`).
 - **The decks.** Every line fits the screen, and in 3,000 runs of each deck every card is shown and every run ends (`tools/deck.py`).
 - **Fairness.** Each deck played 8,000 times. A coin wins 26% to 31% of runs, depending on the deck, and a player who can see the effects always wins (`tools/sim.py`).
 - **The pictures.** 96 by 25, one colour a row.

@@ -10,9 +10,16 @@
 
 SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: here, the whole game
-SL_SQUARES      = 1             ; the kit's multiply tables. The game does not multiply; the kit needs the slice
-SL_DATA         = 2             ; the kit's help pages. The game has none; the kit needs the labels
-SL_DECKS        = 3             ; the decks start here: tools/deck.py's FIRST_SLICE
+SL_DECKS        = 3             ; the decks start here: tools/deck.py's FIRST_SLICE. Slices 1 and 2 are empty
+
+; What this cartridge takes from the kit, and what it leaves out (kit/KIT.md,
+; "Scanlines, not flicker" and "Room for more rooms").
+KIT_DISPLAY_SWITCH = 1          ; the picture solid or in scanlines: the variable `flicker`, set on the title
+KIT_NO_MULTIPLY = 1             ; the game does not multiply,
+KIT_NO_MULSA    = 1
+KIT_NO_CELLS    = 1             ; shades no squares,
+KIT_NO_DOTS     = 1             ; plots no dots: it draws words and whole bytes,
+KIT_NO_HELP     = 1             ; and has no help pages
 
         include "kit_defs.inc"
 
@@ -31,14 +38,11 @@ ZPEND
         include "game.inc"
         ECHO "slice 0, the game:", [$F800 - *]d, "bytes free"
 
-        org SL_SQUARES * $800
+; Slices 1 and 2 were the kit's multiply tables and help pages. They stay
+; empty, so the decks are where they were.
+        org $800
         rorg $F000
-        include "squares.inc"   ; 2K exactly
-
-        org SL_DATA * $800
-        rorg $F000
-HelpLo                          ; the kit's HelpStep reads these. Nothing calls it here
-HelpHi  .byte 0
+        ds (SL_DECKS - 1) * $800, $FF
 
         org SL_DECKS * $800
         rorg $F000

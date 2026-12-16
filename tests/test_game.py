@@ -36,6 +36,14 @@ GLYPH = {tuple(rows): ch for ch, rows in G.items()}
 
 
 class Game(Lab):
+    left_a = False                      # the left difficulty switch
+
+    def frame(self, stick="", fire=False, reset=False, select=False):
+        lines = self.run.frame(stick=stick, fire=fire, reset=reset, select=select, left_a=self.left_a)
+        if lines != 262:
+            self.bad_frames.append((self.n, lines))
+        self.n += 1
+
     def settle(self, limit=90):
         """Run frames until nothing is left to draw. Returns how many it took."""
         for n in range(limit):
@@ -93,7 +101,7 @@ def model_bands(d, stats, fx=None):
         for x in range(34, 94, 2):
             rows[top + 2][x] = "#"
         if fx and fx[s]:
-            for x in range(8, 16 if abs(fx[s]) < 3 else 24):
+            for x in range(8, 16 if abs(fx[s]) < 3 else 24 if abs(fx[s]) < 5 else 32):
                 rows[top + 5][x] = "#"
     return ["".join(r) for r in rows]
 
@@ -121,7 +129,7 @@ def play_run(g, d, who, seed, first):
     """Play one run on the cartridge beside the Python rules. Returns (ok, text)."""
     rnd = random.Random(seed)
     g.press(fire=True); g.settle()
-    run = D.Run(d, g.z("tale"))           # the cartridge picks the tale. The rules must tell the same one
+    run = D.Run(d, g.z("tale"), 2 if g.left_a else 1)           # the cartridge picks the tale. The rules must tell the same one
     played = 0
     while True:
         c = d["cards"][run.card]
@@ -143,11 +151,11 @@ def play_run(g, d, who, seed, first):
             if g.z("card") != run.card or g.stats() != run.stats or g.z("lfsr") != run.lfsr:
                 return False, "fire with no answer chosen did something"
             first = False
-        side = who(c, run.stats, rnd)
+        side = who(run, rnd)
         other = "right" if side == "left" else "left"
         g.press(other[0].upper()); g.settle()       # the other answer first, then the one wanted
         g.press(side[0].upper()); g.settle()
-        fx = c[side]["fx"]
+        fx = run.fx(side)
         pick, dim = d["colours"]["pick"], d["colours"]["dim"]
         if ((g.zone(Z_ANSL), g.zone(Z_ANSR)) != ((pick, dim) if side == "left" else (dim, pick))
                 or g.grid()[:24] != model_bands(d, run.stats, fx) or not band_colours_ok(g, d, run.stats, fx, True)):
@@ -234,7 +242,8 @@ def main():
     # ---- two runs of every deck
     tales = []
     for who, name, seed0 in ((coin, "a coin", 1983), (careful, "a careful player", 2600)):
-        if who is careful:                              # the second run of each deck in scanlines
+        if who is careful:                              # the second run of each deck in scanlines, at difficulty A
+            g.left_a = True
             g.press(select=True); g.settle()
             g.press(reset=True); g.settle()
             g.press("U"); g.settle()
@@ -262,6 +271,9 @@ def main():
     r.append((g.z("tale") == now != old, "fire on an ending starts another tale: the frame count as it is pressed"))
     r.append((g.z("state") == 1 and g.z("card") == 0 and g.stats() == last["start"] and g.z("flags") == 0,
               "fire on an ending starts the deck again, its flags cleared"))
+    g.left_a = False
+    g.frame()
+    latched = g.z("stakes") == 2                    # moved in a run, the switch waits for the next
     tale = g.z("tale")
     g.press("L"); g.settle()
     g.press(fire=True); g.settle()
@@ -270,6 +282,7 @@ def main():
     r.append((g.z("state") == 1 and g.z("card") == 0 and g.stats() == last["start"] and g.z("sel") == 0
               and moved and g.z("tale") == g.z("lfsr") == tale,
               "RESET in a run starts the same tale again"))
+    r.append((latched and g.z("stakes") == 1, "the difficulty switch counts from the next start, not in the middle of a run"))
     while g.z("state") == 1:
         g.press("L"); g.settle()
         g.press(fire=True); g.settle()

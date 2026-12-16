@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Made from docs/manual.md by tools/extras.py. Change that file and run the tool. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many Worlds: how to play</title>
+<meta name="description" content="The manual for Many Worlds, six worlds of two-answer decisions on one Atari 2600 cartridge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0b0b10; --panel:#15151d; --line:#2c2c3a; --paper:#f4eee0; --dim:#a8a294; --yellow:#f2e24a; }
+* { box-sizing:border-box; } body { margin:0; background:var(--ink); color:var(--paper); font:18px/1.6 "Barlow",system-ui,sans-serif; }
+a { color:var(--yellow); } .wrap { max-width:46rem; margin:0 auto; padding:0 18px; }
+.bands { height:15px; background:linear-gradient(#c8362f 0 20%,#e0702e 0 40%,#f2e24a 0 60%,#6fd26f 0 80%,#5b9be8 0); }
+.bar { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding-top:1rem; }
+h1,h2 { font-family:"Anton",Impact,sans-serif; font-weight:400; text-transform:uppercase; line-height:1.05; }
+h1 { font-size:clamp(2.4rem,8vw,4rem); margin:2rem 0 1rem; } h2 { font-size:2rem; margin:2.6rem 0 .6rem; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; } th,td { text-align:left; vertical-align:top; padding:.5rem 1rem .5rem 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); } .shots { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.4rem 0; } .shots img { width:100%; image-rendering:pixelated; }
+footer { border-top:1px solid var(--line); margin-top:3rem; padding:1.4rem 0 2.5rem; color:var(--dim); font-size:.92rem; }
+</style>
+</head>
+<body>
+<div class="bands"></div>
+<div class="wrap">
+<div class="bar"><a href="./">Many Worlds</a><a href="downloads/print/many-worlds-manual.pdf">This manual as a PDF</a></div>
+<h1 id="many-worlds-how-to-play">Many Worlds: how to play</h1>
+<p>A SwipeVerse cartridge for the Atari 2600. One cartridge, six small worlds. Each world is a deck of cards. A card asks a question and offers two answers. Every answer moves some of your four stats. Let any stat run out, or fill up, and the run is over.</p>
+<h2 id="the-controls">The controls</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Choosing a world</th>
+<th>In a run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joystick left, right</td>
+<td>Turn to the next world</td>
+<td>Pick the left or the right answer</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Play the world on show</td>
+<td>Commit the answer you picked</td>
+</tr>
+<tr>
+<td>RESET</td>
+<td>Back to the title</td>
+<td>The same tale again from its first card</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td></td>
+<td>Leave the run, back to choosing a world</td>
+</tr>
+<tr>
+<td>Joystick up, down</td>
+<td>On the title: the picture solid or in scanlines</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The left difficulty switch sets the stakes: see <a href="#the-stakes">The stakes</a>. It counts from the next time a run starts. The right difficulty switch and the colour switch do nothing.</p>
+<p>In the web player the keys are these:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrow keys, or W, A, S and D</td>
+<td>The joystick</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Fire</td>
+</tr>
+<tr>
+<td>Shift+Space</td>
+<td>SELECT</td>
+</tr>
+<tr>
+<td>Shift+Enter</td>
+<td>RESET</td>
+</tr>
+</tbody>
+</table>
+<p>SELECT and RESET are also buttons under the picture. In Stella, SELECT is F1 and RESET is F2.</p>
+<h2 id="choosing-a-world">Choosing a world</h2>
+<p>The cartridge opens on its title. Push left or right to turn through the worlds. Each has a cover: its four stats at the top, a picture, its name and a line about it. The count after the name says which it is: <code>3/6</code> is the third of six. Fire plays the one on show.</p>
+<div class="shots"><img src="assets/cover-pizza-rocket.png" alt="A cover: four bars, a blue rocket, and the world's name"><img src="assets/card-cat-overlord.png" alt="A card with one answer lit, and dashes under the stats it would move"></div><h2 id="a-card">A card</h2>
+<p>From the top of the screen:</p>
+<ul>
+<li><strong>The four stats</strong>, one to a line, each in its own colour. An icon, a name, and a bar. Every world has its own four: an army and gold in one, snacks and smugness in another. A bar starts half full, and the dotted line shows how far it could go.</li>
+<li><strong>A picture.</strong></li>
+<li><strong>The question.</strong></li>
+<li><strong>Two answers.</strong> The first, with <code>&lt;</code>, is the left answer. The second, with <code>&gt;</code>, is the right.</li>
+</ul>
+<p>Push the joystick left or right. That answer lights up. So do the stats it would move, while the others go dim, and a dash appears under each moving stat's name. A short dash is a change of 1 or 2, a longer one 3 or 4, and a dash as long as the name 5 or more. Nothing says which way the stat will go. You have to work that out from the words. Pushing the other way changes your mind.</p>
+<p>Fire commits the answer. The bars move and the next card comes up.</p>
+<p>A stat that is three points or fewer from either end of its bar flashes white. That is the warning.</p>
+<h2 id="the-story">The story</h2>
+<p>A run is a story, and your answers steer it.</p>
+<ul>
+<li>The first card is always the same. After it, <strong>which card comes next depends on every answer you have given so far.</strong> Change one answer and the rest of the run goes another way.</li>
+<li><strong>Every run is a new tale.</strong> The cartridge starts a tale from the moment you press fire, so the same answers will not carry you through twice. RESET tells the same tale again: give the same answers and it goes the same way, or change one and see what you missed.</li>
+<li><strong>Some answers come back.</strong> Spare the witch and she may turn up later with a cure. Hire the dragon and it may ask for a rise. Those later cards never appear in a run where you chose otherwise.</li>
+<li><strong>Some answers lead straight into a scene</strong> of two or three cards.</li>
+<li>After about ten cards comes the last one, which can also depend on what you did.</li>
+</ul>
+<p>A run shows about eleven of a world's two dozen cards, so a second run is not the first one again.</p>
+<h2 id="the-stakes">The stakes</h2>
+<p>After the fourth card of the shuffle everything gets bigger. Every answer moves its stats one point further than it would have early on, right through to the last card. The dashes show the new size. Set the left difficulty switch to A and it is two points further. B is the ordinary game.</p>
+<p>So the first half of a run is the time to get your bars near the middle.</p>
+<h2 id="how-a-run-ends">How a run ends</h2>
+<ul>
+<li><strong>A stat reaches the left end of its bar.</strong> You ran out of it.</li>
+<li><strong>A stat reaches the right end.</strong> You have too much of it, which is just as fatal. Each world has eight of these endings, two a stat.</li>
+<li><strong>You reach the end of the story.</strong> Each world has three good endings. One of them needs something you did earlier.</li>
+</ul>
+<p>Fire plays the world again as a new tale. RESET plays the same tale again. SELECT goes back to choose another.</p>
+<h2 id="solid-or-scanlines">Solid or scanlines</h2>
+<p>The screen is 96 dots across, more than the 2600 can draw in one pass. So it draws half the columns on one frame and the other half on the next, 30 times a second each. On an old television the glow of the tube joins them. In an emulator, turn on phosphor blending. The web player here already has. This is the same picture B3/S23 uses.</p>
+<p>That is the solid picture, and the cartridge starts with it. On a real console the flicker is hard on the eyes, so push up or down on the title for scanlines. Do the same anywhere else if it bothers you. Then every dot is drawn on every frame, one line tall with a dark line under it, and nothing flickers. The picture is dimmer, and neighbouring letters sit a line apart. The top line of the title says which picture is on. Your choice lasts until the power goes off.</p>
+<h2 id="playing-it">Playing it</h2>
+<ul>
+<li><strong>In a browser.</strong> Open the landing page and press POWER ON.</li>
+<li><strong>In Stella.</strong> Open <code>downloads/many-worlds.bin</code>. If the picture is wrong, set the cartridge type to 3E in Game Properties, and turn Phosphor on.</li>
+<li><strong>On a console.</strong> A Harmony, UnoCart or PlusCart cartridge runs 3E files. An earlier build, 0.3, was played from a Harmony on a real Atari 2600.</li>
+</ul>
+<h2 id="more-worlds">More worlds</h2>
+<p>Many Worlds grew from <a href="https://swipeverse.app/">SwipeVerse</a>, a free game of the same kind for phones and browsers, with longer cards, a deck editor and a community store.</p>
+<h2 id="how-this-was-made">How this was made</h2>
+<p>Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and this manual were written with generative AI models under his direction. <a href="https://github.com/retroverse-studios/many-worlds/blob/main/AI-USE.md">AI-USE.md</a> has the full account.</p>
+<footer>Many Worlds is a <a href="https://retroverse.studio/">Retroverse Studios</a> cartridge, made with the help of generative AI models: <a href="https://github.com/retroverse-studios/many-worlds/blob/main/AI-USE.md">how</a>. Atari and Atari 2600 are trademarks of their owner, which has no part in this.</footer>
+</div>
+</body>
+</html>

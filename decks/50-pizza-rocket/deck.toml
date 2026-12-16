@@ -41,7 +41,7 @@ right = ["CRUISE AND SAVE", "FUEL+3 HEAT-4"]
 id = "hitchhiker"
 art = "alien"
 text = "A HITCHHIKER WITH SIX ARMS OFFERS TO HOLD THE BOX. ALL OF THEM."
-left = ["WELCOME ABOARD", "HEAT+4 TIPS-3", "set:hiker"]
+left = ["SURE. RIDE FOR FREE.", "HEAT+4 TIPS-3", "set:hiker"]
 right = ["NO RIDERS", "FAME-4 TIPS+2"]
 
 [[card]]
@@ -50,13 +50,13 @@ needs = "hiker"
 art = "alien"
 text = "THE HITCHHIKER YOU PICKED UP HOLDS THE BOX. HE IS ALSO CHEWING."
 left = ["BILL HIM", "TIPS+4 HEAT-3"]
-right = ["LOOK AWAY", "HEAT+3 FAME-3"]
+right = ["HIS HANDS ARE HOT", "HEAT+3 FAME-3"]
 
 [[card]]
 id = "asteroids"
 art = "planet"
 text = "ASTEROID FIELD AHEAD. THE LONG WAY ROUND ADDS A WEEK."
-left = ["THREAD THE NEEDLE", "FAME+3 FUEL-4"]
+left = ["FULL BURN THROUGH", "FAME+3 FUEL-4"]
 right = ["COAST ROUND SLOWLY", "FUEL+2 HEAT-3 FAME-2"]
 
 [[card]]
@@ -79,7 +79,7 @@ id = "warmer"
 art = "pizza"
 text = "THE WARMER IS FAILING. THE ENGINE ROOM IS VERY, VERY WARM."
 left = ["PIZZA ON THE REACTOR", "HEAT+5 FUEL-2 FAME-1"]
-right = ["HUG THE BOX", "HEAT+2 FAME-4"]
+right = ["HUG IT ON CAMERA", "HEAT+2 FAME-4"]
 
 [[card]]
 id = "rival"
@@ -108,7 +108,7 @@ needs = "critic"
 art = "alien"
 text = "THE CRITIC YOU FED HAS PUBLISHED. TWO STARS. HE CALLS IT BRAVE."
 left = ["PRINT IT ON THE BOX", "FAME+4 TIPS-2"]
-right = ["WRITE BACK, ANGRILY", "HEAT+3 FAME-3"]
+right = ["BURN THE REVIEW", "HEAT+3 FAME-3"]
 
 [[card]]
 id = "blackhole"
@@ -121,7 +121,7 @@ right = ["FILL HER UP", "FUEL+5 HEAT-4", "to:tuesday"]
 id = "tuesday"
 art = "planet"
 text = "YOU COME OUT LAST TUESDAY. THE PIZZA HAS NOT BEEN ORDERED YET."
-left = ["DELIVER IT EARLY", "FAME+4 TIPS-3"]
+left = ["DELIVER IT, NO BILL", "FAME+4 TIPS-3"]
 right = ["WAIT BY THE PHONE", "TIPS+3 HEAT-4"]
 
 [[card]]
@@ -144,14 +144,14 @@ id = "wrongplanet"
 art = "planet"
 text = "THE ADDRESS SAYS NEPTUNE. THIS IS URANUS. EVERYONE IS LAUGHING."
 left = ["LEAVE AT ONCE", "FUEL-3 HEAT+2"]
-right = ["LAUGH TOO", "FAME+2 HEAT-4"]
+right = ["LAUGH TOO", "FAME+2 HEAT-4", "set:uranus"]
 
 [[card]]
 id = "pineapple"
 art = "pizza"
 text = "THE CUSTOMER CALLS. PINEAPPLE, PLEASE. YOU ARE IN ORBIT."
-left = ["ADD PINEAPPLE", "TIPS+4 FAME-4"]
-right = ["REFUSE ON PRINCIPLE", "FAME+4 TIPS-3"]
+left = ["REFUSE ON PRINCIPLE", "FAME+4 TIPS-3"]
+right = ["ADD PINEAPPLE", "TIPS+4 FAME-4", "set:pineapple"]
 
 [[card]]
 id = "boss"
@@ -164,8 +164,32 @@ right = ["BLAME THE TRACKER", "TIPS+4 FAME-3"]
 id = "barge"
 art = "ufo"
 text = "A PARTY BARGE HAILS YOU. THEY WILL PAY TRIPLE FOR THAT PIZZA."
-left = ["SELL ONE SLICE", "TIPS+5 HEAT-3"]
+left = ["SELL ONE SLICE", "TIPS+5 HEAT-3", "set:slice"]
 right = ["IT IS SPOKEN FOR", "FAME+2 TIPS-3"]
+
+[[card]]
+id = "uranus-back"
+needs = "uranus"
+art = "planet"
+text = "THE URANUS CROWD YOU LAUGHED WITH WANT YOU ON THEIR TV SHOW."
+left = ["STAY FOR THE SHOW", "FAME+3 HEAT-3"]
+right = ["SELL YOUR SPOT", "TIPS+3 FAME-3"]
+
+[[card]]
+id = "italy"
+needs = "pineapple"
+art = "ufo"
+text = "NEWS OF THE PINEAPPLE IS OUT. ITALY HAS SENT A WARSHIP."
+left = ["OUTRUN ITALY", "FAME+3 FUEL-4"]
+right = ["PAY ITALY'S FINE", "TIPS-4 FUEL+2"]
+
+[[card]]
+id = "slice-back"
+needs = "slice"
+art = "pizza"
+text = "THE BOX IS ONE SLICE SHORT. THE BARGE POSTED A PHOTO OF IT."
+left = ["BAKE A NEW SLICE", "HEAT+4 FUEL-3"]
+right = ["SELL SIGNED PHOTOS", "TIPS+3 HEAT-3"]
 
 # ---- the finale: the hitchhiker's version first, then everyone else's
 [[card]]

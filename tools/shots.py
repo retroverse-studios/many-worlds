@@ -10,7 +10,7 @@ dot is 12/7 as wide as a scanline is tall.
 
 Needs Node and the checker: $ATARI_CHECK, or the atari-2600 skill's script.
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +42,21 @@ def run_rom(taps, shots, frames):
         return out
 
 
+def tale_of(taps, frames):
+    """The tale the last run of these taps was started from: the rules need it to know what follows."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for ext in ("bin", "sym"):
+            shutil.copy(ROM[:-3] + ext, os.path.join(tmp, "sv." + ext))
+        cmd = ["node", CHECK, os.path.join(tmp, "sv.bin"), "--cart", "3E", "--frames", str(frames), "--watch", "tale"]
+        for b, f in taps:
+            cmd += ["--tap", f"{b}@{f}-{f + 5}"]
+        out = subprocess.run(cmd, capture_output=True, text=True).stdout
+    found = re.findall(r"frame \d+: tale (?:= |\S+ -> )(\S+)", out)
+    if not found:
+        sys.exit("the checker did not show the tale:\n" + out)
+    return int(found[-1], 0)
+
+
 def main():
     if not os.path.exists(CHECK):
         sys.exit(f"the checker is not at {CHECK}: set ATARI_CHECK")
@@ -65,11 +80,11 @@ def main():
     # an ending: the third deck, always answering left. The rules say how many answers that takes.
     sys.path.insert(0, HERE)
     import deck as D
-    run, answers = D.Run(decks[2], 3), 0
+    taps = [("right", 90), ("right", 120), ("right", 150), ("fire", 200)]
+    run, answers = D.Run(decks[2], tale_of(taps, 240)), 0
     while run.ending is None:
         run.answer("left")
         answers += 1
-    taps = [("right", 90), ("right", 120), ("right", 150), ("fire", 200)]
     t = 260
     for _ in range(answers):
         taps += [("left", t), ("fire", t + 30)]

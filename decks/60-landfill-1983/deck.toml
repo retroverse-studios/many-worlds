@@ -48,7 +48,7 @@ id = "review-back"
 needs = "lied"
 art = "stick"
 text = "THE REVIEWER YOU LIED TO GIVES YOU 2 OUT OF 10. ONE IS FOR THE BOX."
-left = ["QUOTE THE 2 ON THE BOX", "HYPE+4 FANS-3"]
+left = ["CLAIM IT SAID 10", "HYPE+4 FANS-3"]
 right = ["SEND A FIXED COPY", "BUGS-3 PRICE-3 FANS+2"]
 
 [[card]]
@@ -70,7 +70,7 @@ right = ["SELL IT AS HARD MODE", "HYPE+3 BUGS+3 FANS-2"]
 id = "advert"
 art = "tv"
 text = "A TV AD. A KID YELLS YOUR NAME AT A JOYSTICK FOR THIRTY SECONDS."
-left = ["YELL LOUDER", "HYPE+4 FANS-2"]
+left = ["YELL LOUDER", "HYPE+4 FANS-2", "set:yell"]
 right = ["SHOW THE GAME", "FANS+3 HYPE-3"]
 
 # ---- a story scene: the finale's HIDE IN A CRATE leads here
@@ -85,8 +85,8 @@ right = ["BEFRIEND THE SPIDER", "FANS+2 HYPE-3", "to:auction"]
 id = "auction"
 art = "cart"
 text = "AN ONLINE AUCTION. YOUR PHOTO IS BLURRY. THE BIDS ARE NOT."
-left = ["MINT, ISH", "PRICE+3 BUGS+1 FANS-2", "to:win"]
-right = ["SOLD AS SEEN", "FANS+3 PRICE-2", "to:win2"]
+left = ["SOLD AS SEEN", "FANS+3 PRICE-2", "to:win2"]
+right = ["MINT, ISH", "PRICE+3 BUGS+1 FANS-2", "to:win"]
 
 # ---- the pool again
 [[card]]
@@ -116,8 +116,8 @@ right = ["MARK ME DOWN", "PRICE-4 FANS+3"]
 id = "desert"
 art = "cover"
 text = "THE DESERT. A VERY LARGE HOLE. A MAN WITH CEMENT IS WHISTLING."
-left = ["BECOME A LEGEND", "HYPE+3 FANS-2", "to:dig"]
-right = ["PLAY DEAD", "HYPE-3 PRICE+2", "to:dig"]
+left = ["PLAY DEAD", "HYPE-3 PRICE+2", "to:dig"]
+right = ["BECOME A LEGEND", "HYPE+3 FANS-2", "to:dig"]
 
 [[card]]
 id = "dig"
@@ -146,7 +146,7 @@ right = ["PATCH IT OUT", "BUGS-3 FANS-4"]
 id = "clone"
 art = "crate"
 text = "A CLONE OF YOU TURNS UP. SAME GAME, GREEN BOX, HALF THE PRICE."
-left = ["SEND THE LAWYERS", "PRICE+4 FANS-2"]
+left = ["SEND THE LAWYERS", "PRICE+4 FANS-2", "set:sued"]
 right = ["BE FLATTERED", "HYPE+2 PRICE-3"]
 
 [[card]]
@@ -154,7 +154,7 @@ id = "wiggle"
 art = "cart"
 text = "A KID FINDS A TRICK: PULL YOU HALF OUT AND THE SCORE GOES MAD."
 left = ["PRINT IT ON THE BOX", "HYPE+2 BUGS+4"]
-right = ["DENY EVERYTHING", "BUGS-3 FANS-2"]
+right = ["FIX IT. SPOIL THE FUN", "BUGS-3 FANS-2"]
 
 [[card]]
 id = "crash"
@@ -167,8 +167,32 @@ right = ["HOLD THE LINE", "PRICE+4 HYPE-3"]
 id = "kiosk"
 art = "stick"
 text = "THE STORE HAS A DEMO KIOSK. THE JOYSTICK IS STICKY. KIDS QUEUE."
-left = ["TAKE THE SLOT", "FANS+4 BUGS+3"]
+left = ["TAKE THE SLOT", "FANS+4 BUGS+3", "set:kiosk"]
 right = ["STAY IN THE WRAP", "PRICE+4 FANS-3"]
+
+[[card]]
+id = "yell-back"
+needs = "yell"
+art = "tv"
+text = "THE KID FROM YOUR LOUD AD IS A STAR NOW. HE WANTS A RAISE."
+left = ["PAY THE KID TO YELL", "HYPE+4 PRICE-3"]
+right = ["LET THE GAME TALK", "FANS+3 HYPE-3"]
+
+[[card]]
+id = "clones-won"
+needs = "sued"
+art = "crate"
+text = "YOUR LAWYERS WON. YOU OWN 9000 GREEN COPIES OF YOURSELF."
+left = ["GIVE THEM TO KIDS", "FANS+4 PRICE-3"]
+right = ["CRUSH THEM ALL", "PRICE+3 FANS-3"]
+
+[[card]]
+id = "kiosk-back"
+needs = "kiosk"
+art = "stick"
+text = "A MONTH IN THE DEMO KIOSK. YOUR CONTACTS ARE MOSTLY JAM."
+left = ["A DEEP CLEAN", "BUGS-4 PRICE+2"]
+right = ["LEAVE THE JAM IN", "BUGS+3 PRICE-3"]
 
 # ---- the finale: the first for runs that were honest with the kid,
 # ---- the second for every other run
@@ -177,12 +201,12 @@ id = "trucks-kid"
 needs = "kid"
 art = "cover"
 text = "FOURTEEN TRUCKS AT THE DOOR. SO IS THE KID YOU WERE HONEST WITH."
-left = ["GO HOME WITH THE KID", "FANS+2 PRICE-2", "to:win3"]
-right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]
+left = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]
+right = ["GO HOME WITH THE KID", "FANS+2 PRICE-2", "to:win3"]
 
 [[card]]
 id = "trucks"
 art = "cover"
 text = "FOURTEEN TRUCKS LOAD UP AT NIGHT. THE DRIVERS SAY NEW MEXICO."
-left = ["HIDE IN A CRATE", "PRICE+2 FANS-2", "to:attic"]
-right = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]
+left = ["GET ON THE TRUCK", "HYPE+3 PRICE-3", "to:desert"]
+right = ["HIDE IN A CRATE", "PRICE+2 FANS-2", "to:attic"]

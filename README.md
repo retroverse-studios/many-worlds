@@ -2,9 +2,9 @@
 
 A SwipeVerse cartridge for the Atari 2600.
 
-Six small worlds on one cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later, and the same answers always tell the same tale. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
+Six small worlds on one cartridge. A card asks a question, you answer left or right, and every answer costs you something. Your answers steer the story: some come back later. Every run is a new tale, and RESET tells the same one again. A relative of [SwipeVerse](https://swipeverse.app/), written for 24 columns.
 
-**[Play it in the browser](https://many-worlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md)
+**[Play it in the browser](https://many-worlds.retroverse.studio/)** · [Download the ROM](downloads/many-worlds.bin) (128K, cartridge type 3E) · [How to play](docs/manual.md) · [Posters, box, labels, manual and hint book](https://many-worlds.retroverse.studio/#extras)
 
 <img src="assets/art/box-front.jpg" width="300" alt="The box: MANY WORLDS over a painting of a traveller on a golden road, a dragon and a rocket"> <img src="assets/title.png" width="420" alt="The title screen">
 
@@ -12,7 +12,7 @@ The painting is how it feels. The screen is how it looks.
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
-**Status, 2026-11-29: build 0.3.** The engine and six decks of 20 to 22 cards. Until this build the cartridge was called SwipeVerse 2600. Every check below passes. Michael has played it in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge.
+**Status, 2026-12-16: build 0.4, an early release.** The engine and six decks of 23 to 25 cards. New in this build: a run starts from the moment fire is pressed, so no two are alike; the last cards of a run move the bars further, and further still at difficulty A; 18 new cards that an earlier answer brings back; and clearer answers. Every check below passes. Michael has played this build, and played build 0.3 in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. On a console, push up or down on the title for scanlines: the solid picture flickers. The balance will change as it is played more.
 
 ## The decks
 
@@ -25,9 +25,11 @@ The painting is how it feels. The screen is how it looks.
 | Pizza Rocket | A courier with a pepperoni for Neptune | HEAT, TIPS, FUEL, FAME |
 | Landfill 1983 | A game cartridge nobody is buying | HYPE, PRICE, FANS, BUGS |
 
-Each has 20 to 22 cards, of which a run shows about eleven. Each has eight ways to lose and three good endings, one of which needs something you did earlier in the run.
+Each has 23 to 25 cards, of which a run shows about eleven. Each has eight ways to lose and three good endings, one of which needs something you did earlier in the run.
 
 **Adding one** is a folder with a text file and a few 96 by 25 pictures. No assembly. [docs/adding-a-deck.md](docs/adding-a-deck.md) has the format. The cartridge has room for about five more.
+
+**Suggesting one** takes no tools at all: [tell us about it](https://github.com/retroverse-studios/many-worlds/issues/new?template=suggest-a-world.yml). [CONTRIBUTING.md](CONTRIBUTING.md) says what happens next.
 
 ## Build
 
@@ -39,6 +41,7 @@ make test       # every check that needs no person
 make release    # copy the ROM to downloads/ for the web player
 make art        # draw the cartridge's own pictures again, and a sheet of them
 make shots      # the landing page's screenshots (needs Node and the atari-2600 checker)
+make extras     # the things to print, manual.html and making-of.html (needs weasyprint and the Python package markdown)
 ```
 
 To see the landing page on your own computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`. The player will not start from a file opened directly.
@@ -47,10 +50,10 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 
 `make test` runs these.
 
-- **The game against its rules.** The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: which card the cartridge chose, the words on screen, the picture dot for dot, each stat's icon, name, bar and colour, the flags, the ending. Every frame is 262 lines and no read or write strays (`tests/test_game.py`).
+- **The game against its rules.** The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: which card the cartridge chose, the words on screen, the picture dot for dot, each stat's icon, name, bar and colour, the flags, the ending. One run of each is at difficulty A. Every frame is 262 lines and no read or write strays (`tests/test_game.py`).
 - **Both pictures.** `make test-display`, which needs Node, compares the scanline picture with the solid one on the emulator's screen, dot for dot (`tests/test_display.py`).
 - **The decks.** Every line fits the screen, and in 3,000 runs of each deck every card is shown and every run ends (`tools/deck.py`).
-- **Fairness.** Each deck played 8,000 times. A coin wins 26% to 31% of runs, depending on the deck, and a player who can see the effects always wins (`tools/sim.py`).
+- **Fairness.** Each deck played thousands of times by players of several kinds. A coin wins 13% to 23% of runs, depending on the deck. Pushing one way at every card never does better than the coin. A simulated player who goes by the words wins 88% to 97%, and 68% to 83% at difficulty A (`tools/sim.py`).
 - **The pictures.** 96 by 25, one colour a row.
 - **The kit** in `kit/` is as it was copied.
 
@@ -61,7 +64,8 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 1. [docs/manual.md](docs/manual.md): how to play.
 2. [docs/adding-a-deck.md](docs/adding-a-deck.md): the deck file, the pictures, the limits.
 3. [docs/how-it-works.md](docs/how-it-works.md): the design, the measurements, and where it differs from the first spec.
-4. [docs/00-original-spec.md](docs/00-original-spec.md): the draft this started from, unchanged.
+4. [MAKING-OF.md](MAKING-OF.md): how it was made, in the order it happened.
+5. [docs/00-original-spec.md](docs/00-original-spec.md): the draft this started from, unchanged.
 
 ## Layout
 
@@ -78,6 +82,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 | `tools/paint.py` | Draws this cartridge's own pictures from shapes typed as text |
 | `tools/sim.py` | Plays the decks to see if they are fair |
 | `tools/shots.py` | Screenshots for the landing page |
+| `tools/extras.py` | The things to print: box, labels, posters, manual and hint book |
 | `tests/test_game.py` | The test described above |
 | `kit/` | A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit). Not edited here |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
@@ -90,7 +95,7 @@ The 96 by 80 picture comes from [B3/S23](https://github.com/retroverse-studios/b
 
 ## How this is made
 
-Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with generative AI. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass. He checks the work by playing it, and does not review the code line by line. [`AI-USE.md`](AI-USE.md) has the full account.
+Michael Borck had the idea and sets the direction. The code, the decks, the pictures, the tests and the documents were written with generative AI. Five of the six decks were grown to their present size by separate AI sessions, each given one deck and the checks to pass. He checks the work by playing it, and does not review the code line by line. [`AI-USE.md`](AI-USE.md) has the full account. [`MAKING-OF.md`](MAKING-OF.md) tells the story: the design it started from, what was turned down, and what changed after he played.
 
 The paintings on the box and the landing page were made with a generative image model on his own machine: `art/README.md` has the prompts.
 

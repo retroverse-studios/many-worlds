@@ -19,8 +19,12 @@ The players:
             reads.toml has no reader.
   careful   sees what every answer does, and picks the same way.
 
+The stakes are the cartridge's: 1 is added to every effect in a run's last
+draws, and 2 in the columns "at A", for the left difficulty switch.
+
 The second table is about the endings: each bad ending's share of the coin's
-losses. The last columns say how much of a deck a player sees.
+losses. The last columns say how much of a deck a player sees, and how many
+of the reader's wins met a card that an earlier answer brought back.
 
 Fails if a deck cannot be won, or cannot be lost, or if a player who never
 reads the cards and only goes one way does better than the coin.
@@ -34,7 +38,7 @@ TALES = 256
 WAYS = ("L", "R", "LR", "RL")
 
 
-def coin(card, stats, rnd):
+def coin(run, rnd):
     return rnd.choice(("left", "right"))
 
 
@@ -47,20 +51,18 @@ def nearest_middle(left, right, stats, rnd):
     return "left" if a < b or (a == b and rnd.random() < 0.5) else "right"
 
 
-def careful(card, stats, rnd):
-    return nearest_middle(card["left"]["fx"], card["right"]["fx"], stats, rnd)
+def careful(run, rnd):
+    return nearest_middle(run.fx("left"), run.fx("right"), run.stats, rnd)
 
 
 def one_way(way):
     """A player who answers L and R in this order, over and over, for one run."""
     turn = iter(way * 100)
-    return lambda card, stats, rnd: "left" if next(turn) == "L" else "right"
+    return lambda run, rnd: "left" if next(turn) == "L" else "right"
 
 
 def load_reads(path, d):
-    """The deck's reads.toml: {(card id, answer): the effects a reader expects}. None if there is no file.
-
-    A reader knows how big a move is, from the dash, but not the number: 3 for a long dash, 1.5 for a short."""
+    """The deck's reads.toml: {(card id, answer): +1, -1 or 0 a stat}. None if there is no file."""
     path = os.path.join(os.path.dirname(os.path.abspath(path)), "reads.toml")
     if not os.path.exists(path):
         return None
@@ -73,32 +75,34 @@ def load_reads(path, d):
             signs = {w[:-1]: w[-1] for w in reads.get(c["id"], {}).get(a["label"], "").split()}
             if set(signs) != {s for s, f in zip(d["stats"], a["fx"]) if f}:
                 missing.append(f"{c['id']}: {a['label']}")
-            want = []
-            for s, f in zip(d["stats"], a["fx"]):
-                g = 0
-                if f and s in signs:
-                    g = (3 if abs(f) >= 3 else 1.5) * (1 if signs[s] == "+" else -1)
-                    total += 1
-                    right += (g > 0) == (f > 0)
-                want.append(g)
+            want = [{"+": 1, "-": -1}.get(signs.get(s), 0) if f else 0 for s, f in zip(d["stats"], a["fx"])]
+            total += sum(1 for f in a["fx"] if f)
+            right += sum(1 for g, f in zip(want, a["fx"]) if f and g * f > 0)
             out[c["id"], a["label"]] = want
-    return {"fx": out, "right": right, "total": total, "missing": missing}
+    return {"way": out, "right": right, "total": total, "missing": missing}
+
+
+def dash(f):
+    """The size a player takes from the dash under a stat: short, long or longest."""
+    return 0 if f == 0 else 1.5 if abs(f) < 3 else 3.5 if abs(f) < 5 else 5.5
 
 
 def reader(reads):
-    def choose(card, stats, rnd):
-        left, right = (reads["fx"][card["id"], card[s]["label"]] for s in ("left", "right"))
-        return nearest_middle(left, right, stats, rnd)
+    def choose(run, rnd):
+        c = run.d["cards"][run.card]
+        left, right = ([w * dash(f) for w, f in zip(reads["way"][c["id"], c[s]["label"]], run.fx(s))]
+                       for s in ("left", "right"))
+        return nearest_middle(left, right, run.stats, rnd)
     return choose
 
 
-def play(d, tale, choose, rnd):
+def play(d, tale, choose, rnd, stakes=1):
     """One run. Returns (ending 0-11, the cards shown)."""
-    r = D.Run(d, tale)
+    r = D.Run(d, tale, stakes)
     shown = []
     while r.ending is None:
         shown.append(r.card)
-        r.answer(choose(d["cards"][r.card], r.stats, rnd))
+        r.answer(choose(r, rnd))
     return r.ending, shown
 
 
@@ -106,19 +110,23 @@ def won(ends):
     return sum(v for e, v in ends.items() if e >= 8) / sum(ends.values())
 
 
-def many(d, choose, runs, rnd):
-    """Returns ({ending: how often}, cards a run, different cards 20 runs show)."""
+def many(d, choose, runs, rnd, stakes=1):
+    """Returns ({ending: how often}, cards a run, different cards 20 runs show, the share of
+    the runs won that met a card an earlier answer brought back, the finale not counted)."""
+    back = {c["id"] for i, c in enumerate(d["cards"]) if c["pool"] and c["req"] and c["req"][1]}
+    met = 0
     tales = [t for _ in range((runs + TALES - 1) // TALES) for t in rnd.sample(range(TALES), TALES)]
     ends, cards, variety, seen = {}, 0, [], set()
     for n, tale in enumerate(tales):
-        e, shown = play(d, tale, choose, rnd)
+        e, shown = play(d, tale, choose, rnd, stakes)
+        met += e >= 8 and any(d["cards"][c]["id"] in back for c in shown)
         ends[e] = ends.get(e, 0) + 1
         cards += len(shown)
         seen.update(shown)
         if n % 20 == 19:
             variety.append(len(seen))
             seen = set()
-    return ends, cards / len(tales), sum(variety) / max(1, len(variety))
+    return ends, cards / len(tales), sum(variety) / max(1, len(variety)), met / max(1, won(ends) * len(tales))
 
 
 def main():
@@ -142,17 +150,22 @@ def main():
         sys.exit(f"DECK ERROR  {e}")
     fails, notes, second = [], [], []
     print("How often each player wins")
-    print(f"{'deck':<20}{'coin':>6}{'left':>7}{'right':>7}{'L,R..':>7}{'R,L..':>7}{'reader':>8}{'careful':>9}   words read right")
+    print(f"{'deck':<20}{'coin':>6}{'left':>7}{'right':>7}{'L,R..':>7}{'R,L..':>7}{'reader':>8}{'at A':>6}{'careful':>9}{'at A':>6}   words read right")
     for f, d in zip(files, decks):
         name = d["folder"]
         rnd = random.Random(2600)
-        ends, _, variety = many(d, coin, runs, rnd)
-        best, length, _ = many(d, careful, runs, rnd)
+        ends, _, variety, back = many(d, coin, runs, rnd)
+        best, length, _, _ = many(d, careful, runs, rnd)
+        hard = many(d, careful, runs, rnd, 2)[0]
         ways = [sum(play(d, t, one_way(w), rnd)[0] >= 8 for t in range(TALES)) / TALES for w in WAYS]
         reads = load_reads(f, d)
-        told = f"{won(many(d, reader(reads), runs, rnd)[0]):.0%}" if reads else "-"
+        told = told2 = "-"
+        if reads:
+            by_words = many(d, reader(reads), runs, rnd)
+            told, back = f"{won(by_words[0]):.0%}", by_words[3]
+            told2 = f"{won(many(d, reader(reads), runs, rnd, 2)[0]):.0%}"
         words = f"{reads['right']} of {reads['total']} ({reads['right'] / max(1, reads['total']):.0%})" if reads else "no reads.toml"
-        print(f"{name:<20}{won(ends):>6.0%}" + "".join(f"{w:>7.0%}" for w in ways) + f"{told:>8}{won(best):>9.0%}   {words}")
+        print(f"{name:<20}{won(ends):>6.0%}" + "".join(f"{w:>7.0%}" for w in ways) + f"{told:>8}{told2:>6}{won(best):>9.0%}{won(hard):>6.0%}   {words}")
         if reads and reads["missing"]:
             notes.append(f"{name}: reads.toml does not match the deck at {'; '.join(reads['missing'])}")
         if won(best) == 0:
@@ -167,7 +180,7 @@ def main():
         shares = [ends.get(e, 0) / max(1, lost) for e in range(8)]
         second.append(f"{name:<20}" + "".join(f"{s[:6] + '-+'[e % 2]:>8}{shares[e]:>4.0%}" for e, s in
                                               ((e, d['stats'][e // 2]) for e in range(8)))
-                      + f"   {length:.0f} a run, {variety:.0f} of {len(d['cards'])} in 20 runs; "
+                      + f"   {length:.0f} a run, {variety:.0f} of {len(d['cards'])} in 20 runs; {back:.0%} of wins meet a card that came back; "
                       + f"good endings {sorted(e - 7 for e in ends if e >= 8)}")
         if max(shares) > 0.4:
             e = shares.index(max(shares))

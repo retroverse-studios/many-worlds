@@ -44,6 +44,7 @@ BLOCK     = 120                 ; five lines of 24
 PIC_SIZE  = 325                 ; a picture: 12 columns of 25, then 25 colours
 NEXT_DRAW = $E0                 ; an answer's "next card" when the pool chooses
 TXT_DONE  = 10                  ; dtxt when all ten half lines are drawn
+LATE      = 4                   ; with this many draws left or fewer, every effect is bigger by `stakes`
 OPT_BAND  = 2                   ; the title's display line is in the third stat's band, rows 12 to 16
 OPT_ROW   = 12
 O_SOLID   = 0                   ; the three lines at the title's I_ENDS
@@ -155,6 +156,12 @@ LoadPic cmp curpic
 NewTale lda frame
         sta tale
 StartDeck
+        lda SWCHB               ; the left difficulty switch, read once a run: bit 6 is 1 at A
+        asl
+        asl                     ; into carry
+        lda #1
+        adc #0
+        sta stakes
         jsr GetStart
         lda #0
         sta card
@@ -448,7 +455,8 @@ Bands   ldx #3
         rts
 
 ; ---------------------------------------------------------------- an answer
-; GetFx: the chosen answer's effect on stat X, -6 to 6, in A. X is kept.
+; GetFx: the chosen answer's effect on stat X in A, -6 to 6 in the deck and
+; up to 2 bigger either way in a run's last draws. X is kept.
         SUBROUTINE
 GetFx   lda sel
         and #2                  ; left 0, right 2
@@ -467,7 +475,17 @@ GetFx   lda sel
         cmp #8
         bcc .pos
         ora #$F0
-.pos    rts
+.pos    tay
+        beq .as                 ; a stat the answer leaves alone stays alone
+        ldy left
+        cpy #LATE+1
+        bcs .as
+        cmp #$80
+        bcs .neg
+        adc stakes              ; carry is clear
+        rts
+.neg    sbc stakes              ; carry is set
+.as     rts
 
 ; Commit: the chosen answer's effects, then whatever follows.
         SUBROUTINE
@@ -914,14 +932,16 @@ BarUnit ldx #0                  ; the lowest bit set
         bne .b
         rts
 
-; Marks: under the name of each stat the chosen answer moves, a dash; a
-; long one for 3 or more. Which way it moves is not shown.
+; Marks: under the name of each stat the chosen answer moves, a dash: 8 dots
+; for 1 or 2, 16 for 3 or 4, and 24, the whole name, for 5 or more. It is the
+; size the move will be, late raise and all. Which way is not shown.
         SUBROUTINE
 Marks   ldx #3
 .s      stx bi
         lda #0
         sta bf
         sta bv
+        sta bc
         lda sel
         beq .put
         jsr GetFx
@@ -936,6 +956,9 @@ Marks   ldx #3
         cmp #3
         bcc .put
         sty bv                  ; a long one: 16
+        cmp #5
+        bcc .put
+        sty bc                  ; the longest: 24
 .put    ldx bi
         lda BandY,x
         sec
@@ -947,6 +970,10 @@ Marks   ldx #3
         jsr SvPut
         lda bv
         ldx #2
+        ldy by
+        jsr SvPut
+        lda bc
+        ldx #3
         ldy by
         jsr SvPut
         ldx bi

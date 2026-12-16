@@ -44,15 +44,15 @@ id = "baby-crawl"
 needs = "baby"
 art = "human"
 text = "THE SMALL HUMAN YOU GUARDED CAN CRAWL. IT WANTS YOUR TAIL."
-left = ["GO UP THE CURTAINS", "CLAWS+3 STAFF-3"]
-right = ["LEND THE TAIL", "STAFF+3 SMUG-4"]
+left = ["LEND THE TAIL", "STAFF+3 SMUG-4"]
+right = ["GO UP THE CURTAINS", "CLAWS+3 STAFF-3"]
 
 [[card]]
 id = "mice-trap"
 needs = "mice"
 art = "mouse"
 text = "THE MICE YOU SPARED ARE LOUD. THE STAFF BUY A TRAP."
-left = ["SPRING IT YOURSELF", "SNACK+2 CLAWS-4"]
+left = ["EAT THE BAIT. OUCH.", "SNACK+2 CLAWS-4"]
 right = ["LOOK BUSY", "STAFF+3 SNACK-4"]
 
 [[card]]
@@ -75,7 +75,7 @@ id = "cousins"
 art = "mouse"
 text = "THE MOUSE HAS MOVED IN ITS COUSINS. THEY CALL YOU BOSS."
 left = ["RUN A SYNDICATE", "SNACK+4 STAFF-3"]
-right = ["COUSINS PAY DOUBLE", "SMUG+3 CLAWS-3"]
+right = ["THEY HUNT. I NAP.", "SMUG+3 CLAWS-3"]
 
 [[card]]
 id = "vase-back"
@@ -105,21 +105,21 @@ id = "laptop"
 art = "human"
 text = "THE STAFF ARE TYPING. THE KEYBOARD IS WARM AND UNGUARDED."
 left = ["SIT ON IT", "SMUG+4 STAFF-3"]
-right = ["SUPERVISE", "STAFF+3 SNACK-3"]
+right = ["SUPERVISE PAST DINNER", "STAFF+3 SNACK-3"]
 
 [[card]]
 id = "box"
 art = "box"
 text = "A PARCEL ARRIVES. THE GIFT IS BORING. THE BOX IS PERFECT."
-left = ["CLAIM THE BOX", "SMUG+4 CLAWS-3"]
-right = ["SHRED THE BOX", "CLAWS+4 STAFF-2"]
+left = ["SHRED THE BOX", "CLAWS+4 STAFF-2"]
+right = ["CLAIM THE BOX", "SMUG+4 CLAWS-3", "set:box"]
 
 [[card]]
 id = "vet"
 art = "human"
 text = "THE CARRIER IS OUT. THE STAFF ARE USING THE NICE VOICE."
-left = ["GO WITH DIGNITY", "STAFF+3 SMUG-3", "to:vet-table"]
-right = ["HIDE IN THE WALL", "SMUG+3 SNACK-3 STAFF-2"]
+left = ["HIDE IN THE WALL", "SMUG+3 SNACK-3 STAFF-2"]
+right = ["GO WITH DIGNITY", "STAFF+3 SMUG-3", "to:vet-table"]
 
 # reached only by going with dignity
 [[card]]
@@ -133,14 +133,14 @@ right = ["THINK OF TUNA", "SNACK+2 SMUG-4"]
 id = "salmon"
 art = "fish"
 text = "A WHOLE SALMON, COOLING ON THE COUNTER. NOBODY IS WATCHING."
-left = ["TAKE IT ALL", "SNACK+5 STAFF-4"]
-right = ["ONE POLITE BITE", "SNACK+2 SMUG-3"]
+left = ["TAKE IT ALL", "SNACK+5 STAFF-4", "set:salmon"]
+right = ["BEG FOR ONE BITE", "SNACK+2 SMUG-3"]
 
 [[card]]
 id = "baby"
 art = "human"
 text = "THE STAFF BRING HOME A SMALL LOUD HUMAN. IT HAS YOUR SPOT."
-left = ["GUARD IT", "STAFF+4 SMUG-3 CLAWS-2", "set:baby"]
+left = ["GUARD IT, CLAWS IN", "STAFF+4 SMUG-3 CLAWS-2", "set:baby"]
 right = ["PLOT", "SMUG+3 STAFF-4"]
 
 [[card]]
@@ -155,28 +155,52 @@ id = "diet"
 art = "fish"
 text = "NEW FOOD. THE BAG SAYS LIGHT. IT TASTES OF THE BAG."
 left = ["HUNGER STRIKE", "SMUG+3 SNACK-5"]
-right = ["EAT. JUDGE THEM.", "SNACK+2 SMUG-3"]
+right = ["EAT IT, HUMBLED", "SNACK+2 SMUG-3"]
 
 [[card]]
 id = "zoomies"
 art = "cover"
 text = "3 A.M. A GREAT ENERGY RISES. THE HALLWAY IS LONG AND EMPTY."
-left = ["RUN. SCREAM.", "CLAWS+3 STAFF-4"]
-right = ["SLEEP ON THE STAFF", "STAFF+3 CLAWS-3"]
+left = ["SLEEP ON THE STAFF", "STAFF+3 CLAWS-3"]
+right = ["RUN. SCREAM.", "CLAWS+3 STAFF-4"]
 
 [[card]]
 id = "bath"
 art = "human"
 text = "THE WORD BATH HAS BEEN SPOKEN ALOUD IN THIS HOUSE."
-left = ["DRAW BLOOD", "CLAWS+4 STAFF-4"]
+left = ["DRAW BLOOD", "CLAWS+4 STAFF-4", "set:blood"]
 right = ["GO LIMP", "STAFF+3 SMUG-4"]
 
 [[card]]
 id = "guest"
 art = "human"
 text = "A GUEST SAYS SHE IS NOT A CAT PERSON. SHE HAS A LAP."
-left = ["TAKE THE LAP", "SMUG+4 STAFF-2"]
-right = ["VANISH UPSTAIRS", "STAFF+3 SMUG-3"]
+left = ["SHED ON HER LAP", "SMUG+4 STAFF-2"]
+right = ["DO A TRICK FOR HER", "STAFF+3 SMUG-3"]
+
+[[card]]
+id = "box-back"
+needs = "box"
+art = "box"
+text = "THE BOX YOU CLAIMED IS SOGGY. THE STAFF WANT IT GONE."
+left = ["DEFEND IT TO THE END", "CLAWS+3 STAFF-3"]
+right = ["SWAP IT FOR TUNA", "SNACK+4 SMUG-3"]
+
+[[card]]
+id = "salmon-back"
+needs = "salmon"
+art = "fish"
+text = "THE STAFF FOUND THE SALMON BONES. THEY WERE IN THE BED."
+left = ["STARE. NO REGRETS.", "SMUG+3 STAFF-3"]
+right = ["LOOK VERY SORRY", "STAFF+3 SMUG-3"]
+
+[[card]]
+id = "gloves"
+needs = "blood"
+art = "human"
+text = "SINCE THE BATH THE STAFF WEAR OVEN GLOVES NEAR YOU."
+left = ["PURR. SHEATHE CLAWS.", "STAFF+4 CLAWS-3"]
+right = ["SHRED A GLOVE", "CLAWS+3 STAFF-3"]
 
 # ---- the finale: the first is for runs that took the mouse's deal
 [[card]]
@@ -191,5 +215,5 @@ right = ["WALK THE ROOFTOPS", "CLAWS+1 SNACK-1", "to:win2"]
 id = "throne"
 art = "cover"
 text = "EVENING. THE WARM LAP IS FREE. THE HOUSE IS QUIET. YOU RULE."
-left = ["ACCEPT THE LAP", "STAFF+1 CLAWS-1", "to:win"]
-right = ["WALK THE ROOFTOPS", "CLAWS+1 SNACK-1", "to:win2"]
+left = ["WALK THE ROOFTOPS", "CLAWS+1 SNACK-1", "to:win2"]
+right = ["ACCEPT THE LAP", "STAFF+1 CLAWS-1", "to:win"]

@@ -1,0 +1,56 @@
+name: Suggest a world
+description: An idea for a new world on the cartridge. No code needed.
+title: "World: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Short is fine. If you would rather write the whole deck yourself, see [CONTRIBUTING.md](https://github.com/retroverse-studios/many-worlds/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: who
+    attributes:
+      label: Who are you in this world?
+      description: One line. "You are the cat." "You are a game cartridge nobody is buying."
+    validations:
+      required: true
+  - type: input
+    id: bars
+    attributes:
+      label: The four bars
+      description: Short names, about six letters each. Too much of each has to be as bad as too little.
+      placeholder: CLAWS, SNACK, STAFF, SMUG
+    validations:
+      required: true
+  - type: textarea
+    id: cards
+    attributes:
+      label: Three cards
+      description: A question of about 60 characters and two short answers. Say which bars each answer moves, and which way.
+      placeholder: |
+        A vase sits at the edge of the shelf. It is looking at you.
+        < PUSH IT: smug up, staff down
+        > LET IT LIVE: staff up, smug down
+    validations:
+      required: true
+  - type: textarea
+    id: back
+    attributes:
+      label: A choice that comes back
+      description: Something the player does early that turns up again later. Optional, and the best part of most worlds.
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: A name, a handle, or "no credit, thanks".
+  - type: input
+    id: made
+    attributes:
+      label: How did you make it?
+      description: Optional. By hand, with AI, or a bit of both. It does not affect the choice. We only pass on what you tell us.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Before you send it
+      options:
+        - label: This is my own idea, not somebody else's characters or story, and you may use and change it under the project's licences (MIT for the deck, CC BY-NC-SA 4.0 for documents and paintings).
+          required: true

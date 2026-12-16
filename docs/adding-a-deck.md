@@ -18,10 +18,11 @@ The quickest start is to copy `decks/10-uneasy-crown` and change it. It uses eve
 ## How a run goes
 
 1. The **first card** in the file opens every run.
-2. Then the run **draws cards from the pool**, `length` of them. Which card comes next depends on every answer given so far. The same answers always tell the same story, and one different answer sends the rest of the run another way. Nothing is random, and where a card sits in the file makes no difference: of the cards that can be shown, each is as likely as any other.
+2. Then the run **draws cards from the pool**, `length` of them. Which card comes next depends on the run's tale, a byte taken from the frame count when fire is pressed, and on every answer given so far. Within a tale the same answers always tell the same story, and one different answer sends the rest of the run another way. Where a card sits in the file makes no difference: of the cards that can be shown, each is as likely as any other.
 3. An answer can **set a flag**, and a card can **need a flag**. A card that needs a flag only turns up if an earlier answer set it. This is how a choice comes back later: spare the witch on one card, and she is back with a cure five cards on.
 4. An answer can **lead straight to a card**, for a scene that takes two or three cards to play out.
-5. After the last draw comes the **finale**, whose answers lead to the good endings.
+5. Once **four draws or fewer are left**, every effect is 1 bigger than the file says, or 2 bigger with the left difficulty switch at A. A stat an answer does not name still does not move. Nothing caps the result, so a 6 can become an 8.
+6. After the last draw comes the **finale**, whose answers lead to the good endings.
 
 At any point a stat reaching either end of its bar ends the run with that stat's bad ending.
 
@@ -80,7 +81,7 @@ An answer is a list of two or three things:
 
    With no `to:`, the run draws its next card from the pool.
 
-Stats run from 0 to 20 and a run starts with each at 10. A stat at 0 or 20 ends the run. So an effect of 3 is a big one, and 5 or 6 can end a run from a standing start in two cards. Every answer must change something, and the good ones give with one hand and take with the other.
+Stats run from 0 to 20 and a run starts with each at 10. A stat at 0 or 20 ends the run. So an effect of 3 is a big one, and 5 or 6 can end a run from a standing start in two cards. Write the early size: the late raise is added by the cartridge. Every answer must change something, and the good ones give with one hand and take with the other.
 
 ### Which cards are in the pool
 
@@ -132,7 +133,28 @@ python3 tools/sim.py decks/70-my-world/deck.toml
 
 `check` reads the file, fits the words, and then plays 3,000 runs with a coin. It stops if any card was never shown, or any run went round for ever.
 
-`sim.py` plays 4,000 runs with a coin and 4,000 with a careful player who can see what every answer does. It prints how often each wins, how many cards a run shows, how many different cards 20 runs show between them, and which good endings the coin reached. A deck's place on the carousel is the seed of its draws, so the numbers shift a little if you move it. Aim for a coin that wins 20% to 40% of runs and a careful player who wins nearly all. If the coin wins more, make the effects bigger. If the careful player loses, some card has no safe answer.
+`sim.py` plays the deck under every tale there is, with several players:
+
+| Player | What it does | Aim for |
+|---|---|---|
+| coin | Picks at random | 10% to 25% of runs won |
+| left, right, and the two in turn | Never reads a card | No better than the coin. The check fails if one is |
+| reader | Goes by what the words suggest | Well above the coin, and below careful |
+| careful | Sees every effect | Nearly all |
+
+If going one way beats the coin, that side's effects cancel each other out over a run. Swap the left and right answers on a few cards. The story does not change.
+
+It also prints each bad ending's share of the coin's losses, with a note if one takes more than 40%, and how many of the reader's wins met a card that an earlier answer brought back.
+
+The reader needs `reads.toml` beside the deck file: which way somebody who cannot see the effects expects each bar to go.
+
+```toml
+[witch]
+"PROTECT HER" = "FOLK+ FAITH-"
+"HAND HER OVER" = "FAITH+ FOLK-"
+```
+
+A friend with a pencil is the best source. The six decks here have a generative AI model's guesses, which are kinder than a person's are likely to be. Without the file, the deck has no reader and the rest still runs. Change an answer's words and `sim.py` says the file no longer matches.
 
 ## The icons
 

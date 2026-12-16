@@ -1,9 +1,10 @@
 ; The game's variables, from the kit's ROOMZP. They fill it: 85 bytes.
-; Three more sit in the kit's multiply pointers, which nothing else uses in a
+; Four more sit in the kit's multiply pointers, which nothing else uses in a
 ; cartridge with KIT_NO_MULTIPLY: the game's scratch is their first bytes
 ; (game.inc), and these are their second.
 ending  = pSL+1                 ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
 tale    = pDL+1                 ; the byte this run was started from: the frame count when fire was pressed
+stakes  = pDH+1                 ; what the last draws add to every effect: 1, or 2 with the left difficulty at A
 dopt    = pSH+1                 ; the title's display line: 2, 1 halves still to draw, 0 done
 
 ; The colour of every row of the screen, by zone. The kernel reads it.

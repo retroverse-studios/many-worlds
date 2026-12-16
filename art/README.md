@@ -5,6 +5,8 @@
 - `key.jpg`: the wide painting on the landing page. The same traveller, the same road, a saucer and a ringed planet.
 - `crown.jpg`, `neon.jpg`, `cat.jpg`, `doom.jpg`, `pizza.jpg`, `landfill.jpg`: one for each world.
 
+The posters use the six world paintings, enlarged to A3 with a little paper grain. `tools/extras.py` sets their type. They are soft up close, which is the price of a painting about 1,100 dots wide.
+
 None of them looks like the game, and that is the idea. Boxes for the Atari 2600 were painted that way: the painting is how the game feels, and the screen is how it looks. The landing page shows a real screen beside each painting and says which is which.
 
 `python3 tools/box.py` composes the box front again and writes the landing page's smaller copies to `assets/art/`.

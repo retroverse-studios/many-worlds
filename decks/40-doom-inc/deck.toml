@@ -52,7 +52,7 @@ id = "hero"
 art = "cover"
 text = "A HERO IS TIED UP IN THE LOBBY. HE ASKS YOU TO LOOSEN THE ROPES."
 left = ["LOOSEN THEM", "DOOM-4 GOONS+2", "set:hero to:vents"]
-right = ["TIGHTEN THEM", "BOSS+3 GOONS-3"]
+right = ["GOONS DO NIGHT GUARD", "BOSS+3 GOONS-3"]
 
 # the second card of the hero's scene: reached only from the card above
 [[card]]
@@ -67,7 +67,7 @@ id = "hero-back"
 needs = "hero"
 art = "cover"
 text = "THE HERO YOU UNTIED IS BACK. HE WANTS THE DEATH RAY'S FUSE."
-left = ["SLIP HIM THE FUSE", "DOOM-4 GOONS+3"]
+left = ["FUSE OUT, GOONS SAFE", "DOOM-4 GOONS+3"]
 right = ["SOUND THE ALARM", "BOSS+3 DOOM+2 GOONS-2"]
 
 [[card]]
@@ -75,28 +75,28 @@ id = "coffee"
 art = "coffee"
 text = "THE BOSS WANTS COFFEE. THE MACHINE IS ALSO A PROTOTYPE BOMB."
 left = ["BUY HIM A LATTE", "CASH-4 BOSS+3"]
-right = ["BREW IT ANYWAY", "DOOM+4 GOONS-3"]
+right = ["BREW IT ANYWAY", "DOOM+4 GOONS-3", "set:brew"]
 
 [[card]]
 id = "party"
 art = "coffee"
 text = "OFFICE PARTY. THE THEME IS WORLD DOMINATION. AGAIN."
-left = ["BRING CAKE", "GOONS+3 CASH-2"]
-right = ["BRING A SPEECH", "BOSS+3 GOONS-3"]
+left = ["BRING A SPEECH", "BOSS+3 GOONS-3"]
+right = ["BRING CAKE", "GOONS+3 CASH-2"]
 
 [[card]]
 id = "rival-back"
 needs = "rival"
 art = "ray"
 text = "THE RIVAL YOU SOLD SECRETS TO WANTS MORE. HE PAYS IN GOLD BARS."
-left = ["SELL THE BLUEPRINTS", "CASH+4 DOOM-3 BOSS-3"]
-right = ["REPORT HIM", "BOSS+3 CASH-3"]
+left = ["REPORT HIM", "BOSS+3 CASH-3"]
+right = ["SELL THE BLUEPRINTS", "CASH+4 DOOM-3 BOSS-3"]
 
 [[card]]
 id = "mother"
 art = "boss"
 text = "THE BOSS'S MOTHER IS VISITING. SHE THINKS HE SELLS INSURANCE."
-left = ["PLAY ALONG", "BOSS+3 DOOM-3"]
+left = ["PLAY ALONG", "BOSS+3 DOOM-3", "set:mother"]
 right = ["SHOW HER THE RAY", "BOSS-4 DOOM+3"]
 
 [[card]]
@@ -125,7 +125,7 @@ id = "budget"
 art = "shark"
 text = "ACCOUNTS ASKS WHO SPENT NINE MILLION ON A SHARK HOT TUB."
 left = ["IT WAS ME", "CASH-4 GOONS+3"]
-right = ["FORGE A RECEIPT", "CASH+4 BOSS-3"]
+right = ["SAY THE BOSS DID IT", "CASH+4 BOSS-3"]
 
 [[card]]
 id = "review"
@@ -138,14 +138,14 @@ right = ["ASK FOR THE CAT", "BOSS-2 GOONS+3", "set:cat"]
 id = "uniforms"
 art = "cover"
 text = "THE NEW GOON UNIFORMS ARE HERE. ALL SIZE SMALL. ALL PINK."
-left = ["PINK IS FIERCE", "GOONS-4 CASH+3"]
+left = ["PINK IS FIERCE", "GOONS-4 CASH+3", "set:pink"]
 right = ["ORDER AGAIN", "CASH-4 GOONS+3"]
 
 [[card]]
 id = "ray"
 art = "ray"
 text = "THE DEATH RAY IS AIMED AT THE MOON. THE MANUAL IS IN SWEDISH."
-left = ["READ IT PROPERLY", "DOOM-3 BOSS+3"]
+left = ["SWITCH IT OFF. BOW.", "DOOM-3 BOSS+3"]
 right = ["GUESS", "DOOM+4 BOSS-2"]
 
 [[card]]
@@ -153,8 +153,8 @@ id = "union-strike"
 needs = "union"
 art = "cover"
 text = "THE UNION YOU JOINED MADE YOU ITS REP. THE GOONS WANT A STRIKE."
-left = ["CALL THE STRIKE", "GOONS+3 DOOM-3 BOSS-3"]
-right = ["OFFER BISCUITS", "CASH-2 GOONS-3 BOSS+2"]
+left = ["OFFER BISCUITS", "CASH-2 GOONS-3 BOSS+2"]
+right = ["CALL THE STRIKE", "GOONS+3 DOOM-3 BOSS-3"]
 
 [[card]]
 id = "cat-keys"
@@ -176,7 +176,31 @@ id = "ransom"
 art = "ray"
 text = "THE WORLD'S LEADERS RING TO ASK THE RANSOM. THE BOSS IS AT LUNCH."
 left = ["TAKE A MESSAGE", "BOSS+3 CASH-3"]
-right = ["ONE BILLION, PLEASE", "CASH+5 DOOM+2 BOSS-3"]
+right = ["NAME MY OWN PRICE", "CASH+5 DOOM+2 BOSS-3"]
+
+[[card]]
+id = "brew-back"
+needs = "brew"
+art = "coffee"
+text = "THE COFFEE YOU BREWED IS STILL BOILING. IT GLOWS NOW."
+left = ["POUR IT IN THE RAY", "DOOM+4 GOONS-3"]
+right = ["SELL IT AS CLEAN FUEL", "CASH+4 DOOM-3"]
+
+[[card]]
+id = "mother-back"
+needs = "mother"
+art = "boss"
+text = "THE BOSS'S MOTHER LIKED YOU. SHE WANTS TO BUY INSURANCE."
+left = ["SELL HER A FAKE", "CASH+4 BOSS-3"]
+right = ["PAY FOR IT YOURSELF", "BOSS+3 CASH-3"]
+
+[[card]]
+id = "pink-back"
+needs = "pink"
+art = "cover"
+text = "THE PINK UNIFORMS ARE A HIT. A FASHION SHOW IS AT THE GATE."
+left = ["GOONS GET THE DAY OFF", "GOONS+4 DOOM-3"]
+right = ["CHARGE PER GOON", "CASH+3 GOONS-3"]
 
 # ---- the finale: the first is for runs that asked for the cat
 [[card]]

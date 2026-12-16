@@ -53,6 +53,10 @@ shots: $(ROM)
 box:
 	$(PY) tools/box.py
 
+# Box, labels, posters, manual and hint book, to print. Run it after a deck or the manual changes.
+extras:
+	$(PY) tools/extras.py
+
 release: $(ROM)
 	@mkdir -p downloads
 	cp $(ROM) downloads/$(NAME).bin
@@ -63,5 +67,5 @@ WATCH := DrawUnit@0,LabUnit@0,BarUnit@0,PicUnit@0,TextUnit@0,Input@0,Bands@0,Sou
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 
-.PHONY: all test test-display art shots box release run
+.PHONY: all test test-display art shots box extras release run
 .DELETE_ON_ERROR:

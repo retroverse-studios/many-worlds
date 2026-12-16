@@ -1,6 +1,6 @@
 # How Many Worlds works
 
-This is the design as built on 29 November 2026. `00-original-spec.md` is the draft it started from. The last section says where the two differ and why.
+This is the design as built on 29 November 2026 and changed on 16 December 2026. `00-original-spec.md` is the draft it started from. The last section says where the two differ and why.
 
 ## The cartridge
 
@@ -8,7 +8,7 @@ A 3E cartridge of 128K. That format gives ROM in 64 slices of 2K and RAM in bank
 
 | Slices | What |
 |---|---|
-| 0 | The game: all of it, in 1,794 of its 2,048 bytes |
+| 0 | The game: all of it, in 1,845 of its 2,048 bytes |
 | 1, 2 | Empty. They held tables of the lab kit's that the game does not use |
 | 3 to 34 | The title page and six decks, 32 slices |
 | 35 to 62 | Free: about five more decks |
@@ -61,21 +61,29 @@ Words are stored as plain characters, already wrapped and padded to 24. Nothing 
 ## The story
 
 - Four stats, each 0 to 20, starting at 10 unless the deck says otherwise.
-- An answer adds its effects, each from -6 to 6. A stat stops at 0 and at 20. After an answer, the first stat found at 0 or 20 ends the run with that stat's low or high ending.
+- An answer adds its effects, each from -6 to 6 in the deck file, and up to 2 more either way late in a run (see The stakes). A stat stops at 0 and at 20. After an answer, the first stat found at 0 or 20 ends the run with that stat's low or high ending.
 - A deck has up to 8 **flags**. An answer can set one. A card can need one set, or need it clear.
 - An answer either names what follows, a card or a good ending, or it **draws from the pool**.
 
 ### The draw
 
-The game keeps one byte, `lfsr`, that every answer is stirred into. It starts at a value of the deck's own. When an answer is committed, 1 is added for left or 2 for right, and the byte is put through one turn of a linear feedback shift register: shifted right, and if a 1 fell off the end, exclusive-ored with `$B8`. David Crane used the same kind of register in Pitfall! to make 255 jungle screens from one byte.
+The game keeps one byte, `lfsr`, that every answer is stirred into. It starts as the run's **tale**: the kit's count of frames, as it stands when fire starts the run. When an answer is committed, 1 is added for left or 2 for right, and the byte is put through one turn of a linear feedback shift register: shifted right, and if a 1 fell off the end, exclusive-ored with `$B8`. David Crane used the same kind of register in Pitfall! to make 255 jungle screens from one byte.
 
 A draw then goes over the deck twice. The first pass counts the cards that can be shown: in the pool, not yet shown this run, and with their flag as they need it. `lfsr` modulo that count picks one, and the second pass finds it. So each card that can be shown is as likely as any other, and its place in the file does not matter.
 
-Nothing here is random. The same answers always give the same run, and changing one answer changes every draw after it. That is the point: the answers are the seed.
+The tale is kept for the length of the run. RESET starts from it again, so within a tale the same answers give the same run. Fire on a cover or an ending takes a new one. There are 256.
+
+Until build 0.4 the byte started at the same value every time, so a line of answers that won once won always. Pushing one way at every card won four of the six decks. A new tale alone does not cure that. In a deck where one side's effects happen to cancel out, holding that side is safe in most tales: up to 65% of them. So the left and right answers of some cards were also swapped, until no deck rewards going one way more than it rewards a coin. `tools/sim.py` fails if one does.
+
+### The stakes
+
+Once four draws or fewer are left, which in these decks is from the fourth card drawn, every effect is bigger by `stakes`: 1, or 2 if the left difficulty switch was at A when the run started. The finale and any scene it leads to are included. It is done in `GetFx`, the one place that reads an effect, so the bars, the lit stats and the dashes all agree. An effect of 0 stays 0, and nothing caps the sum: a 6 in the deck file becomes an 8. A stat still stops at 0 and 20.
+
+A dash has three lengths, because with two nearly every late answer would show the long one: 8 dots for 1 or 2, 16 for 3 or 4, and 24 for 5 or more.
 
 After `length` draws, 8 in every deck here, the run goes to the **finale**. If the finale, or any card an answer leads to, needs a flag the run has not got, the run takes the next card in the file in its place. That is how a deck has a second finale for the runs that hired the dragon.
 
-A run of the six decks here shows 10 to 12 of a deck's 20 to 22 cards. Twenty runs with a coin show 18 to 20 different cards.
+A run of the six decks here shows 10 to 12 of a deck's 23 to 25 cards. Twenty runs with a coin show 20 to 22 different cards.
 
 `tools/deck.py` has all of this again in Python, as `class Run`. The test below holds the cartridge to it.
 
@@ -101,20 +109,20 @@ The game ignores the joystick in a run until the card is whole.
 
 1. The kit in `kit/` is as it was copied.
 2. Every picture is 96 by 25 with one colour a row.
-3. `tests/test_game.py` drives the ROM with the joystick in the kit's cycle-exact 6507, beside the Python rules. It turns through every page of the carousel, then plays two runs of every deck, one with a seeded coin and one with a careful player. At each card it compares the card the cartridge chose, the words on screen, the picture dot for dot and its colours, each stat's icon, name, bar and colour, the marks, the stats, the flags and `lfsr`. Then it tries RESET, SELECT, fire with no answer chosen, and the stick and button hammered while things draw. All 3,624 frames are 262 lines, no read or write strays, and the stack stays clear of the variables.
-   The coin plays with the picture solid and the careful player with it in scanlines, and the title's display line is checked both ways.
-4. `tools/sim.py` plays each deck 4,000 times with a coin and 4,000 times with a careful player.
+3. `tests/test_game.py` drives the ROM with the joystick in the kit's cycle-exact 6507, beside the Python rules. It turns through every page of the carousel, then plays two runs of every deck, one with a seeded coin and one with a careful player. At each card it compares the card the cartridge chose, the words on screen, the picture dot for dot and its colours, each stat's icon, name, bar and colour, the marks, the stats, the flags and `lfsr`. Then it tries RESET, SELECT, fire with no answer chosen, and the stick and button hammered while things draw. All 3,539 frames are 262 lines, no read or write strays, and the stack stays clear of the variables.
+   The coin plays at difficulty B with the picture solid, and the careful player at A in scanlines, and the title's display line is checked both ways.
+4. `tools/sim.py` plays each deck under all 256 tales with each of several players.
 
-| Deck | Cards | A coin wins | A careful player wins | Cards a run |
-|---|---|---|---|---|
-| The Uneasy Crown | 20 | 27% | 100% | 11 |
-| Neon Alley | 21 | 30% | 100% | 11 |
-| Cat Overlord | 22 | 26% | 100% | 10 |
-| Doom Inc Intern | 22 | 26% | 100% | 10 |
-| Pizza Rocket | 21 | 26% | 100% | 10 |
-| Landfill 1983 | 21 | 31% | 100% | 12 |
+| Deck | Cards | A coin | Best of four one-way players | Reader, B / A | Careful, B / A |
+|---|---|---|---|---|---|
+| The Uneasy Crown | 23 | 23% | 21% | 93% / 79% | 97% / 83% |
+| Neon Alley | 24 | 17% | 13% | 88% / 72% | 93% / 81% |
+| Cat Overlord | 25 | 13% | 10% | 92% / 71% | 95% / 78% |
+| Doom Inc Intern | 25 | 18% | 14% | 97% / 83% | 98% / 84% |
+| Pizza Rocket | 24 | 14% | 11% | 88% / 68% | 95% / 74% |
+| Landfill 1983 | 24 | 16% | 12% | 95% / 76% | 98% / 82% |
 
-The careful player sees what each answer does, which a real player has to guess from the words. So a real player sits somewhere between the two columns. The coin reached all three good endings in every deck.
+The one-way players never read a card: always left, always right, and the two in turn from either side. The careful player sees what each answer does. The reader does not, and goes by the words: it believes the guesses in the deck's `reads.toml`, made by a generative AI model that was shown the cards without their effects. Those guesses are right 94% to 98% of the time, and the reader then weighs the bars perfectly, so a person should expect to win less often than it does. The coin reached all three good endings in every deck.
 
 The deck compiler also plays 3,000 runs of each deck and stops the build if any card is never shown or any run never ends.
 
@@ -140,7 +148,7 @@ How the sound sounds, how the picture looks on a television, and whether the dec
 | Hold a direction and press fire | Push a direction once, then fire | No need to hold. It also suits the voice joystick, which sends pushes |
 | Stats 0 to 15 | 0 to 20 | Three dots a point fills a bar of 60 |
 | A fixed graph of 40 to 60 nodes, every path 20 long | About 20 cards: an opening, a pool drawn from by the answers so far, flags, and a finale. A run is about 11 | Michael asked for a story that branches and for answers to mean something. A pool with flags does that in 20 cards |
-| An optional random draw | A draw seeded by the answers, with an LFSR | Michael asked for the Pitfall trick. The 2600 has no clock to seed a random number from, and a story should be the same story when told the same way |
+| An optional random draw | A draw seeded by the moment fire is pressed and by the answers, with an LFSR | Michael asked for the Pitfall trick. At first the answers were the only seed. Since build 0.4 each run is a new tale, so that a winning line cannot be learned by heart, and RESET keeps the old promise: the same tale told the same way |
 | SwipeVerse's decks, compiled from its export | New decks written for 24 columns | Michael asked for short, fun decks made for the Atari. The web decks average 110 to 190 characters a card and this screen holds about 60 |
 | SwipeVerse's paintings, converted | New pictures drawn at 96 by 25 | The paintings were tried. At this size and one colour a row they are noise |
-| A difficulty switch, PAL60, a warning tone | A stat near either end flashes. The rest not yet | Left for later |
+| A difficulty switch, PAL60, a warning tone | A stat near either end flashes, and the left difficulty switch sets the stakes. The rest not yet | Left for later |

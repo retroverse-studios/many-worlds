@@ -53,6 +53,7 @@ BLOCK = 120                     # 5 lines of 24
 CARD = 128
 PIC = 12 * PH + PH              # 325
 STAT_MAX = 20
+LATE = 4                        # with this many draws left or fewer, every effect is bigger by the stakes
 MAX_CARDS = 32
 NEXT_DRAW = 0xE0                # a "next card" of $E0: draw one from the pool
 END_STORY = 0xF0                # $F0 to $F3: story ending 0 to 3
@@ -343,9 +344,11 @@ def lfsr_step(v, sel):
 
 class Run:
     """One run of a deck, by the cartridge's rules. `tale` is the byte it starts from, 0 to 255:
-    the cartridge takes its frame count when fire is pressed. Same tale, same answers, same run."""
+    the cartridge takes its frame count when fire is pressed. Same tale, same answers, same run.
+    `stakes` is what a run's last draws add to every effect: 1, or 2 with the left difficulty at A."""
 
-    def __init__(self, deck, tale):
+    def __init__(self, deck, tale, stakes=1):
+        self.stakes = stakes
         self.d = deck
         self.stats = list(deck["start"])
         self.flags = 0
@@ -378,10 +381,15 @@ class Run:
                 return can[self.lfsr % len(can)]
         return self.gate(self.d["finale"])
 
+    def fx(self, side):
+        """What an answer to the card on show does to the four stats, late raise and all."""
+        up = self.stakes if self.d["length"] - self.drawn <= LATE else 0
+        return [f + up if f > 0 else f - up if f < 0 else 0 for f in self.d["cards"][self.card][side]["fx"]]
+
     def answer(self, side):
         """Commit 'left' or 'right'. Sets self.ending (0-11) if the run is over."""
         a = self.d["cards"][self.card][side]
-        self.stats = [min(STAT_MAX, max(0, v + f)) for v, f in zip(self.stats, a["fx"])]
+        self.stats = [min(STAT_MAX, max(0, v + f)) for v, f in zip(self.stats, self.fx(side))]
         for s, v in enumerate(self.stats):
             if v == 0 or v == STAT_MAX:
                 self.ending = 2 * s + (1 if v else 0)

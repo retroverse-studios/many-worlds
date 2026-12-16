@@ -28,7 +28,6 @@ from icons import ICONS             # noqa: E402
 from sim import careful, coin       # noqa: E402
 
 ROWS = (50, 56, 62, 68, 74)         # the five lines of words
-OPT_ROW, OPT_BAND = 12, 2           # the title's display line, and the band whose colour it takes
 PIC_TOP, PIC_H = 24, 25
 Z_BAND, Z_ANSL, Z_ANSR = 25, 30, 31
 L_MID, L_HOT, L_DIM, C_ALARM = 0x0A, 0x0E, 0x04, 0x0E
@@ -49,7 +48,7 @@ class Game(Lab):
         for n in range(limit):
             self.frame()
             if (self.z("dtxt") == 10 and self.z("dpic") == 0 and self.z("dbar") == 0
-                    and self.z("dlab") == 0 and self.z("dq") == 0 and self.z("dopt") == 0):
+                    and self.z("dlab") == 0 and self.z("dq") == 0):
                 self.frame()
                 return n + 1
         return limit
@@ -189,29 +188,31 @@ def main():
     r.append((g.pic(grid) == load_master(os.path.join(ROOT, "title", "logo.png")),
               "its picture is title/logo.png, dot for dot, and its 25 colours"))
     idle = g.z("dh", 4)
-    r.append((all(g.zone(Z_BAND + s) == (idle if s == OPT_BAND else 0) for s in range(4)) and idle != 0,
-              "no stats on the title: three bands black, and the display line's in the hints' colour"))
-    solid, scan = strip(model["title"]["display"])
+    r.append((all(g.zone(Z_BAND + s) == 0 for s in range(4)) and g.zone(Z_ANSL) == g.zone(Z_ANSR) == idle != 0,
+              "no stats on the title: four bands black, and its last two lines in the hints' colour"))
+    words = {"scan": strip(model["title"]["lines"]), "solid": strip(model["title"]["solid"])}
+    solid, scan = words["solid"][3], words["scan"][3]
 
     def display():
-        # The line's words, if its band shows nothing else and the other three are black.
-        # (Stats left in them by a cover stay in the picture's memory, unseen.)
-        grid = g.grid()
-        clean = "#" not in grid[OPT_ROW + 5] and all(g.zone(Z_BAND + s) == 0 for s in range(4) if s != OPT_BAND)
-        return g.words(grid, (OPT_ROW,))[0].rstrip() if clean else "?"
+        # The line that says which picture is on, if the rest of the page is as it should be.
+        # (Stats left in the bands by a cover stay in the picture's memory, unseen.)
+        now = strip(g.words(g.grid()))
+        good = now in words.values() and all(g.zone(Z_BAND + s) == 0 for s in range(4)) and g.zone(Z_ANSL) == idle
+        return now[3] if good else "?"
 
-    r.append((g.z("flicker") == 1 and display() == solid, f"the picture is solid at power on, and the title says {solid.strip()!r}"))
+    r.append((g.z("flicker") == 0 and display() == scan, f"the picture is in scanlines at power on, and the title says {scan.strip()!r}"))
     g.press("U"); g.settle()
-    r.append((g.z("flicker") == 0 and display() == scan, f"up on the title: scanlines, and it says {scan.strip()!r}"))
+    r.append((g.z("flicker") == 1 and display() == solid, f"up on the title: solid, and it says {solid.strip()!r}"))
     g.frames(20)
     g.press("U"); g.settle()
-    one = g.z("flicker") == 1 and display() == solid
+    one = g.z("flicker") == 0 and display() == scan
     g.press("D"); g.settle()
-    two = g.z("flicker") == 0 and display() == scan
+    two = g.z("flicker") == 1 and display() == solid
     g.frames(20)
     g.press("D"); g.settle()
-    r.append((one and two and g.z("flicker") == 1 and display() == solid and strip(g.words(g.grid())) == strip(model["title"]["lines"]),
+    r.append((one and two and g.z("flicker") == 0 and display() == scan and strip(g.words(g.grid())) == strip(model["title"]["lines"]),
               "up or down changes it back and forth, 20 frames drawn each way, and the title's words stay"))
+    g.press("U"); g.settle()                            # solid for the covers and the first runs
 
     # ---- the carousel
     good, slowest = True, 0
@@ -221,12 +222,13 @@ def main():
         grid = g.grid()
         ok = (g.z("page") == i + 1 and strip(g.words(grid)) == strip(d["cover_lines"])
               and g.pic(grid) == master(d["folder"], d["pics"][d["cover"]])
-              and grid[:24] == model_bands(d, d["start"]) and band_colours_ok(g, d, d["start"], None, False))
+              and grid[:24] == model_bands(d, d["start"]) and band_colours_ok(g, d, d["start"], None, False)
+              and g.zone(Z_ANSL) == d["colours"]["idle"] and g.zone(Z_ANSR) == idle)
         if not ok:
             r.append((False, f"page {i + 1}: {g.words(grid)}"))
         good &= ok
     r.append((good, f"right turns through all {len(decks)} decks: each cover has its own words, picture, and four stats "
-                    f"with icon, name, bar and colour (the slowest was whole {slowest + 6} frames after the push)"))
+                    f"with icon, name, bar and colour, and its last line in the title's hint colour (the slowest was whole {slowest + 6} frames after the push)"))
     g.press("R"); g.settle()
     r.append((g.z("page") == 0, "right from the last deck comes round to the title"))
     g.press("L"); g.settle()
@@ -292,7 +294,7 @@ def main():
     g.press(select=True); g.settle()
     r.append((g.z("state") == 0 and g.z("page") == len(decks), "SELECT goes back to the deck's cover"))
     g.press(reset=True); g.settle()
-    r.append((g.z("page") == 0 and strip(g.words(g.grid())) == strip(model["title"]["lines"]),
+    r.append((g.z("page") == 0 and g.z("flicker") == 0 and display() == scan,
               "RESET on a cover goes to the title"))
 
     # ---- hammering the stick and the button while things draw
@@ -304,7 +306,7 @@ def main():
     g.press(select=True); g.settle()
     p = g.z("page")
     w = strip(g.words(g.grid()))
-    r.append((g.z("state") == 0 and w == strip(model["title"]["lines"] if p == 0 else decks[p - 1]["cover_lines"]),
+    r.append((g.z("state") == 0 and (w in words.values() if p == 0 else w == strip(decks[p - 1]["cover_lines"])),
               f"the stick and button hammered while things draw: ends on page {p} with its own words"))
 
     g.finish(r)

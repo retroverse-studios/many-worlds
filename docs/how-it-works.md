@@ -8,7 +8,7 @@ A 3E cartridge of 128K. That format gives ROM in 64 slices of 2K and RAM in bank
 
 | Slices | What |
 |---|---|
-| 0 | The game: all of it, in 1,845 of its 2,048 bytes |
+| 0 | The game: all of it, in 1,774 of its 2,048 bytes |
 | 1, 2 | Empty. They held tables of the lab kit's that the game does not use |
 | 3 to 34 | The title page and six decks, 32 slices |
 | 35 to 62 | Free: about five more decks |
@@ -30,9 +30,9 @@ One picture of 96 dots by 80 rows, held in 960 bytes of the cartridge's RAM. Eve
 | 68 to 72 | The left answer |
 | 74 to 78 | The right answer |
 
-The 2600 has two sprites of 8 dots. The kit's kernel, which comes from B3/S23, shows three copies of each and changes what they hold as the beam crosses, which gives 48 dots a line. It draws the even columns of bytes on one frame and the odd ones on the next. So the picture flickers at 30 Hz.
+The 2600 has two sprites of 8 dots. The kit's kernel, which comes from B3/S23, shows three copies of each and changes what they hold as the beam crosses, which gives 48 dots a line. It draws the even columns of bytes on one frame and the odd ones on the next. So that picture, the solid one, flickers at 30 Hz.
 
-Up or down on the title changes to a second kernel, `SvScan`, which does not flicker. Each row of the picture is two scanlines. `SvScan` draws the even columns on the top one and the odd columns on the bottom one, on every frame, and moves the sprites 8 dots right and back again between them. Each dot is then one line tall with a dark line under it. The method is the lab kit's, with the row's colour added. The kit's variable `flicker` says which kernel draws: 1 for solid, as at power on, and 0 for scanlines.
+The cartridge starts with a second kernel, `SvScan`, which does not flicker. Up or down on the title changes between the two. Each row of the picture is two scanlines. `SvScan` draws the even columns on the top one and the odd columns on the bottom one, on every frame, and moves the sprites 8 dots right and back again between them. Each dot is then one line tall with a dark line under it. The method is the lab kit's, with the row's colour added. The kit's variable `flicker` says which kernel draws: 0 for scanlines, as at power on, and 1 for solid. Until build 0.4.1 it started solid.
 
 ### A colour for every row
 
@@ -141,7 +141,7 @@ How the sound sounds, how the picture looks on a television, and whether the dec
 | The name SwipeVerse 2600 | Many Worlds, a SwipeVerse cartridge | Nobody swipes a joystick. The cartridge holds many decks, which the screen calls worlds, and every answer sends the story down another one |
 | One reality a cartridge | Six decks on one, chosen from a carousel | Michael asked for one cartridge with a menu |
 | F4SC: 32K with 128 bytes of RAM | 3E: 128K with 1K of RAM | The lab kit already had a 96-dot picture and text for 3E. A whole screen of dots in RAM makes every layout the same problem |
-| Art screens at 96 by 80, and a separate card screen with a 48-dot picture and no flicker | One screen. A 96 by 25 picture on every card. All of it flickers, unless scanlines are chosen on the title | Michael asked for the high-resolution dots throughout, since nothing moves and nothing is timed |
+| Art screens at 96 by 80, and a separate card screen with a 48-dot picture and no flicker | One screen. A 96 by 25 picture on every card. It is drawn in scanlines, which do not flicker, or solid, which does | Michael asked for the high-resolution dots throughout, since nothing moves and nothing is timed |
 | Four bars side by side in one colour | Four bars stacked, each its own colour, with an icon and a name | Michael asked whether the stats were obvious, and for icons and colour. One colour a row means four colours need four rows |
 | 4 lines of 12 characters for a question | 3 lines of 24 cells | The 96-dot picture gives 24 a line. The spec's own fallback was this |
 | Answer labels of 5 characters | 22 cells | The same |

@@ -26,12 +26,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CHECK = os.environ.get("ATARI_CHECK", os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs"))
 ROM = os.path.join(ROOT, "build", "many-worlds.bin")
-OPT_ROWS = range(12, 18)            # the title's display line, and the gap under it
+OPT_ROWS = range(68, 74)            # the title's fourth line, which names the picture, and the gap under it
 
 # frame: what is on show then
 MOMENTS = {150: "the title", 240: "a cover", 330: "a card", 420: "a card with an answer chosen"}
 TAPS = [("right", 160), ("fire", 250), ("right", 340)]
-UP = ("up", 60)                     # on the title, before anything else: scanlines
+UP = ("up", 60)                     # on the title, before anything else: solid
 FRAMES = 440
 
 
@@ -66,7 +66,7 @@ def over(a, b):
 def main():
     if not os.path.exists(CHECK):
         sys.exit(f"the checker is not at {CHECK}: set ATARI_CHECK")
-    solid, scan = run(TAPS), run([UP] + TAPS)
+    solid, scan = run([UP] + TAPS), run(TAPS)
     black = ((0, 0, 0),) * 160
     results = []
     for f, what in MOMENTS.items():

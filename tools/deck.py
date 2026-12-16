@@ -428,12 +428,12 @@ def load_title():
         d = tomllib.load(f)
     bits, cols = load_master(os.path.join(folder, "logo.png"))
     lines = ([centre(d["heading"], "title, heading")] + wrap(d["blurb"], "title, blurb", 2)
-             + [centre(d["hint1"], "title"), centre(d["hint2"], "title")])
+             + [centre(d["scanlines"], "title, scanlines"), two_ends("< > WORLDS", "FIRE: PLAY", "title")])
     colours = dict(DEFAULT_COLOURS)
     colours.update(d.get("colours", {}))
-    # The display line, above the logo: which picture is on. Up or down changes it.
-    display = [centre(d["solid"], "title, solid"), centre(d["scanlines"], "title, scanlines")]
-    return {"lines": lines, "display": display, "colours": colours,
+    # The fourth line says which picture is on, and up or down changes it. So the title has its words twice.
+    solid = lines[:3] + [centre(d["solid"], "title, solid")] + lines[4:]
+    return {"lines": lines, "solid": solid, "colours": colours,
             "pic": {"name": "logo", "bits": bits, "colours": cols}}
 
 
@@ -492,7 +492,7 @@ def pack(title, decks):
     s[I_ICONS:I_ICONS + 20] = bytes(20)
     text(s, I_NAMES, [" " * COLS])
     text(s, I_BLURB, title["lines"])
-    text(s, I_ENDS, title["display"] + [" " * COLS])     # the title has no endings: solid, scanlines, blank
+    text(s, I_ENDS, title["solid"])     # the title has no endings: its words when the picture is solid
 
     for d in decks:
         n, s = new_slice()
@@ -607,7 +607,7 @@ def main(argv):
             m["endings"] = [e | {"lines": for_json(e["lines"])} for e in d["endings"]]
             model.append(m)
         with open(os.path.join(out, "decks.json"), "w") as f:
-            json.dump({"title": {"lines": for_json(title["lines"]), "display": for_json(title["display"])}, "decks": model, "page_slices": page_slices}, f, indent=1)
+            json.dump({"title": {"lines": for_json(title["lines"]), "solid": for_json(title["solid"])}, "decks": model, "page_slices": page_slices}, f, indent=1)
 
 
 if __name__ == "__main__":

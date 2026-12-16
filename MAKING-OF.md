@@ -39,7 +39,7 @@ Very little of that survived. [How it works](docs/how-it-works.md) has the full 
 | Where do the bars go? | Four in a row, all one colour | Stacked, each with its own colour, name and icon | I asked for colour. The console gives this picture one colour a row, so four colours need four rows. The card's picture lost eleven rows to pay for it |
 | What deals the next card? | A fixed path through the story | Your answers, stirred into one byte | I asked for the trick *Pitfall!* used to make its jungle |
 | What is it called? | SwipeVerse 2600, Either/Or, Fork, Both Ends, Sway | Many Worlds | Nobody swipes a joystick. Many Worlds names the cartridge and what each answer does |
-| Flicker or a steady picture? | One or the other | Both, chosen on the title page | Solid flickers. Scanlines are steady and dimmer. Which is easier to look at is up to the player |
+| Flicker or a steady picture? | One or the other | Both, chosen on the title page. It starts steady | Solid flickers. Scanlines are steady and dimmer. Which is easier to look at is up to the player |
 | Is each run different? | The same answers always tell the same story | A new tale each time, and RESET tells the last one again | See "One direction wins" below |
 | A processor in the cartridge? | Yes | No | The console's own 6507 does all the work |
 
@@ -71,7 +71,7 @@ Every painting on the page has a real screen beside it, marked "as played".
 
 I played build 0.3 in Stella, in the browser and from a Harmony cartridge on a real Atari 2600. After that I asked for a choice on the title page between the solid picture, which flickers, and scanlines, which do not. It took a second way of drawing the screen. A test compares the two, dot for dot.
 
-The flicker is tough on a real console. Scanlines are the way to play it there.
+The flicker is tough on a real console. Scanlines are the way to play it there, so since build 0.4.1 the cartridge starts with them.
 
 ## One direction wins
 

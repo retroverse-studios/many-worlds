@@ -1,11 +1,10 @@
 ; The game's variables, from the kit's ROOMZP. They fill it: 85 bytes.
-; Four more sit in the kit's multiply pointers, which nothing else uses in a
+; Three more sit in the kit's multiply pointers, which nothing else uses in a
 ; cartridge with KIT_NO_MULTIPLY: the game's scratch is their first bytes
 ; (game.inc), and these are their second.
 ending  = pSL+1                 ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
 tale    = pDL+1                 ; the byte this run was started from: the frame count when fire was pressed
 stakes  = pDH+1                 ; what the last draws add to every effect: 1, or 2 with the left difficulty at A
-dopt    = pSH+1                 ; the title's display line: 2, 1 halves still to draw, 0 done
 
 ; The colour of every row of the screen, by zone. The kernel reads it.
 ;   0-24  the picture's 25 rows, bottom row first
@@ -48,7 +47,6 @@ blk     ds 3                    ; the 5 lines of words on show: address, slice
 ; Drawing is done a piece at a time, when a frame has time for a piece.
 dlab    ds 1                    ; bit n: stat n's icon and name are to draw
 dbar    ds 1                    ; bit n: stat n's bar is to draw. Bit 4: the marks
-;                                 (dopt, above, is drawn before any of these)
 dpic    ds 1                    ; the picture: 13 not begun, 12-1 columns left and its colours, 0 done
 dtxt    ds 1                    ; the next half line of words, 0-9. 10: done
 curpic  ds 1                    ; the picture in the RAM, $FF for none

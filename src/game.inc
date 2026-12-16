@@ -2,7 +2,7 @@
 ;
 ; Three states. Choosing: a carousel of pages, the title and then a cover
 ; for each deck; left and right turn it, fire plays the deck on show. On
-; the title, up or down changes the picture between solid and scanlines.
+; the title, up or down changes the picture between scanlines and solid.
 ; A card: a picture, a question and two answers; left or right picks one,
 ; fire commits it, and its effects move the four stats. An ending: a stat
 ; reached either end of its bar, or the story got to one of its own.
@@ -37,7 +37,7 @@ I_LENGTH  = 13                  ; in a deck's info slice: draws a run, then the 
 I_ICONS   = 18                  ;   four icons of five rows
 I_NAMES   = 40                  ;   the stats' names, six cells each
 I_BLURB   = 64                  ;   the cover's five lines
-I_ENDS    = 184                 ;   twelve endings of five lines. The title has none: its display lines are here
+I_ENDS    = 184                 ;   twelve endings of five lines. The title has none: its five lines for the solid picture are here
 I_ENDPIC  = 1624                ;   each ending's picture
 I_CARDINFO = 1640               ;   a byte a card: bit 7 in the pool, 6 needs a flag, 5 set, 0-2 which
 BLOCK     = 120                 ; five lines of 24
@@ -45,15 +45,11 @@ PIC_SIZE  = 325                 ; a picture: 12 columns of 25, then 25 colours
 NEXT_DRAW = $E0                 ; an answer's "next card" when the pool chooses
 TXT_DONE  = 10                  ; dtxt when all ten half lines are drawn
 LATE      = 4                   ; with this many draws left or fewer, every effect is bigger by `stakes`
-OPT_BAND  = 2                   ; the title's display line is in the third stat's band, rows 12 to 16
-OPT_ROW   = 12
-O_SOLID   = 0                   ; the three lines at the title's I_ENDS
-O_SCAN    = 24
-O_BLANK   = 48
 
 L_MID     = $0A                 ; a stat's band: as it stands
 L_HOT     = $0E                 ;   the chosen answer moves it
 L_DIM     = $04                 ;   the chosen answer leaves it alone
+C_HINT    = $1C                 ; a cover's last line, what the stick and fire do: the colour of the title's (title/page.toml)
 C_ALARM   = $0E                 ;   and white, on and off, when it is 3 from either end
 
 DRAW_TICKS = 14                 ; timer ticks one card of a draw may take: measured at 11.5, when it finds its card
@@ -70,9 +66,8 @@ by      = pDH
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
-SvInit  lda #1                  ; the picture is solid at power on
-        sta flicker
-        lda #0
+SvInit  lda #0
+        sta flicker             ; the picture is in scanlines at power on: solid is hard on the eyes on a console
         sta page
 ; EnterBrowse: show the carousel's page. A deck's cover shows its four
 ; stats too, at the values a run starts with.
@@ -92,7 +87,12 @@ EnterBrowse
         sta sptr+1
         sta blk+1
         lda #I_BLURB
-        sta blk
+        ldx page
+        bne .words
+        ldx flicker             ; the title has its words twice: they say which picture is on
+        beq .words
+        lda #I_ENDS
+.words  sta blk
         lda #dh
         ldy #12
         jsr CopyTo              ; the deck's header
@@ -101,8 +101,6 @@ EnterBrowse
         sta curpic              ; another deck: another set of pictures
         lda DH_COVER
         jsr LoadPic
-        lda #2                  ; the display line: its words on the title, blank on a cover
-        sta dopt
         ldx #0
         ldy #$10                ; the title has no stats to draw. The marks, to clear what a run left
         lda page
@@ -237,16 +235,10 @@ SvWork  cmp #0
         jmp Units
 .late   jsr Display
 Units   lda dq
-        beq .opt
+        beq .lab
         TIME_LEFT DRAW_TICKS
         bcc .out
         jsr DrawUnit
-        jmp Units
-.opt    lda dopt
-        beq .lab
-        TIME_LEFT TEXT_TICKS+3
-        bcc .out
-        jsr OptUnit
         jmp Units
 .lab    lda dlab
         beq .bar
@@ -365,66 +357,27 @@ Display lda page
         lda flicker
         eor #1
         sta flicker
-        lda #2
-        sta dopt
+        lda blk                 ; the title's other words
+        eor #I_BLURB^I_ENDS
+        sta blk
+        lda #6                  ; draw the last two lines again, where they stand
+        cmp dtxt
+        bcs .tick               ; the words are still being drawn, and have not got that far
+        sta dtxt
+.tick
         lda #SFX_TICK
         jmp Play
 .out    rts
 
-; OptUnit: half of the display line. On the title it says which picture is
-; on; on a cover it is blank, and the stats are drawn over it afterwards.
-; The words are in the title's slice, whatever page is on show.
-        SUBROUTINE
-OptUnit lda PageSlice
-        sta dslice
-        ldx #O_BLANK
-        lda page
-        bne .src
-        ldx #O_SOLID
-        lda flicker
-        bne .src
-        ldx #O_SCAN
-.src    stx tptr
-        lda #0
-        dec dopt                ; 1: the left half. 0: the right
-        bne .l
-        lda #12
-.l      sta tcol
-        clc
-        adc tptr
-        adc #<($F000 + I_ENDS)  ; no carry: the three lines end before the page does
-        sta tptr
-        lda #>($F000 + I_ENDS)
-        sta tptr+1
-        lda #OPT_ROW
-        sta trow
-        lda #12
-        sta tlen
-        jmp SvStr
-        IF <I_ENDS + O_BLANK + 24 > 256
-            ECHO "the title's display lines cross a page"
-            ERR
-        ENDIF
-
 ; Bands: each stat's colour, every frame. Its own hue, brighter if the
 ; chosen answer moves it and dimmer if not, and flashing white in a run
-; when it is within 3 of either end. The title has no stats: one band holds
-; its display line, black until it is whole.
+; when it is within 3 of either end. The title has no stats: all black.
         SUBROUTINE
 Bands   ldx #3
 .s      lda #0
         ldy page
-        bne .deck
-        cpx #OPT_BAND
-        bne .put
-        lda dopt
-        ora dbar
-        beq .show
-        lda #0
         beq .put
-.show   lda DH_CIDLE
-        jmp .put
-.deck   ldy dlab
+        ldy dlab
         bne .put                ; nor has a deck whose names are still being drawn
         ldy state
         beq .mid                ; a cover
@@ -753,8 +706,12 @@ Recolour
         lda DH_CIDLE
         tay
         ldx sel
-        beq .set
-        lda DH_CPICK            ; left chosen
+        bne .chosen
+        ldx state
+        bne .set
+        ldy #C_HINT             ; a cover, or the title
+        bne .set
+.chosen lda DH_CPICK            ; left chosen
         ldy DH_CDIM
         dex
         beq .set

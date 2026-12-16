@@ -1,9 +1,7 @@
 # The carousel's first page: the title.
 heading = "RETROVERSE STUDIOS"
 blurb = "A SWIPEVERSE CARTRIDGE. EVERY ANSWER COSTS YOU."
-hint1 = "LEFT OR RIGHT: A WORLD"
-hint2 = "FIRE: PLAY IT"
-# The line above the logo. Up or down on the title changes the picture.
+# The fourth line. Up or down on the title changes the picture. The last line is the covers' own (tools/deck.py).
 solid = "UP OR DOWN: SOLID"
 scanlines = "UP OR DOWN: SCANLINES"
 

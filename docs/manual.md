@@ -10,7 +10,7 @@ A SwipeVerse cartridge for the Atari 2600. One cartridge, six small worlds. Each
 | Fire | Play the world on show | Commit the answer you picked |
 | RESET | Back to the title | The same tale again from its first card |
 | SELECT | | Leave the run, back to choosing a world |
-| Joystick up, down | On the title: the picture solid or in scanlines | |
+| Joystick up, down | On the title: the picture in scanlines or solid | |
 
 The left difficulty switch sets the stakes: see [The stakes](#the-stakes). It counts from the next time a run starts. The right difficulty switch and the colour switch do nothing.
 
@@ -70,11 +70,13 @@ So the first half of a run is the time to get your bars near the middle.
 
 Fire plays the world again as a new tale. RESET plays the same tale again. SELECT goes back to choose another.
 
-## Solid or scanlines
+## Scanlines or solid
 
-The screen is 96 dots across, more than the 2600 can draw in one pass. So it draws half the columns on one frame and the other half on the next, 30 times a second each. On an old television the glow of the tube joins them. In an emulator, turn on phosphor blending. The web player here already has. This is the same picture B3/S23 uses.
+The screen is 96 dots across, more than the 2600 can draw in one pass. The cartridge has two ways round that, and up or down on the title changes between them. The title says which one is on. Your choice lasts until the power goes off.
 
-That is the solid picture, and the cartridge starts with it. On a real console the flicker is hard on the eyes, so push up or down on the title for scanlines. Do the same anywhere else if it bothers you. Then every dot is drawn on every frame, one line tall with a dark line under it, and nothing flickers. The picture is dimmer, and neighbouring letters sit a line apart. The top line of the title says which picture is on. Your choice lasts until the power goes off.
+**Scanlines** is how the cartridge starts. Every dot is drawn on every frame, one line tall with a dark line under it, and nothing flickers. The picture is dimmer, and neighbouring letters sit a line apart. It is the one to use on a real console.
+
+**Solid** is brighter and flickers. It draws half the columns on one frame and the other half on the next, 30 times a second each. On a real console the flicker is hard on the eyes. In an emulator, turn on phosphor blending to join the halves. The web player here already has. This is the same picture B3/S23 uses.
 
 ## Playing it
 

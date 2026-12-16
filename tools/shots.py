@@ -2,7 +2,9 @@
 
     python3 tools/shots.py            (after make; writes assets/*.png)
 
-The picture draws half its columns each frame, so one frame of an emulator
+The title is shown as it powers on, in scanlines. The rest are the solid
+picture, chosen with up on the title, because scanlines are hard to read in a
+small copy. The solid picture draws half its columns each frame, so one frame of an emulator
 shows half a picture. This runs the ROM in the atari-2600 checker (6502.ts,
 with no window), saves two frames in a row at each moment wanted, and lays
 one over the other. Then it stretches the result to a television's shape: a
@@ -18,6 +20,7 @@ ROOT = os.path.dirname(HERE)
 CHECK = os.environ.get("ATARI_CHECK", os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs"))
 ROM = os.path.join(ROOT, "build", "many-worlds.bin")
 OUT = os.path.join(ROOT, "assets")
+SOLID = ("up", 50)                  # on the title, before anything else
 
 
 def run_rom(taps, shots, frames):
@@ -71,7 +74,7 @@ def main():
     save(run_rom([], [80], 100)[80], "title")
     for i, d in enumerate(decks):
         name = d["folder"].split("-", 1)[1]
-        taps = [("right", 90 + 30 * k) for k in range(i + 1)]
+        taps = [SOLID] + [("right", 90 + 30 * k) for k in range(i + 1)]
         t = 90 + 30 * (i + 1)
         taps += [("fire", t + 40), ("left" if i % 2 else "right", t + 90)]
         got = run_rom(taps, [t + 30, t + 80, t + 130], t + 140)
@@ -80,7 +83,7 @@ def main():
     # an ending: the third deck, always answering left. The rules say how many answers that takes.
     sys.path.insert(0, HERE)
     import deck as D
-    taps = [("right", 90), ("right", 120), ("right", 150), ("fire", 200)]
+    taps = [SOLID, ("right", 90), ("right", 120), ("right", 150), ("fire", 200)]
     run, answers = D.Run(decks[2], tale_of(taps, 240)), 0
     while run.ending is None:
         run.answer("left")

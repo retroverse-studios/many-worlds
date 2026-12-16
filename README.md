@@ -12,7 +12,7 @@ The painting is how it feels. The screen is how it looks.
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
-**Status, 2026-12-16: build 0.4, an early release.** The engine and six decks of 23 to 25 cards. New in this build: a run starts from the moment fire is pressed, so no two are alike; the last cards of a run move the bars further, and further still at difficulty A; 18 new cards that an earlier answer brings back; and clearer answers. Every check below passes. Michael has played this build, and played build 0.3 in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. On a console, push up or down on the title for scanlines: the solid picture flickers. The balance will change as it is played more.
+**Status, 2026-12-16: build 0.4.1, an early release.** The engine and six decks of 23 to 25 cards. New in this build: a run starts from the moment fire is pressed, so no two are alike; the last cards of a run move the bars further, and further still at difficulty A; 18 new cards that an earlier answer brings back; and clearer answers. Every check below passes. Build 0.4.1 starts in scanlines, which do not flicker; up or down on the title gives the solid picture. Michael has played build 0.4, and played build 0.3 in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. The balance will change as it is played more.
 
 ## The decks
 

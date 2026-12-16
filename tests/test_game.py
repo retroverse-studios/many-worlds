@@ -117,11 +117,11 @@ def strip(lines):
     return [x.rstrip() for x in lines]
 
 
-def play_run(g, d, page, who, seed, first):
+def play_run(g, d, who, seed, first):
     """Play one run on the cartridge beside the Python rules. Returns (ok, text)."""
     rnd = random.Random(seed)
     g.press(fire=True); g.settle()
-    run = D.Run(d, page)
+    run = D.Run(d, g.z("tale"))           # the cartridge picks the tale. The rules must tell the same one
     played = 0
     while True:
         c = d["cards"][run.card]
@@ -232,6 +232,7 @@ def main():
               "up and down on a cover do nothing"))
 
     # ---- two runs of every deck
+    tales = []
     for who, name, seed0 in ((coin, "a coin", 1983), (careful, "a careful player", 2600)):
         if who is careful:                              # the second run of each deck in scanlines
             g.press(select=True); g.settle()
@@ -246,21 +247,35 @@ def main():
                 if g.z("page") == i + 1:
                     break
                 g.press("R"); g.settle()
-            ok, text = play_run(g, d, i + 1, who, seed, first=(who is coin))
+            ok, text = play_run(g, d, who, seed, first=(who is coin))
+            tales.append(g.z("tale"))
             r.append((ok, f"{d['folder']}, {name}: {text}" + (", all as the rules and the deck say" if ok else "")))
     r.append((g.z("flicker") == 0, "the picture stayed in scanlines through the runs"))
 
     # ---- the switches
     last = decks[-1]
+    r.append((len(set(tales)) > len(tales) // 2, f"the {len(tales)} runs told {len(set(tales))} different tales"))
+    old = g.z("tale")
+    g.frame()
+    now = (g.z("frame") + 1) & 0xFF                 # the frame fire goes down in
     g.press(fire=True); g.settle()
+    r.append((g.z("tale") == now != old, "fire on an ending starts another tale: the frame count as it is pressed"))
     r.append((g.z("state") == 1 and g.z("card") == 0 and g.stats() == last["start"] and g.z("flags") == 0,
               "fire on an ending starts the deck again, its flags cleared"))
+    tale = g.z("tale")
     g.press("L"); g.settle()
     g.press(fire=True); g.settle()
+    moved = g.z("lfsr") != tale
     g.press(reset=True); g.settle()
     r.append((g.z("state") == 1 and g.z("card") == 0 and g.stats() == last["start"] and g.z("sel") == 0
-              and g.z("lfsr") == (len(decks) ^ 0xA5),
-              "RESET in a run starts the deck again"))
+              and moved and g.z("tale") == g.z("lfsr") == tale,
+              "RESET in a run starts the same tale again"))
+    while g.z("state") == 1:
+        g.press("L"); g.settle()
+        g.press(fire=True); g.settle()
+    g.press(reset=True); g.settle()
+    r.append((g.z("state") == 1 and g.z("card") == 0 and g.z("tale") == g.z("lfsr") == tale,
+              "and RESET on its ending does too"))
     g.press(select=True); g.settle()
     r.append((g.z("state") == 0 and g.z("page") == len(decks), "SELECT goes back to the deck's cover"))
     g.press(reset=True); g.settle()

@@ -1,0 +1,64 @@
+# Which way a reader who cannot see the effects expects each bar to go, from the words alone.
+# Guessed on 2026-12-16 by a generative AI model shown only the cards, the answers and which bars
+# each answer moves. tools/sim.py plays a reader with these. Not used to build the cartridge.
+
+[coronation]
+"A FEAST FOR ALL" = "GOLD- FOLK+"
+"A PARADE OF SPEARS" = "ARMY+ FOLK-"
+[taxes]
+"RAISE THE TAXES" = "GOLD+ FOLK-"
+"SELL A FEW TITLES" = "ARMY- GOLD+"
+[bishop]
+"BUILD IT" = "GOLD- FAITH+"
+"A NICE SHED, PERHAPS" = "GOLD- FAITH-"
+[witch]
+"PROTECT HER" = "FOLK+ FAITH-"
+"HAND HER OVER" = "FOLK- FAITH+"
+[border]
+"RIDE OUT" = "ARMY+ GOLD- FOLK+"
+"PAY THE RAIDERS" = "ARMY- GOLD-"
+[dragon]
+"SEND IN KNIGHTS" = "ARMY- FOLK+"
+"OFFER IT A SALARY" = "ARMY+ GOLD-"
+[jester]
+"LAUGH ALONG" = "ARMY- FOLK+"
+"THE DUNGEON" = "ARMY+ FOLK-"
+[proposal]
+"SAY YES" = "GOLD+ FAITH+"
+"STAY SINGLE" = "GOLD- FOLK+"
+[plague]
+"PRAY HARDER" = "FOLK- FAITH+"
+"SOAP FOR ALL" = "GOLD- FOLK+ FAITH-"
+[joust]
+"LET THE KNIGHTS TILT" = "ARMY+ GOLD- FOLK+"
+"OFF TO THE FIELDS" = "ARMY- GOLD+"
+[turnip]
+"BLESS THE TURNIP" = "GOLD+ FOLK+ FAITH+"
+"EAT THE TURNIP" = "FOLK- FAITH-"
+[harvest]
+"THANK THE FIELD HANDS" = "FOLK+ FAITH-"
+"THANK THE HEAVENS" = "FOLK- FAITH+"
+[spy]
+"TRUST THE SPY" = "ARMY+ GOLD-"
+"TRUST THE DUKE" = "ARMY- GOLD+"
+[cousin]
+"FIGHT FOR IT" = "ARMY- FOLK-"
+"BUY HIS GENERALS" = "ARMY+ GOLD-"
+[witch-cure]
+"DRINK IT" = "ARMY+ FOLK+ FAITH-"
+"TIP IT OUT" = "FOLK- FAITH+"
+[dragon-raise]
+"PAY THE DRAGON" = "ARMY+ GOLD-"
+"REFUSE" = "ARMY- GOLD+"
+[jester-seat]
+"A SEAT IT IS" = "ARMY- FOLK+ FAITH-"
+"A SHORT ROPE" = "ARMY+ FOLK-"
+[battle]
+"CHARGE" = "ARMY- FOLK-"
+"A DUEL, JUST US" = "ARMY+ FAITH+"
+[jubilee-dragon]
+"RULE ON, WITH IT" = "ARMY+ GOLD-"
+"RETIRE TO AN INN" = "GOLD- FOLK+"
+[jubilee]
+"RULE ON" = "ARMY+ GOLD+"
+"RETIRE TO AN INN" = "GOLD- FOLK+"

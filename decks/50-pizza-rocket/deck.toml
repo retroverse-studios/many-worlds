@@ -92,15 +92,15 @@ right = ["WAVE HIM PAST", "FAME-4 FUEL+3"]
 id = "race"
 art = "planet"
 text = "THE RINGS OF SATURN. HE CUTS INSIDE. THE PIZZA SLIDES IN ITS BOX."
-left = ["CUT INSIDE HIM", "FAME+4 HEAT-4"]
-right = ["SAVE THE PIZZA", "HEAT+3 FAME-3"]
+left = ["SAVE THE PIZZA", "HEAT+3 FAME-3"]
+right = ["CUT INSIDE HIM", "FAME+4 HEAT-4"]
 
 [[card]]
 id = "critic"
 art = "alien"
 text = "A FOOD CRITIC FLAGS YOU DOWN. HE HAS A STAR MAP AND AN APPETITE."
-left = ["FREE SAMPLE", "FAME+4 TIPS-3", "set:critic"]
-right = ["CUSTOMERS FIRST", "TIPS+3 FAME-3"]
+left = ["CUSTOMERS FIRST", "TIPS+3 FAME-3"]
+right = ["FREE SAMPLE", "FAME+4 TIPS-3", "set:critic"]
 
 [[card]]
 id = "critic-review"
@@ -114,15 +114,15 @@ right = ["WRITE BACK, ANGRILY", "HEAT+3 FAME-3"]
 id = "blackhole"
 art = "planet"
 text = "A BLACK HOLE DRIVE-THRU. FREE FUEL, IT SAYS. TIME MAY VARY."
-left = ["FILL HER UP", "FUEL+5 HEAT-4", "to:tuesday"]
-right = ["KEEP FLYING", "FUEL-3 HEAT+2"]
+left = ["KEEP FLYING", "FUEL-3 HEAT+2"]
+right = ["FILL HER UP", "FUEL+5 HEAT-4", "to:tuesday"]
 
 [[card]]
 id = "tuesday"
 art = "planet"
 text = "YOU COME OUT LAST TUESDAY. THE PIZZA HAS NOT BEEN ORDERED YET."
-left = ["WAIT BY THE PHONE", "TIPS+3 HEAT-4"]
-right = ["DELIVER IT EARLY", "FAME+4 TIPS-3"]
+left = ["DELIVER IT EARLY", "FAME+4 TIPS-3"]
+right = ["WAIT BY THE PHONE", "TIPS+3 HEAT-4"]
 
 [[card]]
 id = "pirates"
@@ -143,8 +143,8 @@ right = ["NO FIXED ADDRESS", "FAME+2 FUEL-3"]
 id = "wrongplanet"
 art = "planet"
 text = "THE ADDRESS SAYS NEPTUNE. THIS IS URANUS. EVERYONE IS LAUGHING."
-left = ["LAUGH TOO", "FAME+2 HEAT-4"]
-right = ["LEAVE AT ONCE", "FUEL-3 HEAT+2"]
+left = ["LEAVE AT ONCE", "FUEL-3 HEAT+2"]
+right = ["LAUGH TOO", "FAME+2 HEAT-4"]
 
 [[card]]
 id = "pineapple"

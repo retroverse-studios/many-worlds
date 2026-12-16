@@ -1,0 +1,67 @@
+# Which way a reader who cannot see the effects expects each bar to go, from the words alone.
+# Guessed on 2026-12-16 by a generative AI model shown only the cards, the answers and which bars
+# each answer moves. tools/sim.py plays a reader with these. Not used to build the cartridge.
+
+[order]
+"FULL THRUST" = "HEAT+ FUEL-"
+"CRUISE AND SAVE" = "HEAT- FUEL+"
+[hitchhiker]
+"WELCOME ABOARD" = "HEAT+ TIPS+"
+"NO RIDERS" = "TIPS- FAME-"
+[hiker-slice]
+"BILL HIM" = "HEAT- TIPS+"
+"LOOK AWAY" = "HEAT- FAME-"
+[asteroids]
+"THREAD THE NEEDLE" = "FUEL+ FAME+"
+"COAST ROUND SLOWLY" = "HEAT- FUEL- FAME-"
+[police]
+"BRIBE WITH A SLICE" = "TIPS- FAME+"
+"OUTRUN THEM" = "FUEL- FAME+"
+[bribe-back]
+"SLICES ALL ROUND" = "TIPS- FAME+"
+"ASK FOR AN ESCORT" = "HEAT+ FUEL-"
+[warmer]
+"PIZZA ON THE REACTOR" = "HEAT+ FUEL- FAME-"
+"HUG THE BOX" = "HEAT+ FAME+"
+[rival]
+"RACE HIM" = "FUEL- FAME+"
+"WAVE HIM PAST" = "FUEL+ FAME-"
+[race]
+"CUT INSIDE HIM" = "HEAT- FAME+"
+"SAVE THE PIZZA" = "HEAT+ FAME-"
+[critic]
+"FREE SAMPLE" = "TIPS- FAME+"
+"CUSTOMERS FIRST" = "TIPS+ FAME-"
+[critic-review]
+"PRINT IT ON THE BOX" = "TIPS- FAME+"
+"WRITE BACK, ANGRILY" = "HEAT- FAME-"
+[blackhole]
+"FILL HER UP" = "HEAT- FUEL+"
+"KEEP FLYING" = "HEAT+ FUEL-"
+[tuesday]
+"WAIT BY THE PHONE" = "HEAT- TIPS+"
+"DELIVER IT EARLY" = "TIPS+ FAME+"
+[pirates]
+"TRADE IT FOR FUEL" = "TIPS- FUEL+"
+"DEFEND THE BREAD" = "FUEL- FAME+"
+[bread-back]
+"SIGN THEM UP" = "TIPS+ FAME-"
+"NO FIXED ADDRESS" = "FUEL- FAME-"
+[wrongplanet]
+"LAUGH TOO" = "HEAT- FAME+"
+"LEAVE AT ONCE" = "HEAT+ FUEL-"
+[pineapple]
+"ADD PINEAPPLE" = "TIPS+ FAME-"
+"REFUSE ON PRINCIPLE" = "TIPS- FAME+"
+[boss]
+"IT IS A FUEL STOP" = "TIPS- FUEL+"
+"BLAME THE TRACKER" = "TIPS+ FAME-"
+[barge]
+"SELL ONE SLICE" = "HEAT- TIPS+"
+"IT IS SPOKEN FOR" = "TIPS- FAME+"
+[door-hiker]
+"STAY FOR DINNER" = "HEAT- TIPS+"
+"BOW AND LEAVE" = "TIPS- FAME+"
+[door]
+"ASK FOR A TIP" = "TIPS+ FAME-"
+"BOW AND LEAVE" = "TIPS- FAME+"

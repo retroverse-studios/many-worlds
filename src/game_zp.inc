@@ -1,8 +1,9 @@
 ; The game's variables, from the kit's ROOMZP. They fill it: 85 bytes.
-; Two more sit in the kit's multiply pointers, which nothing else uses in a
+; Three more sit in the kit's multiply pointers, which nothing else uses in a
 ; cartridge with KIT_NO_MULTIPLY: the game's scratch is their first bytes
 ; (game.inc), and these are their second.
 ending  = pSL+1                 ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
+tale    = pDL+1                 ; the byte this run was started from: the frame count when fire was pressed
 dopt    = pSH+1                 ; the title's display line: 2, 1 halves still to draw, 0 done
 
 ; The colour of every row of the screen, by zone. The kernel reads it.
@@ -57,7 +58,7 @@ sfxt    ds 1                    ; frames left of the step
 ; The story so far.
 seen    ds 4                    ; a bit a card: it has been shown this run
 flags   ds 1                    ; the deck's 8 flags
-lfsr    ds 1                    ; every answer so far, stirred into a byte. It picks the next card
+lfsr    ds 1                    ; the tale, and every answer so far, stirred into a byte. It picks the next card
 ; Drawing a card from the pool takes two passes over the deck, a card a piece.
 dq      ds 1                    ; 0 not drawing, 1 counting the cards that can be shown, 2 finding the one picked
 dc      ds 1                    ; the card the pass has reached

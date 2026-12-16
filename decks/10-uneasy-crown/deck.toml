@@ -46,8 +46,8 @@ right = ["SELL A FEW TITLES", "GOLD+2 ARMY-3"]
 id = "bishop"
 art = "faith"
 text = "THE BISHOP ASKS FOR A CATHEDRAL. A BIG ONE. HIS FACE ON IT."
-left = ["BUILD IT", "FAITH+4 GOLD-4"]
-right = ["A NICE SHED, PERHAPS", "FAITH-4 GOLD+1"]
+left = ["A NICE SHED, PERHAPS", "FAITH-4 GOLD+1"]
+right = ["BUILD IT", "FAITH+4 GOLD-4"]
 
 [[card]]
 id = "witch"
@@ -81,15 +81,15 @@ right = ["THE DUNGEON", "ARMY+1 FOLK-4"]
 id = "proposal"
 art = "court"
 text = "A RICH NEIGHBOUR OFFERS A ROYAL SPOUSE. THE PORTRAIT IS OF A HORSE."
-left = ["SAY YES", "GOLD+4 FAITH-3"]
-right = ["STAY SINGLE", "FOLK+1 GOLD-3"]
+left = ["STAY SINGLE", "FOLK+1 GOLD-3"]
+right = ["SAY YES", "GOLD+4 FAITH-3"]
 
 [[card]]
 id = "plague"
 art = "faith"
 text = "PLAGUE IN THE CITY. THE PRIESTS SAY PRAY. THE DOCTOR SAYS SOAP."
-left = ["PRAY HARDER", "FAITH+3 FOLK-4"]
-right = ["SOAP FOR ALL", "FOLK+3 GOLD-4 FAITH-1"]
+left = ["SOAP FOR ALL", "FOLK+3 GOLD-4 FAITH-1"]
+right = ["PRAY HARDER", "FAITH+3 FOLK-4"]
 
 [[card]]
 id = "joust"
@@ -116,15 +116,15 @@ right = ["THANK THE HEAVENS", "FAITH+3 FOLK-3"]
 id = "spy"
 art = "court"
 text = "YOUR SPY SAYS THE DUKE IS PLOTTING. THE DUKE SAYS THE SPY IS."
-left = ["TRUST THE SPY", "ARMY+2 GOLD-3"]
-right = ["TRUST THE DUKE", "GOLD+3 ARMY-4"]
+left = ["TRUST THE DUKE", "GOLD+3 ARMY-4"]
+right = ["TRUST THE SPY", "ARMY+2 GOLD-3"]
 
 [[card]]
 id = "cousin"
 art = "war"
 text = "YOUR COUSIN HAS AN ARMY, A CLAIM AND A VERY SNEERING LETTER."
-left = ["FIGHT FOR IT", "ARMY+1 FOLK-3", "to:battle"]
-right = ["BUY HIS GENERALS", "GOLD-4 ARMY+3"]
+left = ["BUY HIS GENERALS", "GOLD-4 ARMY+3"]
+right = ["FIGHT FOR IT", "ARMY+1 FOLK-3", "to:battle"]
 
 # ---- cards that only turn up because of something you did
 [[card]]
@@ -156,8 +156,8 @@ right = ["A SHORT ROPE", "FOLK-4 ARMY+2"]
 id = "battle"
 art = "war"
 text = "SUNRISE. YOUR COUSIN'S ARMY IS LARGER THAN HIS LETTER SAID."
-left = ["CHARGE", "ARMY-4 FOLK+2"]
-right = ["A DUEL, JUST US", "ARMY+2 FAITH-3"]
+left = ["A DUEL, JUST US", "ARMY+2 FAITH-3"]
+right = ["CHARGE", "ARMY-4 FOLK+2"]
 
 [[card]]
 id = "jubilee-dragon"

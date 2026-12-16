@@ -1,0 +1,70 @@
+# Which way a reader who cannot see the effects expects each bar to go, from the words alone.
+# Guessed on 2026-12-16 by a generative AI model shown only the cards, the answers and which bars
+# each answer moves. tools/sim.py plays a reader with these. Not used to build the cartridge.
+
+[dayone]
+"PAY FOR PARKING" = "BOSS+ CASH-"
+"PARK IN HIS SPOT" = "BOSS- GOONS+"
+[rival]
+"SELL SECRETS" = "BOSS- CASH+"
+"STAY LOYAL" = "BOSS+ CASH-"
+[hero]
+"LOOSEN THEM" = "GOONS- DOOM-"
+"TIGHTEN THEM" = "BOSS+ GOONS+"
+[vents]
+"BLAME THE SHARKS" = "BOSS+ GOONS-"
+"CONFESS" = "BOSS- GOONS+"
+[hero-back]
+"SLIP HIM THE FUSE" = "GOONS- DOOM-"
+"SOUND THE ALARM" = "BOSS+ GOONS+ DOOM+"
+[coffee]
+"BREW IT ANYWAY" = "GOONS- DOOM+"
+"BUY HIM A LATTE" = "BOSS+ CASH-"
+[party]
+"BRING CAKE" = "CASH- GOONS+"
+"BRING A SPEECH" = "BOSS+ GOONS-"
+[rival-back]
+"SELL THE BLUEPRINTS" = "BOSS- CASH+ DOOM-"
+"REPORT HIM" = "BOSS+ CASH-"
+[mother]
+"PLAY ALONG" = "BOSS+ DOOM-"
+"SHOW HER THE RAY" = "BOSS- DOOM+"
+[union]
+"JOIN THE MARCH" = "BOSS- GOONS+"
+"TELL THE BOSS" = "BOSS+ GOONS-"
+[sharks]
+"BUY GOOD FISH" = "CASH- GOONS+"
+"SKIP IT" = "CASH+ GOONS-"
+[monologue]
+"APPLAUD" = "BOSS+ DOOM-"
+"CHECK YOUR PHONE" = "BOSS- GOONS+"
+[budget]
+"IT WAS ME" = "CASH- GOONS+"
+"FORGE A RECEIPT" = "BOSS+ CASH+"
+[review]
+"ASK FOR A RAISE" = "BOSS- CASH+"
+"ASK FOR THE CAT" = "BOSS- GOONS+"
+[uniforms]
+"ORDER AGAIN" = "CASH- GOONS+"
+"PINK IS FIERCE" = "CASH+ GOONS-"
+[ray]
+"GUESS" = "BOSS- DOOM+"
+"READ IT PROPERLY" = "BOSS- DOOM+"
+[union-strike]
+"CALL THE STRIKE" = "BOSS- GOONS+ DOOM-"
+"OFFER BISCUITS" = "BOSS+ CASH- GOONS-"
+[cat-keys]
+"MOVE THE CAT" = "GOONS- DOOM+"
+"LET IT SLEEP" = "BOSS- GOONS+ DOOM-"
+[button]
+"PRESS IT" = "GOONS- DOOM+"
+"DUST IT" = "BOSS+ DOOM-"
+[ransom]
+"ONE BILLION, PLEASE" = "BOSS+ CASH+ DOOM+"
+"TAKE A MESSAGE" = "BOSS+ CASH-"
+[countdown-cat]
+"LET THE CAT DECIDE" = "BOSS- GOONS+"
+"TAKE THE JOB" = "BOSS+ GOONS-"
+[countdown]
+"TAKE THE JOB" = "BOSS+ GOONS+"
+"PULL THE PLUG" = "GOONS+ DOOM-"

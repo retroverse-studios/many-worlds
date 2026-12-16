@@ -22,8 +22,9 @@
 ; either leads to a card it names, or draws one from the pool: of the cards
 ; not yet shown whose flag (if they need one) is as they need it, the one
 ; picked by `lfsr`, a byte that every answer so far has been stirred into.
-; So the same answers tell the same story, and one different answer sends
-; the rest another way. After `left` draws comes the finale.
+; The byte starts as the run's `tale`, the frame count when fire was pressed.
+; So each run is another tale; within one, the same answers tell the same
+; story, and one different answer sends the rest another way. After `left` draws comes the finale.
 ; tools/deck.py has the same rules in Python (class Run), and the layout of
 ; a deck's data.
 
@@ -148,8 +149,11 @@ LoadPic cmp curpic
         sta dpic
 .same   rts
 
-; StartDeck: a new run of the deck on show.
+; NewTale: a run of the deck on show, from a byte no player can choose: the
+; frame count, as fire is pressed. StartDeck: the same tale from its start.
         SUBROUTINE
+NewTale lda frame
+        sta tale
 StartDeck
         jsr GetStart
         lda #0
@@ -159,8 +163,7 @@ StartDeck
 .c      sta seen,x
         dex
         bpl .c
-        lda page                ; each deck stirs from a start of its own
-        eor #$A5
+        lda tale
         sta lfsr
         lda #$FF
         sta curpic
@@ -274,9 +277,9 @@ Input   lda btnNew
 .nosel  lda state
         beq Browse
         lda btnNew
-        lsr                     ; RESET: the deck again from its first card
+        lsr                     ; RESET: the same tale again from its first card
         bcc .norst
-.again  jmp StartDeck
+        jmp StartDeck
 .norst  lda dq                  ; nothing more until the card is all there
         ora dpic
         bne .out
@@ -306,7 +309,8 @@ Input   lda btnNew
         jsr Play
         jmp Recolour
 .end    lda btnNew
-        bmi .again
+        bpl .out                ; fire on an ending: another tale
+        jmp NewTale
 .out    rts
 
         SUBROUTINE
@@ -323,7 +327,7 @@ Browse  lda btnNew
         bpl .out
         lda page                ; fire on the title turns to the first deck
         beq .next
-        jmp StartDeck
+        jmp NewTale
 .next   ldx page
         inx
         cpx #NPAGES

@@ -1,10 +1,4 @@
 # Landfill 1983: you are a game cartridge that nobody is buying.
-#
-# The order of the cards matters here. A draw starts somewhere in the file and
-# takes the next pool card after that spot, so a card that follows a run of
-# cards outside the pool turns up far more often. That is why the two story
-# scenes sit between pool cards, and why a card that needs a flag sits right
-# under the card that sets it.
 title = "LANDFILL 1983"
 blurb = "1982. YOU ARE A GAME CARTRIDGE. NOBODY BUYS."
 stats = ["HYPE", "PRICE", "FANS", "BUGS"]
@@ -46,8 +40,8 @@ right = ["QUIET DIGNITY", "HYPE-3 FANS+2"]
 id = "review"
 art = "stick"
 text = "A REVIEWER PLUGS YOU IN. HE FINDS THE PIT YOU KEEP FALLING INTO."
-left = ["CALL IT A FEATURE", "BUGS+2 HYPE+2 FANS-3", "set:lied"]
-right = ["QUIETLY FIX IT", "BUGS-4 HYPE-2"]
+left = ["QUIETLY FIX IT", "BUGS-4 HYPE-2"]
+right = ["CALL IT A FEATURE", "BUGS+2 HYPE+2 FANS-3", "set:lied"]
 
 [[card]]
 id = "review-back"
@@ -69,8 +63,8 @@ id = "sequel-out"
 needs = "rushed"
 art = "tv"
 text = "THE SEQUEL YOU RUSHED IS OUT. IT CRASHES IF THE HERO TURNS LEFT."
-left = ["SELL IT AS HARD MODE", "HYPE+3 BUGS+3 FANS-2"]
-right = ["RECALL THE LOT", "BUGS-3 PRICE-3 HYPE-1"]
+left = ["RECALL THE LOT", "BUGS-3 PRICE-3 HYPE-1"]
+right = ["SELL IT AS HARD MODE", "HYPE+3 BUGS+3 FANS-2"]
 
 [[card]]
 id = "advert"
@@ -107,8 +101,8 @@ id = "kid-back"
 needs = "kid"
 art = "stick"
 text = "THE KID YOU WERE HONEST WITH IS SAVING UP. HE HAS FOUR DOLLARS."
-left = ["WAIT FOR HIM", "FANS+3 PRICE-4"]
-right = ["39 IS 39", "PRICE+3 FANS-3"]
+left = ["39 IS 39", "PRICE+3 FANS-3"]
+right = ["WAIT FOR HIM", "FANS+3 PRICE-4"]
 
 [[card]]
 id = "sticker"
@@ -122,8 +116,8 @@ right = ["MARK ME DOWN", "PRICE-4 FANS+3"]
 id = "desert"
 art = "cover"
 text = "THE DESERT. A VERY LARGE HOLE. A MAN WITH CEMENT IS WHISTLING."
-left = ["PLAY DEAD", "HYPE-3 PRICE+2", "to:dig"]
-right = ["BECOME A LEGEND", "HYPE+3 FANS-2", "to:dig"]
+left = ["BECOME A LEGEND", "HYPE+3 FANS-2", "to:dig"]
+right = ["PLAY DEAD", "HYPE-3 PRICE+2", "to:dig"]
 
 [[card]]
 id = "dig"

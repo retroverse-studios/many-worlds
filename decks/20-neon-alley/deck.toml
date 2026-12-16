@@ -99,8 +99,8 @@ right = ["KEEP EATING", "GRID+3 DATA-3"]
 id = "rent"
 art = "chip"
 text = "RENT IS DUE. YOUR LANDLORD IS AN ALGORITHM. NO MERCY."
-left = ["PAY UP", "CASH-4 GRID+2"]
-right = ["HACK THE LEDGER", "CASH+3 DATA-2 GRID-3"]
+left = ["HACK THE LEDGER", "CASH+3 DATA-2 GRID-3"]
+right = ["PAY UP", "CASH-4 GRID+2"]
 
 [[card]]
 id = "heist"
@@ -120,16 +120,16 @@ right = ["UNPLUG THE LEADER", "GRID+3 CREW-4"]
 id = "cop"
 art = "street"
 text = "A COP OFFERS PROTECTION. HIS BADGE IS A STICKER. HIS GUN IS NOT."
-left = ["PAY HIM", "CASH-4 GRID+3"]
-right = ["PEEL THE STICKER", "CREW+3 GRID-3 DATA+1"]
+left = ["PEEL THE STICKER", "CREW+3 GRID-3 DATA+1"]
+right = ["PAY HIM", "CASH-4 GRID+3"]
 
 # ---- the story's own cards: reached only by an answer that leads to them
 [[card]]
 id = "fridge"
 art = "ai"
 text = "THE AI LIVES IN YOUR FRIDGE NOW. IT HAS IDEAS ABOUT THE MARKET."
-left = ["JUST CHILL THE MILK", "DATA-4 GRID+3"]
-right = ["INVEST", "CASH+4 GRID-3 DATA+1"]
+left = ["INVEST", "CASH+4 GRID-3 DATA+1"]
+right = ["JUST CHILL THE MILK", "DATA-4 GRID+3"]
 
 [[card]]
 id = "vault"

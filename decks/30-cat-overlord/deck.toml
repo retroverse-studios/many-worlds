@@ -29,12 +29,6 @@ win = [
   "THE MICE PAY IN CHEESE. THE STAFF PAY IN TUNA. YOU RULE BOTH.",
 ]
 
-# A draw starts somewhere in the file and takes the first card after that
-# point that can be shown. So the order below is on purpose. A card that
-# needs a flag sits where it catches the most draws once its flag is set:
-# just after the opening, or after cards that are out of the pool. Moved
-# to the end of the file they turned up in about 1 run in 20.
-
 # ---- the opening
 [[card]]
 id = "dawn"
@@ -50,8 +44,8 @@ id = "baby-crawl"
 needs = "baby"
 art = "human"
 text = "THE SMALL HUMAN YOU GUARDED CAN CRAWL. IT WANTS YOUR TAIL."
-left = ["LEND THE TAIL", "STAFF+3 SMUG-4"]
-right = ["GO UP THE CURTAINS", "CLAWS+3 STAFF-3"]
+left = ["GO UP THE CURTAINS", "CLAWS+3 STAFF-3"]
+right = ["LEND THE TAIL", "STAFF+3 SMUG-4"]
 
 [[card]]
 id = "mice-trap"
@@ -88,16 +82,16 @@ id = "vase-back"
 needs = "vase"
 art = "vase"
 text = "THE VASE YOU PUSHED IS BACK. GLUED. ON A HIGHER SHELF."
-left = ["CLIMB. PUSH.", "CLAWS+2 SMUG+2 STAFF-4"]
-right = ["ADMIRE THE GLUE", "STAFF+2 SMUG-4"]
+left = ["ADMIRE THE GLUE", "STAFF+2 SMUG-4"]
+right = ["CLIMB. PUSH.", "CLAWS+2 SMUG+2 STAFF-4"]
 
 [[card]]
 id = "dog-back"
 needs = "dog"
 art = "cover"
 text = "THE DOG YOU ALLOWED IS BACK. IT IS ASLEEP IN YOUR BED."
-left = ["USE IT AS A PILLOW", "SMUG+3 CLAWS-4"]
-right = ["RECLAIM THE BED", "CLAWS+3 STAFF-3"]
+left = ["RECLAIM THE BED", "CLAWS+3 STAFF-3"]
+right = ["USE IT AS A PILLOW", "SMUG+3 CLAWS-4"]
 
 [[card]]
 id = "dog"
@@ -124,8 +118,8 @@ right = ["SHRED THE BOX", "CLAWS+4 STAFF-2"]
 id = "vet"
 art = "human"
 text = "THE CARRIER IS OUT. THE STAFF ARE USING THE NICE VOICE."
-left = ["HIDE IN THE WALL", "SMUG+3 SNACK-3 STAFF-2"]
-right = ["GO WITH DIGNITY", "STAFF+3 SMUG-3", "to:vet-table"]
+left = ["GO WITH DIGNITY", "STAFF+3 SMUG-3", "to:vet-table"]
+right = ["HIDE IN THE WALL", "SMUG+3 SNACK-3 STAFF-2"]
 
 # reached only by going with dignity
 [[card]]

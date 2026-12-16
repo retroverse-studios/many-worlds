@@ -1,10 +1,4 @@
 # Doom Inc Intern: your first week at a supervillain's volcano lair.
-#
-# The order of the cards matters. A draw starts at some card and takes the first
-# one after it that can be shown, so a card that follows cards which cannot be
-# drawn (the opening, a led-to card, the finale, a card whose flag is not set)
-# turns up more often. The four cards that bring a choice back are spread through
-# the pool for that reason, not kept in a block at the end.
 title = "DOOM INC INTERN"
 blurb = "YOUR BOSS IS A VILLAIN. THE COFFEE IS FREE."
 stats = ["BOSS", "CASH", "GOONS", "DOOM"]
@@ -80,8 +74,8 @@ right = ["SOUND THE ALARM", "BOSS+3 DOOM+2 GOONS-2"]
 id = "coffee"
 art = "coffee"
 text = "THE BOSS WANTS COFFEE. THE MACHINE IS ALSO A PROTOTYPE BOMB."
-left = ["BREW IT ANYWAY", "DOOM+4 GOONS-3"]
-right = ["BUY HIM A LATTE", "CASH-4 BOSS+3"]
+left = ["BUY HIM A LATTE", "CASH-4 BOSS+3"]
+right = ["BREW IT ANYWAY", "DOOM+4 GOONS-3"]
 
 [[card]]
 id = "party"
@@ -109,8 +103,8 @@ right = ["SHOW HER THE RAY", "BOSS-4 DOOM+3"]
 id = "union"
 art = "cover"
 text = "THE GOONS WANT A UNION. AND DENTAL. THEY HAVE MADE SIGNS."
-left = ["JOIN THE MARCH", "GOONS+4 BOSS-4", "set:union"]
-right = ["TELL THE BOSS", "BOSS+3 GOONS-4"]
+left = ["TELL THE BOSS", "BOSS+3 GOONS-4"]
+right = ["JOIN THE MARCH", "GOONS+4 BOSS-4", "set:union"]
 
 [[card]]
 id = "sharks"
@@ -144,15 +138,15 @@ right = ["ASK FOR THE CAT", "BOSS-2 GOONS+3", "set:cat"]
 id = "uniforms"
 art = "cover"
 text = "THE NEW GOON UNIFORMS ARE HERE. ALL SIZE SMALL. ALL PINK."
-left = ["ORDER AGAIN", "CASH-4 GOONS+3"]
-right = ["PINK IS FIERCE", "GOONS-4 CASH+3"]
+left = ["PINK IS FIERCE", "GOONS-4 CASH+3"]
+right = ["ORDER AGAIN", "CASH-4 GOONS+3"]
 
 [[card]]
 id = "ray"
 art = "ray"
 text = "THE DEATH RAY IS AIMED AT THE MOON. THE MANUAL IS IN SWEDISH."
-left = ["GUESS", "DOOM+4 BOSS-2"]
-right = ["READ IT PROPERLY", "DOOM-3 BOSS+3"]
+left = ["READ IT PROPERLY", "DOOM-3 BOSS+3"]
+right = ["GUESS", "DOOM+4 BOSS-2"]
 
 [[card]]
 id = "union-strike"
@@ -181,8 +175,8 @@ right = ["DUST IT", "DOOM-3 BOSS+2"]
 id = "ransom"
 art = "ray"
 text = "THE WORLD'S LEADERS RING TO ASK THE RANSOM. THE BOSS IS AT LUNCH."
-left = ["ONE BILLION, PLEASE", "CASH+5 DOOM+2 BOSS-3"]
-right = ["TAKE A MESSAGE", "BOSS+3 CASH-3"]
+left = ["TAKE A MESSAGE", "BOSS+3 CASH-3"]
+right = ["ONE BILLION, PLEASE", "CASH+5 DOOM+2 BOSS-3"]
 
 # ---- the finale: the first is for runs that asked for the cat
 [[card]]

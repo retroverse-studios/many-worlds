@@ -1,0 +1,67 @@
+# Which way a reader who cannot see the effects expects each bar to go, from the words alone.
+# Guessed on 2026-12-16 by a generative AI model shown only the cards, the answers and which bars
+# each answer moves. tools/sim.py plays a reader with these. Not used to build the cartridge.
+
+[fixer]
+"PASS" = "CASH+ DATA-"
+"BUY IT" = "GRID+ CASH-"
+[megacorp]
+"SPIT ON IT" = "GRID- CREW+"
+"SIGN" = "CASH+ CREW- DATA+"
+[riot]
+"ARM THE GANGS" = "GRID- CREW+"
+"GIVE NAMES" = "GRID+ CREW-"
+[doc]
+"WALK AWAY" = "CREW+ DATA-"
+"JACK IT IN" = "CASH- DATA+"
+[kid]
+"HIRE THE KID" = "CASH- CREW+ DATA+"
+"REPORT THE KID" = "GRID+ CREW- DATA-"
+[ai]
+"DENY" = "GRID+ DATA-"
+"OPEN IT" = "GRID- DATA+"
+[blackout]
+"LIGHT CANDLES" = "GRID- CREW+"
+"SPLICE IN" = "GRID+ CREW+ DATA+"
+[drone]
+"OPEN IT" = "CREW- DATA+"
+"SELL IT SEALED" = "CASH+ DATA-"
+[noodles]
+"EXPOSE HIM" = "GRID- CREW+ DATA+"
+"KEEP EATING" = "GRID+ DATA-"
+[rent]
+"PAY UP" = "GRID+ CASH-"
+"HACK THE LEDGER" = "GRID- CASH+ DATA+"
+[heist]
+"TOO RISKY" = "CREW- DATA-"
+"WE GO" = "GRID- CREW+"
+[vending]
+"PLUG THEM ALL IN" = "GRID- CASH+"
+"UNPLUG THE LEADER" = "GRID+ CREW-"
+[cop]
+"PAY HIM" = "GRID+ CASH-"
+"PEEL THE STICKER" = "GRID- CREW+ DATA+"
+[fridge]
+"JUST CHILL THE MILK" = "GRID+ DATA-"
+"INVEST" = "GRID- CASH+ DATA+"
+[vault]
+"TAKE THE SERVER" = "GRID- DATA+"
+"ROB THE GUARD" = "CASH+ CREW-"
+[gang-back]
+"FUND THE DENTIST" = "CASH- CREW+"
+"TAKE THE GUNS BACK" = "GRID+ CREW-"
+[ware-update]
+"INSTALL NOW" = "CREW- DATA+"
+"REMIND ME LATER" = "GRID+ DATA-"
+[kid-back]
+"DRAW THE SALARY" = "CASH+ CREW-"
+"LEAK THE PAYROLL" = "GRID- CREW+ DATA+"
+[corp-back]
+"DO THE JOB" = "CASH+ CREW-"
+"LOSE THE MEMO" = "GRID- CREW+"
+[dawn-ai]
+"SIGN THE BID" = "CASH+ CREW-"
+"UPLOAD YOURSELF" = "CREW- DATA+"
+[dawn]
+"STAY AND FIGHT" = "CASH- CREW+"
+"UPLOAD YOURSELF" = "CREW- DATA+"

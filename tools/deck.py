@@ -342,15 +342,16 @@ def lfsr_step(v, sel):
 
 
 class Run:
-    """One run of a deck, by the cartridge's rules. `page` is the deck's place on the carousel."""
+    """One run of a deck, by the cartridge's rules. `tale` is the byte it starts from, 0 to 255:
+    the cartridge takes its frame count when fire is pressed. Same tale, same answers, same run."""
 
-    def __init__(self, deck, page):
+    def __init__(self, deck, tale):
         self.d = deck
         self.stats = list(deck["start"])
         self.flags = 0
         self.seen = set()
         self.drawn = 0
-        self.lfsr = page ^ 0xA5
+        self.lfsr = tale
         self.ending = None
         self.enter(0)
 
@@ -396,12 +397,12 @@ class Run:
             self.enter(self.gate(a["next"]))
 
 
-def explore(deck, page, runs=3000, seed=2600):
+def explore(deck, runs=3000, seed=2600):
     """Play many runs with a coin. Returns (cards never shown, runs that never ended)."""
     rnd = random.Random(seed)
     shown, stuck = set(), 0
     for _ in range(runs):
-        r = Run(deck, page)
+        r = Run(deck, rnd.randrange(256))
         for _ in range(100):
             shown.add(r.card)
             r.answer(rnd.choice(("left", "right")))
@@ -526,9 +527,9 @@ def deck_files():
     return sorted(f for f in glob.glob(os.path.join(ROOT, "decks", "*", "deck.toml")))
 
 
-def checked(deck, page):
+def checked(deck):
     """Stop if the deck has a card no run reaches, or a run that never ends."""
-    lost, stuck = explore(deck, page)
+    lost, stuck = explore(deck)
     if stuck:
         raise DeckError(f"{deck['folder']}: {stuck} of 3000 runs went round for ever. Some card leads back to itself")
     if lost:
@@ -543,8 +544,8 @@ def load_all():
     decks = [load_deck(f, i + 1, len(files)) for i, f in enumerate(files)]
     if TOO_LONG:
         raise DeckError("\n            ".join(TOO_LONG))
-    for i, d in enumerate(decks):
-        checked(d, i + 1)
+    for d in decks:
+        checked(d)
     return title, decks
 
 
@@ -566,7 +567,7 @@ def main(argv):
             d = load_deck(argv[2])
             if TOO_LONG:
                 raise DeckError("\n            ".join(TOO_LONG))
-            checked(d, 1)
+            checked(d)
             print(describe(d))
             return
         title, decks = load_all()

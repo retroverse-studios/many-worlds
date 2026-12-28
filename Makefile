@@ -57,7 +57,9 @@ box:
 extras:
 	$(PY) tools/extras.py
 
+# The decks must be the edition the report page knows them by: tools/report.py.
 release: $(ROM)
+	$(PY) tools/report.py check
 	@mkdir -p downloads
 	cp $(ROM) downloads/$(NAME).bin
 

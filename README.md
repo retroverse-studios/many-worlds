@@ -81,6 +81,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 | `tools/art.py`, `palette.py` | Pictures: check them, convert a painting, draw a contact sheet |
 | `tools/paint.py` | Draws this cartridge's own pictures from shapes typed as text |
 | `tools/sim.py` | Plays the decks to see if they are fair |
+| `tools/report.py` | What the link of a run's report holds, for its [report page](https://reports.retroverse.studio/many-worlds/samples.html), and the edition of the decks. The cartridge does not make the link yet |
 | `tools/shots.py` | Screenshots for the landing page |
 | `tools/extras.py` | The things to print: box, labels, posters, manual and hint book |
 | `tests/test_game.py` | The test described above |

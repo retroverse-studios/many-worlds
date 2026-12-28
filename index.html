@@ -132,6 +132,7 @@ section { padding: 4.5rem 0; }
 .facts li { border-top: 4px solid var(--ink); padding-top: .6rem; }
 .facts b { display: block; font: 400 1.5rem/1.05 var(--display); text-transform: uppercase; margin-bottom: .3rem; }
 
+.two > * { min-width: 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 table { border-collapse: collapse; margin: 1.2rem 0; }
 th, td { text-align: left; padding: .5rem 1.2rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -327,7 +328,7 @@ footer p { max-width: 52rem; }
     <li><b>24 letters a line</b>A question has about 60 characters to say what it has to say. All 145 cards were written to fit.</li>
     <li><b>No processor in the cartridge</b>The console's own 6507 does all of it. The cartridge is 128K of memory and nothing else.</li>
     <li><b>One byte tells the tale</b>It starts from the moment you press fire. Every answer is stirred into it with a shift register, the trick that made Pitfall!'s jungle, and it picks your next card.</li>
-    <li><b>Checked, card for card</b>A test plays two runs of every world on a model of the 6507 and compares every card, word, bar and colour with the rules. All 3,539 frames are 262 lines.</li>
+    <li><b>Checked, card for card</b>A test plays two runs of every world on a model of the 6507 and compares every card, word, bar and colour with the rules, and the code at the end of each. All 5,393 frames are 262 lines.</li>
   </ul>
   <p class="small" style="margin-top:2rem">Played in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. <a href="https://github.com/retroverse-studios/many-worlds/blob/main/docs/how-it-works.md">How it works</a> has the measurements.</p>
 </section>
@@ -347,6 +348,7 @@ footer p { max-width: 52rem; }
         <tr><td>Fire</td><td>Play it</td><td>Commit the answer</td></tr>
         <tr><td>RESET</td><td>The title</td><td>The same tale again</td></tr>
         <tr><td>SELECT</td><td></td><td>Leave, back to the worlds</td></tr>
+        <tr><td>Right, at an ending</td><td></td><td>Your tale, on your phone</td></tr>
       </table>
       <p><a href="manual.html">The manual</a> has the rest.</p>
     </div>
@@ -366,6 +368,21 @@ text = "THE WITCH YOU SPARED IS BACK."</pre>
       <p><a href="https://github.com/retroverse-studios/many-worlds/blob/main/docs/adding-a-deck.md">How to add a deck.</a></p>
       <p>No wish to build anything? <a href="https://github.com/retroverse-studios/many-worlds/issues/new?template=suggest-a-world.yml">Suggest a world</a>: a name, four bars and three cards are enough to start one.</p>
     </div>
+  </div>
+</section>
+
+<section id="tale" style="border-top:1px solid var(--line)">
+  <p class="over">New in this build!</p>
+  <h2>Take your tale home</h2>
+  <div class="two">
+    <div>
+      <p>The run is over. Push the joystick right, and the screen fills with a code. Point your phone at it.</p>
+      <p>Your whole tale opens as a booklet: every card you met, what you said, how the four bars moved, and how it all went wrong. Name it. Print it. Keep it with your others, or send somebody the link and let them see what you did to that kingdom.</p>
+      <p>One button shows what the other answers would have done. Press it when you are ready to know.</p>
+      <p>Nothing about you is in the code, and what you save stays in your own browser.</p>
+      <p><a class="btn" href="https://reports.retroverse.studio/many-worlds/samples.html">See a tale</a></p>
+    </div>
+    <figure style="margin:0"><img src="assets/code.png" width="800" height="618" alt="The real screen: a black QR code on white" loading="lazy" style="width:100%;image-rendering:pixelated"><figcaption class="small">The real screen. This one works: it is a tale of Cat Overlord in which the answer was always left.</figcaption></figure>
   </div>
 </section>
 

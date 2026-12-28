@@ -202,3 +202,28 @@ SvPut   pha
         pla
         sta (wp),y
         jmp SvBack
+
+; ---------------------------------------------------------------- the code for a phone (qr.inc)
+; QrPut: byte A to the code's RAM, at wp and Y. QrTurn: turn over the dots
+; qmask of its byte X. QrShow: to the copy of its kernel. Peek: the byte at
+; sptr and Y in slice dslice.
+        SUBROUTINE
+QrPut   ldx #RAM_QR
+        stx $3E
+        sta (wp),y
+        jmp SvBack
+QrTurn  lda #RAM_QR
+        sta $3E
+        lda $F000,x
+        eor qmask
+        sta $F000+WOFF,x
+        jmp SvBack
+QrShow  lda #RAM_QR
+        sta $3E
+        jmp $F100               ; QrKern's copy
+Peek    ldx dslice
+        stx $3F
+        lda (sptr),y
+        ldx curslice
+        stx $3F
+        rts

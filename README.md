@@ -12,7 +12,7 @@ The painting is how it feels. The screen is how it looks.
 
 ![A card from Cat Overlord](assets/card-cat-overlord.png) ![A card from Doom Inc Intern](assets/card-doom-inc.png)
 
-**Status, 2026-12-16: build 0.4.1, an early release.** The engine and six decks of 23 to 25 cards. New in this build: a run starts from the moment fire is pressed, so no two are alike; the last cards of a run move the bars further, and further still at difficulty A; 18 new cards that an earlier answer brings back; and clearer answers. Every check below passes. Build 0.4.1 starts in scanlines, which do not flicker; up or down on the title gives the solid picture. Michael has played build 0.4, and played build 0.3 in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. The balance will change as it is played more.
+**Status, 2026-12-28: build 0.5, an early release.** The engine and six decks of 23 to 25 cards. New in this build: at an ending, push right and the cartridge draws a code. Point a phone at it, and [your tale opens as a booklet](https://reports.retroverse.studio/many-worlds/samples.html). The decks are the same as in 0.4. New in 0.4: a run starts from the moment fire is pressed, so no two are alike; the last cards of a run move the bars further, and further still at difficulty A; 18 new cards that an earlier answer brings back; and clearer answers. Every check below passes. Build 0.4.1 starts in scanlines, which do not flicker; up or down on the title gives the solid picture. Michael has played build 0.4, and played build 0.3 in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge. The balance will change as it is played more.
 
 ## The decks
 
@@ -50,7 +50,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 
 `make test` runs these.
 
-- **The game against its rules.** The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: which card the cartridge chose, the words on screen, the picture dot for dot, each stat's icon, name, bar and colour, the flags, the ending. One run of each is at difficulty A. Every frame is 262 lines and no read or write strays (`tests/test_game.py`).
+- **The game against its rules.** The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: which card the cartridge chose, the words on screen, the picture dot for dot, each stat's icon, name, bar and colour, the flags, the ending, and the code for a phone, square for square. One run of each is at difficulty A. Every frame is 262 lines and no read or write strays (`tests/test_game.py`).
 - **Both pictures.** `make test-display`, which needs Node, compares the scanline picture with the solid one on the emulator's screen, dot for dot (`tests/test_display.py`).
 - **The decks.** Every line fits the screen, and in 3,000 runs of each deck every card is shown and every run ends (`tools/deck.py`).
 - **Fairness.** Each deck played thousands of times by players of several kinds. A coin wins 13% to 23% of runs, depending on the deck. Pushing one way at every card never does better than the coin. A simulated player who goes by the words wins 88% to 97%, and 68% to 83% at difficulty A (`tools/sim.py`).
@@ -73,6 +73,7 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 |---|---|
 | `src/game.inc` | The game: the carousel, a card, the draw, the flags, an ending, the drawing, the sound |
 | `src/cart_fixed.inc` | The kernel with a colour for every row, and the copies between a deck's slice and the picture |
+| `src/qr.inc`, `src/qr_zp.inc` | The code for a phone, and its variables |
 | `src/main.asm` | The cartridge's slices |
 | `decks/` | One folder a deck: `deck.toml` and `art/*.png` |
 | `title/` | The title page's words and picture |
@@ -81,7 +82,8 @@ To see the landing page on your own computer, run `python3 -m http.server` in th
 | `tools/art.py`, `palette.py` | Pictures: check them, convert a painting, draw a contact sheet |
 | `tools/paint.py` | Draws this cartridge's own pictures from shapes typed as text |
 | `tools/sim.py` | Plays the decks to see if they are fair |
-| `tools/report.py` | What the link of a run's report holds, for its [report page](https://reports.retroverse.studio/many-worlds/samples.html), and the edition of the decks. The cartridge does not make the link yet |
+| `tools/report.py` | What the link of a run's report holds, for its [report page](https://reports.retroverse.studio/many-worlds/samples.html), and the edition of the decks |
+| `tools/qr.py` | The code that carries the link, and the tables the cartridge makes it with |
 | `tools/shots.py` | Screenshots for the landing page |
 | `tools/extras.py` | The things to print: box, labels, posters, manual and hint book |
 | `tests/test_game.py` | The test described above |

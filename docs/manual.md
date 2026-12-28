@@ -10,6 +10,7 @@ A SwipeVerse cartridge for the Atari 2600. One cartridge, six small worlds. Each
 | Fire | Play the world on show | Commit the answer you picked |
 | RESET | Back to the title | The same tale again from its first card |
 | SELECT | | Leave the run, back to choosing a world |
+| Joystick right, once the run has ended | | Your tale, as a code for your phone |
 | Joystick up, down | On the title: the picture in scanlines or solid | |
 
 The left difficulty switch sets the stakes: see [The stakes](#the-stakes). It counts from the next time a run starts. The right difficulty switch and the colour switch do nothing.
@@ -69,6 +70,16 @@ So the first half of a run is the time to get your bars near the middle.
 - **You reach the end of the story.** Each world has three good endings. One of them needs something you did earlier.
 
 Fire plays the world again as a new tale. RESET plays the same tale again. SELECT goes back to choose another.
+
+## Your tale on your phone
+
+When a run has ended, push the joystick right. The screen fills with a square code. Point a phone's camera at it and open the link it offers.
+
+The page plays your run again and tells it as a booklet: every card you met, what you answered, how the four bars moved, and how it ended. A button shows what the other answers would have done. You can name the tale, print it, and keep it in a list with your others. Here is [a tale played by a program](https://reports.retroverse.studio/many-worlds/samples.html).
+
+The code holds the world, the tale's number, the difficulty and your answers. There is nothing about you in it, and what you save stays in your phone's browser.
+
+Fire, or the joystick, brings the ending back. RESET and SELECT do what they do at an ending. If the phone will not read the code, stand back until the whole white square is in its picture, or turn the television's brightness down.
 
 ## Scanlines or solid
 

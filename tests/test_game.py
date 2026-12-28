@@ -11,7 +11,8 @@ The coin plays with the picture solid and the careful player with it in
 scanlines, chosen on the title with the stick.
 At each card: the words, the picture dot for dot, the four stats' icons,
 names, bars and colours, the marks, the flags, and the byte that picks the
-next card. Then the checks every kit cartridge owes: every frame 262 lines,
+next card. At each ending: the code for a phone, square for square, and the
+ending again after it. Then the checks every kit cartridge owes: every frame 262 lines,
 no stray read or write, the stack clear of the variables.
 """
 import json, os, random, sys
@@ -22,6 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from labtest import Lab, report     # noqa: E402
 import deck as D                    # noqa: E402
+import qr                           # noqa: E402
+import report as R                  # noqa: E402
 from art import load_master        # noqa: E402
 from font import G, cells, uncells  # noqa: E402
 from icons import ICONS             # noqa: E402
@@ -29,6 +32,7 @@ from sim import careful, coin       # noqa: E402
 
 ROWS = (50, 56, 62, 68, 74)         # the five lines of words
 PIC_TOP, PIC_H = 24, 25
+HINT = "PUSH RIGHT FOR YOUR TALE"   # an ending's last line, by turns with its own: src/qr.inc
 Z_BAND, Z_ANSL, Z_ANSR = 25, 30, 31
 L_MID, L_HOT, L_DIM, C_ALARM = 0x0A, 0x0E, 0x04, 0x0E
 GLYPH = {tuple(rows): ch for ch, rows in G.items()}
@@ -124,12 +128,29 @@ def strip(lines):
     return [x.rstrip() for x in lines]
 
 
-def play_run(g, d, who, seed, first):
+def phone(g, world, tale, sides):
+    """At an ending: push right, and compare the code on show with the run played. Returns what is wrong, or None."""
+    g.press("R")
+    for _ in range(120):
+        if g.z("room") == g.sym["ROOM_QR"] and not g.z("clearing") and g.z("qready") and g.z("qstep") == g.sym["QS_DONE"]:
+            break
+        g.frame()
+    text = R.pack(world, tale, 2 if g.left_a else 1, sides)
+    size = qr.SIZES[qr.VERSION][0]
+    got = bytes(g.m.e3ram[g.sym["RAM_QR"]][:6 * size])
+    if got != bytes(qr.picture(qr.VERSION, qr.link(text))):
+        return f"the code on show is not the code for {text}"
+    g.frames(30)                                # and it stays as it is
+    return None if got == bytes(g.m.e3ram[g.sym["RAM_QR"]][:6 * size]) else "the code changed while it was on show"
+
+
+def play_run(g, d, world, who, seed, first):
     """Play one run on the cartridge beside the Python rules. Returns (ok, text)."""
     rnd = random.Random(seed)
     g.press(fire=True); g.settle()
-    run = D.Run(d, g.z("tale"), 2 if g.left_a else 1)           # the cartridge picks the tale. The rules must tell the same one
-    played = 0
+    tale = g.z("tale")
+    run = D.Run(d, tale, 2 if g.left_a else 1)           # the cartridge picks the tale. The rules must tell the same one
+    sides = []
     while True:
         c = d["cards"][run.card]
         grid = g.grid()
@@ -160,7 +181,7 @@ def play_run(g, d, who, seed, first):
                 or g.grid()[:24] != model_bands(d, run.stats, fx) or not band_colours_ok(g, d, run.stats, fx, True)):
             return False, f"card {c['id']}: choosing {side} did not light the answer, the marks and the bands"
         g.press(fire=True); g.settle()
-        played += 1
+        sides.append(side)
         run.answer(side)
         if run.ending is not None:
             e = d["endings"][run.ending]
@@ -169,8 +190,16 @@ def play_run(g, d, who, seed, first):
                     and strip(g.words(grid)) == strip(e["lines"]) and grid[:24] == model_bands(d, run.stats)
                     and g.pic(grid) == master(d["folder"], d["pics"][e["pic"]])):
                 return False, f"ending {run.ending}: state {g.z('state')}, ending {g.z('ending')}, {g.words(grid)}"
+            wrong = phone(g, world, tale, sides)
+            if wrong:
+                return False, wrong
+            back = {"fire": True} if len(sides) % 2 else {"stick": "UDLR"[world % 4]}
+            g.press(**back); g.settle()
+            if not (g.z("room") == 0 and g.z("state") == 2 and g.grid() == grid and g.stats() == run.stats
+                    and g.pic(grid) == master(d["folder"], d["pics"][e["pic"]]) and band_colours_ok(g, d, run.stats, None, True)):
+                return False, f"after the code, {back} did not bring the ending back: {g.words(g.grid())}"
             kind = "won" if run.ending >= 8 else "lost"
-            return True, f"{played} cards, {bin(run.flags).count('1')} flags set, {kind} with ending {run.ending}"
+            return True, f"{len(sides)} cards, {bin(run.flags).count('1')} flags set, {kind} with ending {run.ending}, its code right and the ending back after it"
 
 
 def main():
@@ -258,7 +287,7 @@ def main():
                 if g.z("page") == i + 1:
                     break
                 g.press("R"); g.settle()
-            ok, text = play_run(g, d, who, seed, first=(who is coin))
+            ok, text = play_run(g, d, i, who, seed, first=(who is coin))
             tales.append(g.z("tale"))
             r.append((ok, f"{d['folder']}, {name}: {text}" + (", all as the rules and the deck say" if ok else "")))
     r.append((g.z("flicker") == 0, "the picture stayed in scanlines through the runs"))
@@ -291,6 +320,32 @@ def main():
     g.press(reset=True); g.settle()
     r.append((g.z("state") == 1 and g.z("card") == 0 and g.z("tale") == g.z("lfsr") == tale,
               "and RESET on its ending does too"))
+    sides = []
+    while g.z("state") == 1:
+        g.press("R"); g.settle()
+        g.press(fire=True); g.settle()
+        sides.append("right")
+    said, hint, now = strip(g.words(g.grid()))[4], strip([HINT])[0], set()
+    for _ in range(400):
+        g.frame()
+        if g.z("dtxt") == 10:
+            now.add(strip(g.words(g.grid()))[4])
+    r.append((now == {said, hint}, f"an ending's last line says {said!r} and {hint!r} by turns"))
+    wrong = phone(g, len(decks) - 1, tale, sides)
+    g.press(reset=True); g.settle()
+    r.append((not wrong and g.z("room") == 0 and g.z("state") == 1 and g.z("card") == 0 and g.z("tale") == g.z("lfsr") == tale
+              and strip(g.words(g.grid())) == strip(last["cards"][0]["lines"]),
+              "RESET with the code on show starts the same tale again"))
+    while g.z("state") == 1:
+        g.press("L"); g.settle()
+        g.press(fire=True); g.settle()
+    phone(g, len(decks) - 1, tale, ["left"])
+    g.press(select=True); g.settle()
+    r.append((g.z("room") == 0 and g.z("state") == 0 and g.z("page") == len(decks)
+              and strip(g.words(g.grid())) == strip(last["cover_lines"]) and g.grid()[:24] == model_bands(last, last["start"]),
+              "SELECT with the code on show goes back to the deck's cover"))
+    g.press(fire=True); g.settle()
+    r.append((g.z("state") == 1 and g.z("ansh") == 0 and g.z("ansl") == 1, "a new run starts with no answers kept"))
     g.press(select=True); g.settle()
     r.append((g.z("state") == 0 and g.z("page") == len(decks), "SELECT goes back to the deck's cover"))
     g.press(reset=True); g.settle()

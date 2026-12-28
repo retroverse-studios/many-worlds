@@ -44,6 +44,8 @@ BLOCK     = 120                 ; five lines of 24
 PIC_SIZE  = 325                 ; a picture: 12 columns of 25, then 25 colours
 NEXT_DRAW = $E0                 ; an answer's "next card" when the pool chooses
 TXT_DONE  = 10                  ; dtxt when all ten half lines are drawn
+TXT_LAST  = 8                   ; and when all but the last line are
+HINT_FRAMES = 150               ; how long an ending's last line stays before it changes
 LATE      = 4                   ; with this many draws left or fewer, every effect is bigger by `stakes`
 
 L_MID     = $0A                 ; a stat's band: as it stands
@@ -66,9 +68,27 @@ by      = pDH
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
-SvInit  lda #0
-        sta flicker             ; the picture is in scanlines at power on: solid is hard on the eyes on a console
-        sta page
+; Everything is 0 at power on: the title, and the picture in scanlines, since
+; solid is hard on the eyes on a console. The other times are on the way back
+; from the code for a phone (qr.inc), with the picture cleared: `state` says to what.
+SvInit  lda state
+        beq EnterBrowse
+        ldx #$0F
+        stx dlab
+        ldx #$1F
+        stx dbar
+        ldx #$FF
+        stx curpic
+        cmp #ST_END
+        bne .again
+        lda ansend
+        sta ansl
+        lda ending
+        jsr EnterEnd
+        lda #0                  ; it has had its sound
+        sta sfx
+        rts
+.again  jmp StartDeck
 ; EnterBrowse: show the carousel's page. A deck's cover shows its four
 ; stats too, at the values a run starts with.
 EnterBrowse
@@ -164,6 +184,9 @@ StartDeck
         lda #0
         sta card
         sta flags
+        sta ansh
+        ldx #1
+        stx ansl
         ldx #3
 .c      sta seen,x
         dex
@@ -274,29 +297,32 @@ Input   lda btnNew
         beq .nosel
         jmp EnterBrowse
 .nosel  lda state
-        beq Browse
+        bne .run
+        jmp Browse
+.run
         lda btnNew
         lsr                     ; RESET: the same tale again from its first card
         bcc .norst
         jmp StartDeck
 .norst  lda dq                  ; nothing more until the card is all there
         ora dpic
-        bne .out
-        lda dtxt
-        cmp #TXT_DONE
-        bcc .out
+        bne .wait
         lda state
         cmp #ST_END
         beq .end
+        lda dtxt
+        cmp #TXT_DONE
+        bcc .wait
         lda joyNew
         asl                     ; right into carry, left into bit 7
         bcs .right
         bmi .left
         lda btnNew
-        bpl .out
+        bpl .wait
         lda sel                 ; fire commits an answer, once one is chosen
-        beq .out
+        beq .wait
         jmp Commit
+.wait   rts
 .left   lda #1
         bne .pick
 .right  lda #2
@@ -307,10 +333,44 @@ Input   lda btnNew
         lda #SFX_TICK
         jsr Play
         jmp Recolour
-.end    lda btnNew
-        bpl .out                ; fire on an ending: another tale
+.end    lda dtxt                ; on an ending, all but its last line must be there
+        cmp #TXT_LAST
+        bcc .out
+        lda joyNew              ; right: the code for a phone
+        bmi .phone
+        lda btnNew
+        bpl .hint               ; fire: another tale
         jmp NewTale
+.phone  lda #ROOM_QR
+        sta nextroom
+        rts
+.hint   dec de                  ; the last line, by turns the ending's own and what right does
+        bne .out
+        lda #HINT_FRAMES
+        sta de
+        lda #TXT_LAST
+        sta dtxt
+        lda blk+2
+        cmp islice
+        bne EndWords
+        lda #<(HintText-96)     ; where the ending's first line would be, if this were its fifth
+        sta blk
+        lda #>(HintText-96)
+        sta blk+1
+        lda #SL_QRPATH
+        sta blk+2
 .out    rts
+
+; EndWords: where the ending's words are.
+EndWords
+        ldx ending
+        lda EndLo,x
+        sta blk
+        lda EndHi,x
+        sta blk+1
+        lda islice
+        sta blk+2
+        rts
 
         SUBROUTINE
 Browse  lda btnNew
@@ -442,7 +502,11 @@ GetFx   lda sel
 
 ; Commit: the chosen answer's effects, then whatever follows.
         SUBROUTINE
-Commit  ldx #3
+Commit  lda sel                 ; keep the answer: carry is set for right
+        cmp #2
+        rol ansl
+        rol ansh
+        ldx #3
 .s      jsr GetFx
         cmp #0
         beq .same
@@ -525,15 +589,13 @@ Commit  ldx #3
 ; EnterEnd: ending A.
 EnterEnd
         sta ending
-        tax
+        lda ansl
+        sta ansend
+        lda #HINT_FRAMES
+        sta de
         lda #ST_END
         sta state
-        lda EndLo,x
-        sta blk
-        lda EndHi,x
-        sta blk+1
-        lda islice
-        sta blk+2
+        jsr EndWords
         sta dslice
         txa                     ; the ending's picture
         clc

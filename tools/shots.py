@@ -92,7 +92,11 @@ def main():
     for _ in range(answers):
         taps += [("left", t), ("fire", t + 30)]
         t += 70
-    save(run_rom(taps, [t + 20], t + 30)[t + 20], "ending")
+    # and its code for a phone: push right, and give it time to be drawn
+    taps += [("right", t + 40)]
+    got = run_rom(taps, [t + 20, t + 110], t + 120)
+    save(got[t + 20], "ending")
+    save(got[t + 110], "code")
     print(f"{len(made)} pictures in assets/: {', '.join(made)}")
 
 

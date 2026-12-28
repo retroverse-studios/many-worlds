@@ -1,10 +1,13 @@
 ; The game's variables, from the kit's ROOMZP. They fill it: 85 bytes.
-; Three more sit in the kit's multiply pointers, which nothing else uses in a
+; Four more sit in the kit's multiply pointers, which nothing else uses in a
 ; cartridge with KIT_NO_MULTIPLY: the game's scratch is their first bytes
-; (game.inc), and these are their second.
+; (game.inc), and these are their second. And one is the kit's cursor row: this
+; cartridge shows no cursor.
 ending  = pSL+1                 ; 0-7: stat n/2 ran out (even) or over (odd). 8-11: a story ending
 tale    = pDL+1                 ; the byte this run was started from: the frame count when fire was pressed
 stakes  = pDH+1                 ; what the last draws add to every effect: 1, or 2 with the left difficulty at A
+ansh    = pSH+1                 ; the run's answers, for its report: a 1, then a bit each, 0 left and 1 right.
+ansl    = cur                   ;   The last is the lowest bit. There is room for 15 (tools/deck.py checks)
 
 ; The colour of every row of the screen, by zone. The kernel reads it.
 ;   0-24  the picture's 25 rows, bottom row first
@@ -36,6 +39,7 @@ DH_FINALE = dh+12               ; the card after the last draw
 left    ds 1                    ; draws from the pool still to come before the finale
 stats   ds 4                    ; 0 to 20. At either end the run is over. Straight after `left`: read together
 card    ds 1                    ; the card on show
+ansend  = card                  ; at an ending, ansl: the kit sets cur when a room starts
 ; The card's first eight bytes.
 hdr     ds 8
 H_PIC   = hdr+0

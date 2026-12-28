@@ -9,6 +9,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Made the screen pictures. The cartridge's own pictures are drawn by `tools/paint.py` from shapes typed as text.
 - Wrote the Python tools ([`tools/`](tools/)): the deck compiler and its copy of the game's rules, the font and icons, the picture checks and the fairness simulator.
 - Guessed, from the words alone, which way each answer moves the bars. The guesses are in each deck's `reads.toml`, and the simulator plays a reader with them.
+- Worked out how to send a whole run in nine letters, and wrote the page of the cartridge that draws them as a code for a phone. The idea of reports from the games is mine.
 - Wrote the tests, the documents in [`docs/`](docs/), the README and the landing page ([`index.html`](index.html)).
 - Wrote the hint book, the posters' words, outlines for six comics that are not published yet, and the program that lays out everything in `downloads/print/`. The hint book's tables come straight from the deck files.
 - Made the paintings on the box, the landing page and the posters. These came from a generative image model run on my own machine. [`art/README.md`](art/README.md) has the prompts and says what the model was asked for and did not paint.
@@ -31,6 +32,7 @@ The trailer at the top of the game's page was made with [Trailerwright](https://
 
 - The [dasm](https://dasm-assembler.github.io/) assembler, Python and Pillow, which build the cartridge, were written by people.
 - The browser player in [`play/`](play/) is [Stellerator](https://github.com/6502ts/6502.ts) by Christian Speckner. See [`play/LICENSE-stellerator.md`](play/LICENSE-stellerator.md).
+- The QR code standard, and [zbar](https://github.com/mchehab/zbar), which reads the cartridge's code in a check.
 - The rules are those of [SwipeVerse](https://swipeverse.app/), which follow the swipe-a-card games that came before it.
 - Steering a story with a shift register is the trick David Crane used to make Pitfall!'s jungle from one byte.
 
@@ -40,7 +42,7 @@ I have played Many Worlds in Stella, in the browser, and from a Harmony cartridg
 
 `make test` runs these checks.
 
-- The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: the card chosen, the words, the picture dot for dot, the stats, the flags and the ending, at both settings of the difficulty switch. Every frame is 262 lines.
+- The ROM is driven with the joystick in a cycle-exact 6507, beside a Python copy of the rules. Two runs of every deck are compared card by card: the card chosen, the words, the picture dot for dot, the stats, the flags, the ending and the code for a phone, at both settings of the difficulty switch. Every frame is 262 lines.
 - `make test-display` compares the cartridge's two pictures, solid and scanlines, on an emulator's screen, dot for dot.
 - Every line of every deck fits the screen, and in 3,000 runs of each deck every card is shown and every run ends.
 - Each deck is played thousands of times by simulated players, to see if it is fair and that nobody does well by pushing one way without reading.

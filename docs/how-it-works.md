@@ -103,13 +103,26 @@ A picture is 12 columns and then its colours. A card's words are 10 half lines. 
 
 The game ignores the joystick in a run until the card is whole.
 
+## The code for a phone
+
+A run is decided by the world, its tale, the difficulty and the answers. So those are all a report needs: six bytes, which the link carries as nine letters. `tools/report.py` says what is in each. The [report page](https://reports.retroverse.studio/many-worlds/samples.html) has the decks and the rules, and plays the run again.
+
+The answers are kept as they are given, in two bytes: a 1, and then a bit for each, 0 for left and 1 for right. That is room for 15. The longest run in these decks is 12 answers, and `tools/deck.py` stops the build if a deck can go over 15. There was no free zero page for them. One went into the high byte of a pointer the kit no longer uses here, and the other into the kit's cursor row, since this cartridge shows no cursor.
+
+The code is the kit's second room, `src/qr.inc`, in slice 1, with a table of where each square goes in slice 2. The way it is made came from [HEXON](https://github.com/retroverse-studios/hexon-2600). It is 29 squares across, with the standard's correction level M, so about 15% of it can be misread. The finished code of an empty message is copied to a second bank of the cartridge's RAM. Each 1 in the message, and in its 26 correction bytes, then turns one square over. It takes a little over half a second. The squares are playfield, 4 dots wide and 5 lines tall, the same on every frame.
+
+The room works in the game's own variables, the ones an ending can do without. The ending's picture stays where it is until the kit clears it on the way back, and then the ending is drawn again.
+
+A report made today has to read the same in a year, so a link carries the edition of the decks. `make release` stops if the decks have changed and the edition has not.
+
 ## What is checked
+
 
 `make test` runs four things.
 
 1. The kit in `kit/` is as it was copied.
 2. Every picture is 96 by 25 with one colour a row.
-3. `tests/test_game.py` drives the ROM with the joystick in the kit's cycle-exact 6507, beside the Python rules. It turns through every page of the carousel, then plays two runs of every deck, one with a seeded coin and one with a careful player. At each card it compares the card the cartridge chose, the words on screen, the picture dot for dot and its colours, each stat's icon, name, bar and colour, the marks, the stats, the flags and `lfsr`. Then it tries RESET, SELECT, fire with no answer chosen, and the stick and button hammered while things draw. All 3,539 frames are 262 lines, no read or write strays, and the stack stays clear of the variables.
+3. `tests/test_game.py` drives the ROM with the joystick in the kit's cycle-exact 6507, beside the Python rules. It turns through every page of the carousel, then plays two runs of every deck, one with a seeded coin and one with a careful player. At each card it compares the card the cartridge chose, the words on screen, the picture dot for dot and its colours, each stat's icon, name, bar and colour, the marks, the stats, the flags and `lfsr`. At each ending it opens the code for a phone and compares it, square for square, with the one `tools/qr.py` makes for the answers it gave, and then checks that the ending comes back. Then it tries RESET, SELECT, fire with no answer chosen, and the stick and button hammered while things draw. All 5,393 frames are 262 lines, no read or write strays, and the stack stays clear of the variables.
    The coin plays at difficulty B with the picture solid, and the careful player at A in scanlines, and the title's display line is checked both ways.
 4. `tools/sim.py` plays each deck under all 256 tales with each of several players.
 
@@ -128,7 +141,7 @@ The deck compiler also plays 3,000 runs of each deck and stops the build if any 
 
 `make test-display` needs Node and the second emulator below. It plays the same game in both pictures and compares the television screens: the scanline picture shows the solid one's dots and colours, the same on every frame.
 
-The screenshots on the landing page come from a second emulator, 6502.ts, which also reports 262 lines a frame. A third check opens the web player in headless Chrome and looks for the title.
+`zbarimg`, a QR code reader, reads the code in a screenshot from that emulator. The screenshots on the landing page come from a second emulator, 6502.ts, which also reports 262 lines a frame. A third check opens the web player in headless Chrome and looks for the title.
 
 ## What the programs cannot check
 

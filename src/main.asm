@@ -10,7 +10,11 @@
 
 SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: here, the whole game
-SL_DECKS        = 3             ; the decks start here: tools/deck.py's FIRST_SLICE. Slices 1 and 2 are empty
+SL_QR           = 1             ; room 1: the code for a phone,
+SL_QRPATH       = 2             ; and where its squares are
+SL_DECKS        = 3             ; the decks start here: tools/deck.py's FIRST_SLICE
+ROOM_QR         = 1
+RAM_QR          = 1             ; the RAM bank the code is shown from. The ending's picture is in bank 0
 
 ; What this cartridge takes from the kit, and what it leaves out (kit/KIT.md,
 ; "Scanlines, not flicker" and "Room for more rooms").
@@ -20,11 +24,13 @@ KIT_NO_MULSA    = 1
 KIT_NO_CELLS    = 1             ; shades no squares,
 KIT_NO_DOTS     = 1             ; plots no dots: it draws words and whole bytes,
 KIT_NO_HELP     = 1             ; and has no help pages
+KIT_KEEP_SELECT = 1             ; the code's page sees to SELECT itself
 
         include "kit_defs.inc"
 
         org ROOMZP
         include "game_zp.inc"
+        include "qr_zp.inc"
 ZPEND
         IF ZPEND > $F4
             ECHO "the game's variables leave under 12 bytes for the stack"
@@ -38,11 +44,7 @@ ZPEND
         include "game.inc"
         ECHO "slice 0, the game:", [$F800 - *]d, "bytes free"
 
-; Slices 1 and 2 were the kit's multiply tables and help pages. They stay
-; empty, so the decks are where they were.
-        org $800
-        rorg $F000
-        ds (SL_DECKS - 1) * $800, $FF
+        include "qr.inc"        ; slices 1 and 2: it sets them itself
 
         org SL_DECKS * $800
         rorg $F000

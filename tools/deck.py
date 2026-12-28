@@ -55,6 +55,7 @@ PIC = 12 * PH + PH              # 325
 STAT_MAX = 20
 LATE = 4                        # with this many draws left or fewer, every effect is bigger by the stakes
 MAX_CARDS = 32
+MOST_ANSWERS = 15               # a run's answers are kept in two bytes: src/game_zp.inc
 NEXT_DRAW = 0xE0                # a "next card" of $E0: draw one from the pool
 END_STORY = 0xF0                # $F0 to $F3: story ending 0 to 3
 NO_FLAG = 15
@@ -406,19 +407,20 @@ class Run:
 
 
 def explore(deck, runs=3000, seed=2600):
-    """Play many runs with a coin. Returns (cards never shown, runs that never ended)."""
+    """Play many runs with a coin. Returns (cards never shown, runs that never ended, answers in the longest)."""
     rnd = random.Random(seed)
-    shown, stuck = set(), 0
+    shown, stuck, longest = set(), 0, 0
     for _ in range(runs):
         r = Run(deck, rnd.randrange(256))
-        for _ in range(100):
+        for n in range(100):
             shown.add(r.card)
             r.answer(rnd.choice(("left", "right")))
+            longest = max(longest, n + 1)
             if r.ending is not None:
                 break
         else:
             stuck += 1
-    return [c["id"] for i, c in enumerate(deck["cards"]) if i not in shown], stuck
+    return [c["id"] for i, c in enumerate(deck["cards"]) if i not in shown], stuck, longest
 
 
 # ---------------------------------------------------------------- packing
@@ -537,9 +539,11 @@ def deck_files():
 
 def checked(deck):
     """Stop if the deck has a card no run reaches, or a run that never ends."""
-    lost, stuck = explore(deck)
+    lost, stuck, longest = explore(deck)
     if stuck:
         raise DeckError(f"{deck['folder']}: {stuck} of 3000 runs went round for ever. Some card leads back to itself")
+    if longest > MOST_ANSWERS and not stuck:
+        raise DeckError(f"{deck['folder']}: a run had {longest} answers, and the cartridge keeps {MOST_ANSWERS} for its report")
     if lost:
         raise DeckError(f"{deck['folder']}: 3000 runs never showed these cards: {', '.join(lost)}")
 

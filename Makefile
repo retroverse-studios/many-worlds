@@ -25,8 +25,13 @@ $(GEN)/decks.bin: $(DECKS) tools/deck.py tools/art.py tools/palette.py tools/fon
 	@mkdir -p $(GEN)
 	$(PY) tools/deck.py build $(GEN)
 
+# The code for a phone: the empty code, its sums, and where its squares are.
+$(GEN)/qr_base.inc: tools/qr.py tools/report.py
+	@mkdir -p $(GEN)
+	$(PY) tools/qr.py tables $(GEN)
+
 # The ROM must be exactly 128K: 64 slices of 2K.
-$(ROM): $(SRC) $(TABLES) $(GEN)/decks.bin
+$(ROM): $(SRC) $(TABLES) $(GEN)/decks.bin $(GEN)/qr_base.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 

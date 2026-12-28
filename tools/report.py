@@ -40,7 +40,7 @@ from palette import rgb  # noqa: E402
 SAFE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 GAME = "B"
 CHECK = 0xA5
-MOST = 15                               # answers
+MOST = D.MOST_ANSWERS
 EDITION = 1
 EDITIONS = {1: ("0.4.1", "b36234752197e2c5")}  # the build, and the fingerprint of its decks
 

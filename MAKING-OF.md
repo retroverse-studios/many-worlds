@@ -102,6 +102,14 @@ The third row of that table is still high. The simulated reader weighs the bars 
 
 I have played build 0.4, and it has a tougher feel. It matters more now that you read the card, because the decision means something. There is more work to do and I will tweak it over time, but it is in a good state for an early release.
 
+## A tale to keep
+
+Late in December I asked what else our games could send to a phone. The Fortune Machines already did it, with a code on the screen that opens your reading on a web page. *Lot & Block* came first, with a report of your town. *Many Worlds* was next.
+
+It turned out to be the small one. A run is decided by the world, the tale's number, the difficulty and your answers, so the link needs nine letters, and the web page plays the run again. The page was made first, with eight runs played by a program, so that I could look at it before the cartridge was touched. I liked the look of the reports and said to start on the cartridge.
+
+That is build 0.5: push right at an ending. The words and the odds are the same as in 0.4.
+
 ## What the record shows
 
 I sent nine messages in the session that made builds 0.1 to 0.3, and about ten since that changed the game, its page or its extras. Most were a few lines long. A generative AI model wrote this page from those messages, the replies to them and the commits, and took its numbers from them.

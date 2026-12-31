@@ -9,7 +9,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Made the screen pictures. The cartridge's own pictures are drawn by `tools/paint.py` from shapes typed as text.
 - Wrote the Python tools ([`tools/`](tools/)): the deck compiler and its copy of the game's rules, the font and icons, the picture checks and the fairness simulator.
 - Guessed, from the words alone, which way each answer moves the bars. The guesses are in each deck's `reads.toml`, and the simulator plays a reader with them.
-- Worked out how to send a whole run in nine letters, and wrote the page of the cartridge that draws them as a code for a phone. The idea of reports from the games is mine.
+- Worked out how to send a whole run in nine letters, and wrote the page of the cartridge that draws them as a code for a phone. The idea of reports from the games is mine. The "Open my report" button in the browser player, which takes the same letters from the cartridge's memory, was written with generative AI models too. Its code is in the [reports](https://github.com/retroverse-studios/reports/tree/main/button) repo.
 - Wrote the tests, the documents in [`docs/`](docs/), the README and the landing page ([`index.html`](index.html)).
 - Wrote the hint book, the posters' words, outlines for six comics that are not published yet, and the program that lays out everything in `downloads/print/`. The hint book's tables come straight from the deck files.
 - Made the paintings on the box, the landing page and the posters. These came from a generative image model run on my own machine. [`art/README.md`](art/README.md) has the prompts and says what the model was asked for and did not paint.

@@ -21,6 +21,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 #bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;padding:.6rem .5rem .3rem}
 #bar button{background:var(--panel);color:var(--body);border:1px solid var(--line);padding:.3rem .7rem;font:inherit;cursor:pointer}
 #bar button:hover{border-color:var(--gold);color:var(--gold)}
+#ready{padding:0 .8rem;max-width:44rem}
+.report-link{border:2px solid var(--gold);color:var(--gold);padding:.35rem .9rem;text-decoration:none}
+.report-link:hover{background:var(--gold);color:#140a00}
 #keys{color:var(--dim);font-size:.9em;text-align:center;padding:.2rem .6rem .6rem;max-width:60rem}
 #keys b{color:var(--body);font-weight:normal}
 #note{color:var(--red);min-height:1.2em;text-align:center}
@@ -31,6 +34,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
   <canvas id="screen" tabindex="0"></canvas>
   <button id="power">POWER ON</button>
 </div>
+<div id="ready" role="status" hidden></div>
 <div id="bar">
   <button id="reset" title="The console's RESET switch: the same tale again from its first card">RESET</button>
   <button id="select" title="The console's SELECT switch: back to choosing a deck">SELECT</button>
@@ -43,6 +47,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 </p>
 
 <script src="stellerator-embedded.js"></script>
+<script src="report-button.js"></script>
 <script>
 (function () {
   'use strict';
@@ -67,7 +72,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
       var response = await fetch(ROM);
       if (!response.ok) throw new Error('the ROM did not load: ' + response.status);
       var rom = new Uint8Array(await response.arrayBuffer());
-      st = new S(canvas, 'worker/stellerator.js', {
+      st = new S(canvas, 'report-worker.js', {
         gamma: 1,
         scalingMode: S.ScalingMode.qis,
         tvEmulation: S.TvEmulation.composite,
@@ -79,6 +84,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
       panel = st.getControlPanel();
       box.classList.add('on');
       canvas.focus();
+      if (window.ReportButton) ReportButton.watch({ stellerator: st, rom: rom, el: document.getElementById('ready'), className: 'report-link' });
       window.addEventListener('resize', function () { st.isFullscreen() || st.resize(); });
       window.sv = st;
     } catch (e) {
